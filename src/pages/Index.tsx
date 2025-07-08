@@ -1,9 +1,11 @@
+
 import { useState } from 'react';
 import { SalaahHeader } from '@/components/SalaahHeader';
 import { LocationButtons } from '@/components/LocationButtons';
 import { ImagePanel } from '@/components/ImagePanel';
 import { RegionsPanel } from '@/components/RegionsPanel';
 import { ProTip } from '@/components/ProTip';
+import { MasjidSection } from '@/components/MasjidSection';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
 
 const Index = () => {
@@ -133,6 +135,11 @@ const Index = () => {
       />
 
       <ProTip />
+
+      <MasjidSection 
+        backgroundImages={backgroundImages}
+        setBackgroundImages={setBackgroundImages}
+      />
 
       {showImagePanel && (
         <ImagePanel
