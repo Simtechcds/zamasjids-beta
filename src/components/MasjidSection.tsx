@@ -38,7 +38,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
         const reader = new FileReader();
         reader.onload = (e) => {
           const newImage = e.target?.result as string;
-          setBackgroundImages(prev => [...prev, newImage]);
+          setBackgroundImages([...backgroundImages, newImage]);
         };
         reader.readAsDataURL(file);
       }
@@ -52,7 +52,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
         const reader = new FileReader();
         reader.onload = (e) => {
           const newImage = e.target?.result as string;
-          setBackgroundImages(prev => [...prev, newImage]);
+          setBackgroundImages([...backgroundImages, newImage]);
         };
         reader.readAsDataURL(file);
       });

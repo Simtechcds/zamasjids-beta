@@ -1,12 +1,12 @@
 
-import { Mosque } from 'lucide-react';
+import { Building } from 'lucide-react';
 
 export const WelcomeHeader = () => {
   return (
     <div className="text-center mb-12">
       <div className="flex items-center justify-center mb-6">
         <div className="bg-gradient-to-br from-amber-400 to-amber-600 p-4 rounded-full shadow-lg">
-          <Mosque className="w-12 h-12 text-white" />
+          <Building className="w-12 h-12 text-white" />
         </div>
       </div>
       
