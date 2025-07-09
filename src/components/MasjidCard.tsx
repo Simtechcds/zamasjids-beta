@@ -37,16 +37,23 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-slate-600" />
-          <div>
-            <h3 className="text-lg font-bold text-slate-800">{masjid.name}</h3>
-            <p className="text-sm text-slate-600">{masjid.location}</p>
+        <div className="flex items-start gap-2 flex-1">
+          <MapPin className="w-4 h-4 text-slate-600 mt-1 flex-shrink-0" />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-lg font-bold text-slate-800 leading-tight mb-1">
+              {masjid.name}
+            </h3>
+            <p className="text-sm text-slate-600 leading-tight">
+              {masjid.area && `${masjid.area}, `}{masjid.city}
+            </p>
+            <p className="text-xs text-slate-500">
+              {masjid.province} Province
+            </p>
           </div>
         </div>
         <button
           onClick={() => onToggleFavorite(masjid.id)}
-          className="p-2 hover:bg-white/20 rounded-full transition-colors duration-200"
+          className="p-2 hover:bg-white/20 rounded-full transition-colors duration-200 flex-shrink-0"
         >
           <Star 
             className={`w-5 h-5 ${masjid.isFavorite 

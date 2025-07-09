@@ -14,7 +14,7 @@ interface MasjidSectionProps {
 }
 
 export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidSectionProps) => {
-  const { masjids, toggleFavorite } = useMasjidData();
+  const { masjids, isLoading, error, toggleFavorite } = useMasjidData();
   const [activeTab, setActiveTab] = useState('MASJIDS');
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -84,6 +84,28 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const favoriteMasjids = masjids.filter(masjid => masjid.isFavorite);
 
   const renderActiveTab = () => {
+    if (isLoading) {
+      return (
+        <div className="flex items-center justify-center py-16">
+          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-8 text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400 mx-auto mb-4"></div>
+            <p className="text-slate-700 font-medium">Loading masjids...</p>
+          </div>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="flex items-center justify-center py-16">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-8 text-center">
+            <p className="text-red-700 font-medium">Error: {error}</p>
+            <p className="text-red-600 text-sm mt-2">Please check if the JSON files are available</p>
+          </div>
+        </div>
+      );
+    }
+
     switch (activeTab) {
       case 'MASJIDS':
         return <MasjidsTab masjids={masjids} onToggleFavorite={toggleFavorite} />;
