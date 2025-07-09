@@ -26,6 +26,88 @@ const getCurrentDateKey = (): string => {
   return `${day} ${month.toUpperCase()}`;
 };
 
+export const fetchMasjidData = async (): Promise<MasjidData[]> => {
+  // Check cache first
+  const now = Date.now();
+  if (cachedMasjidData && cacheTimestamp && (now - cacheTimestamp < CACHE_DURATION)) {
+    console.log('Returning cached masjid data:', cachedMasjidData.length, 'masjids');
+    return cachedMasjidData;
+  }
+
+  try {
+    const currentDateKey = getCurrentDateKey();
+    console.log('Fetching fresh masjid data for date:', currentDateKey);
+    
+    let lusakaMasjids: MasjidData[] = [];
+    let regionsMasjids: MasjidData[] = [];
+    
+    // Fetch Lusaka masjids
+    try {
+      console.log('Attempting to fetch Lusaka masjids...');
+      const lusakaResponse = await fetch('/json/zmLUSAKA-m25.json');
+      if (lusakaResponse.ok) {
+        const lusakaText = await lusakaResponse.text();
+        const lusakaData: MasjidJsonData = JSON.parse(lusakaText);
+        lusakaMasjids = lusakaData[currentDateKey] || [];
+        console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
+      } else {
+        console.log('Lusaka JSON file not available, status:', lusakaResponse.status);
+      }
+    } catch (error) {
+      console.log('Could not fetch Lusaka data:', error);
+    }
+
+    // Fetch regions masjids
+    try {
+      console.log('Attempting to fetch Regions masjids...');
+      const regionsResponse = await fetch('/json/zmREGIONS-m25.json');
+      if (regionsResponse.ok) {
+        const regionsText = await regionsResponse.text();
+        const regionsData: MasjidJsonData = JSON.parse(regionsText);
+        regionsMasjids = regionsData[currentDateKey] || [];
+        console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
+      } else {
+        console.log('Regions JSON file not available, status:', regionsResponse.status);
+      }
+    } catch (error) {
+      console.log('Could not fetch Regions data:', error);
+    }
+    
+    // Combine all masjids
+    const allMasjids = [...lusakaMasjids, ...regionsMasjids];
+    
+    if (allMasjids.length === 0) {
+      console.log('No masjid data found in JSON files for current date, using fallback data');
+      const fallbackData = getFallbackMasjidData();
+      
+      // Cache the fallback data
+      cachedMasjidData = fallbackData;
+      cacheTimestamp = now;
+      
+      return fallbackData;
+    }
+    
+    console.log(`Found ${allMasjids.length} masjids for ${currentDateKey} from JSON files`);
+    
+    // Cache the data
+    cachedMasjidData = allMasjids;
+    cacheTimestamp = now;
+    
+    return allMasjids;
+    
+  } catch (error) {
+    console.error('Error fetching masjid data:', error);
+    console.log('Using fallback sample data due to error');
+    const fallbackData = getFallbackMasjidData();
+    
+    // Cache the fallback data
+    cachedMasjidData = fallbackData;
+    cacheTimestamp = Date.now();
+    
+    return fallbackData;
+  }
+};
+
 // Comprehensive fallback sample data for when JSON files are not available
 const getFallbackMasjidData = (): MasjidData[] => {
   return [
@@ -180,89 +262,6 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Northern"
     }
   ];
-};
-
-export const fetchMasjidData = async (): Promise<MasjidData[]> => {
-  // Check cache first
-  const now = Date.now();
-  if (cachedMasjidData && cacheTimestamp && (now - cacheTimestamp < CACHE_DURATION)) {
-    console.log('Returning cached masjid data:', cachedMasjidData.length, 'masjids');
-    return cachedMasjidData;
-  }
-
-  try {
-    const currentDateKey = getCurrentDateKey();
-    console.log('Fetching fresh masjid data for date:', currentDateKey);
-    
-    let lusakaMasjids: MasjidData[] = [];
-    let regionsMasjids: MasjidData[] = [];
-    
-    // Try to fetch Lusaka masjids
-    try {
-      console.log('Attempting to fetch Lusaka masjids...');
-      const lusakaResponse = await fetch('/json/zmLUSAKA-m25.json');
-      if (lusakaResponse.ok) {
-        const lusakaText = await lusakaResponse.text();
-        const lusakaData: MasjidJsonData = JSON.parse(lusakaText);
-        lusakaMasjids = lusakaData[currentDateKey] || [];
-        console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
-      } else {
-        console.log('Lusaka JSON file not available, status:', lusakaResponse.status);
-      }
-    } catch (error) {
-      console.log('Could not fetch Lusaka data:', error);
-    }
-
-    // Try to fetch regions masjids
-    try {
-      console.log('Attempting to fetch Regions masjids...');
-      const regionsResponse = await fetch('/json/zmREGIONS-m25.json');
-      if (regionsResponse.ok) {
-        const regionsText = await regionsResponse.text();
-        const regionsData: MasjidJsonData = JSON.parse(regionsText);
-        regionsMasjids = regionsData[currentDateKey] || [];
-        console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
-      } else {
-        console.log('Regions JSON file not available, status:', regionsResponse.status);
-      }
-    } catch (error) {
-      console.log('Could not fetch Regions data:', error);
-    }
-    
-    // Combine all masjids
-    const allMasjids = [...lusakaMasjids, ...regionsMasjids];
-    
-    // If no data found or very few masjids, use fallback
-    if (allMasjids.length < 5) {
-      console.log('Insufficient masjid data found, using comprehensive fallback sample data');
-      const fallbackData = getFallbackMasjidData();
-      
-      // Cache the fallback data
-      cachedMasjidData = fallbackData;
-      cacheTimestamp = now;
-      
-      return fallbackData;
-    }
-    
-    console.log(`Found ${allMasjids.length} masjids for ${currentDateKey}`);
-    
-    // Cache the data
-    cachedMasjidData = allMasjids;
-    cacheTimestamp = now;
-    
-    return allMasjids;
-    
-  } catch (error) {
-    console.error('Error fetching masjid data:', error);
-    console.log('Using comprehensive fallback sample data due to error');
-    const fallbackData = getFallbackMasjidData();
-    
-    // Cache the fallback data
-    cachedMasjidData = fallbackData;
-    cacheTimestamp = Date.now();
-    
-    return fallbackData;
-  }
 };
 
 export const processMasjidData = (rawData: MasjidData[]) => {
