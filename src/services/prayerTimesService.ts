@@ -3,7 +3,7 @@ import { salaahData as fallbackData } from '@/data/salaahData';
 
 interface ApiPrayerData {
   Region: string;
-  "Subha Sadiq": string;
+  "Suhoor Ends": string;
   Fajr: string;
   Sunrise: string;
   Zawaal: string;
@@ -47,19 +47,6 @@ const regionMapping: { [key: string]: string } = {
   'Mongu': 'mongu',
   'Mansa': 'mansa',
   'Mpika': 'mpika'
-};
-
-// Helper function to extract time from API datetime string
-const extractTime = (dateTimeString: string): string => {
-  try {
-    const date = new Date(dateTimeString);
-    const hours = date.getUTCHours().toString().padStart(2, '0');
-    const minutes = date.getUTCMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
-  } catch (error) {
-    console.error('Error extracting time from:', dateTimeString, error);
-    return '00:00';
-  }
 };
 
 const getCurrentDate = (): string => {
@@ -139,21 +126,22 @@ const processApiData = (apiData: ApiPrayerData[]): ProcessedPrayerData => {
     
     console.log('Processing region:', regionData.Region, 'Raw data:', regionData);
     
+    // Map the times correctly from the new API structure
     const times = [
-      extractTime(regionData.Fajr),
-      extractTime(regionData.Sunrise),
-      extractTime(regionData.Dhuhr),
-      extractTime(regionData["Asr (S)"]),
-      extractTime(regionData["Asr (H)"]),
-      extractTime(regionData["Maghrib / Iftaar"]),
-      extractTime(regionData["Isha "] || regionData["Isha"]) // Handle both with and without space
+      regionData.Fajr,
+      regionData.Sunrise,
+      regionData.Dhuhr,
+      regionData["Asr (S)"],
+      regionData["Asr (H)"],
+      regionData["Maghrib / Iftaar"],
+      regionData["Isha "] || regionData["Isha"] // Handle both with and without space
     ];
     
     console.log('Processed times for', regionData.Region, ':', times);
     
     const upcoming = getUpcomingPrayer(times);
-    const sehriTime = extractTime(regionData["Subha Sadiq"]);
-    const iftarTime = extractTime(regionData["Maghrib / Iftaar"]);
+    const sehriTime = regionData["Suhoor Ends"];
+    const iftarTime = regionData["Maghrib / Iftaar"];
     
     processed[regionKey] = {
       name: regionData.Region,
