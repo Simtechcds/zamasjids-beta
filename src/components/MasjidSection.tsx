@@ -19,16 +19,27 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [imageOpacity, setImageOpacity] = useState(80);
+  const [imageOpacity, setImageOpacity] = useState(100);
   const [showImagePanel, setShowImagePanel] = useState(false);
 
-  // Default background image - the uploaded landscape
-  const defaultBackgroundImage = '/lovable-uploads/236abdca-4862-4475-9d20-30b093f26be9.png';
-  
-  // Use the uploaded image as default if no custom images are set
-  const currentBackgroundImage = backgroundImages.length > 0 
-    ? backgroundImages[currentImageIndex] 
-    : defaultBackgroundImage;
+  // Define background images for different tabs
+  const masjidViewImage = '/lovable-uploads/e0aef7d3-2149-4ed2-b791-54f6d1b0c99d.png';
+  const filterViewImage = '/lovable-uploads/236abdca-4862-4475-9d20-30b093f26be9.png';
+  const preferredViewImage = '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png';
+
+  // Get the current background image based on active tab
+  const getCurrentBackgroundImage = () => {
+    switch (activeTab) {
+      case 'MASJIDS':
+        return masjidViewImage;
+      case 'FILTER':
+        return filterViewImage;
+      case 'PREFERRED':
+        return preferredViewImage;
+      default:
+        return masjidViewImage;
+    }
+  };
 
   const handleDoubleClick = () => {
     setShowImagePanel(!showImagePanel);
@@ -144,11 +155,11 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      {/* Background Image with full intensity */}
+      {/* Background Image with dynamic image based on active tab */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-white/20 z-10 backdrop-blur-[0.5px]"></div>
         <img 
-          src={currentBackgroundImage} 
+          src={getCurrentBackgroundImage()} 
           alt="Zambia landscape"
           className="w-full h-full object-cover transition-opacity duration-1000"
           style={{ opacity: imageOpacity / 100 }}
@@ -172,7 +183,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
 
       {showImagePanel && (
         <ImagePanel
-          backgroundImages={backgroundImages.length > 0 ? backgroundImages : [defaultBackgroundImage]}
+          backgroundImages={backgroundImages.length > 0 ? backgroundImages : [getCurrentBackgroundImage()]}
           currentImageIndex={currentImageIndex}
           imageOpacity={imageOpacity}
           onClose={() => setShowImagePanel(false)}

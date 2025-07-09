@@ -27,13 +27,30 @@ export const useMasjidData = () => {
     const loadMasjidData = async () => {
       try {
         setIsLoading(true);
+        setError(null);
+        console.log('Starting masjid data load...');
+        
         const rawData = await fetchMasjidData();
+        console.log('Raw masjid data received:', rawData.length, 'entries');
+        
         const processedData = processMasjidData(rawData);
+        console.log('Processed masjid data:', processedData.length, 'masjids');
+        
         setMasjids(processedData);
-        console.log('Masjid data loaded successfully:', processedData.length, 'masjids');
+        console.log('Masjid data loaded successfully and cached');
       } catch (err) {
         console.error('Failed to load masjid data:', err);
         setError('Failed to load masjid data');
+        
+        // Even on error, try to use fallback data
+        try {
+          const fallbackData = await fetchMasjidData();
+          const processedFallback = processMasjidData(fallbackData);
+          setMasjids(processedFallback);
+          console.log('Using fallback data:', processedFallback.length, 'masjids');
+        } catch (fallbackErr) {
+          console.error('Even fallback data failed:', fallbackErr);
+        }
       } finally {
         setIsLoading(false);
       }
@@ -50,6 +67,7 @@ export const useMasjidData = () => {
           : masjid
       )
     );
+    console.log(`Toggled favorite for masjid ID: ${id}`);
   };
 
   return {
