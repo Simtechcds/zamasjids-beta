@@ -34,22 +34,22 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
     }
   };
 
-  // Fixed province badge colors with proper contrast and visibility
+  // Fixed province badge colors - light backgrounds with dark text
   const getProvinceBadgeStyle = (province: string) => {
     const provinceColors = {
-      'Lusaka': 'bg-emerald-500 text-white border-emerald-600 font-semibold shadow-sm',
-      'Eastern': 'bg-red-500 text-white border-red-600 font-semibold shadow-sm',
-      'Southern': 'bg-blue-500 text-white border-blue-600 font-semibold shadow-sm',
-      'Copperbelt': 'bg-amber-500 text-white border-amber-600 font-semibold shadow-sm',
-      'Central': 'bg-purple-500 text-white border-purple-600 font-semibold shadow-sm',
-      'Northern': 'bg-teal-500 text-white border-teal-600 font-semibold shadow-sm',
-      'Luapula': 'bg-indigo-500 text-white border-indigo-600 font-semibold shadow-sm',
-      'North-Western': 'bg-rose-500 text-white border-rose-600 font-semibold shadow-sm',
-      'Western': 'bg-cyan-500 text-white border-cyan-600 font-semibold shadow-sm',
-      'Muchinga': 'bg-violet-500 text-white border-violet-600 font-semibold shadow-sm'
+      'Lusaka': 'bg-emerald-100 text-emerald-900 border-emerald-200 font-semibold',
+      'Eastern': 'bg-red-100 text-red-900 border-red-200 font-semibold',
+      'Southern': 'bg-blue-100 text-blue-900 border-blue-200 font-semibold',
+      'Copperbelt': 'bg-amber-100 text-amber-900 border-amber-200 font-semibold',
+      'Central': 'bg-purple-100 text-purple-900 border-purple-200 font-semibold',
+      'Northern': 'bg-teal-100 text-teal-900 border-teal-200 font-semibold',
+      'Luapula': 'bg-indigo-100 text-indigo-900 border-indigo-200 font-semibold',
+      'North-Western': 'bg-rose-100 text-rose-900 border-rose-200 font-semibold',
+      'Western': 'bg-cyan-100 text-cyan-900 border-cyan-200 font-semibold',
+      'Muchinga': 'bg-violet-100 text-violet-900 border-violet-200 font-semibold'
     };
     
-    return provinceColors[province as keyof typeof provinceColors] || 'bg-gray-500 text-white border-gray-600 font-semibold shadow-sm';
+    return provinceColors[province as keyof typeof provinceColors] || 'bg-gray-100 text-gray-900 border-gray-200 font-semibold';
   };
 
   return (
