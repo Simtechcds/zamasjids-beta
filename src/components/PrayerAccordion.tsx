@@ -2,14 +2,16 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, ArrowUp } from 'lucide-react';
 import { Button } from './ui/button';
+import { Masjid } from '@/hooks/useMasjidData';
 
 interface PrayerAccordionProps {
   selectedPrayer: string | null;
   selectedTime: string | null;
   onFilterChange: (prayer: string, time: string) => void;
+  masjids: Masjid[];
 }
 
-export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }: PrayerAccordionProps) => {
+export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, masjids }: PrayerAccordionProps) => {
   const [expandedPrayer, setExpandedPrayer] = useState<string | null>(null);
   const [showScrollToTop, setShowScrollToTop] = useState(false);
 
@@ -17,7 +19,6 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
     { 
       name: 'fajr', 
       label: 'Fajr', 
-      baseTime: '05:15', 
       color: 'from-[#3B4D3A] to-[#566E52]', 
       bgColor: 'bg-[#3B4D3A]/10', 
       borderColor: 'border-[#566E52]/30',
@@ -26,7 +27,6 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
     { 
       name: 'dhuhr', 
       label: 'Dhuhr', 
-      baseTime: '12:45', 
       color: 'from-[#8C7C58] to-[#B2A377]', 
       bgColor: 'bg-[#8C7C58]/10', 
       borderColor: 'border-[#B2A377]/30',
@@ -35,7 +35,6 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
     { 
       name: 'asr', 
       label: 'Asr', 
-      baseTime: '16:15', 
       color: 'from-[#875F52] to-[#A77A6C]', 
       bgColor: 'bg-[#875F52]/10', 
       borderColor: 'border-[#A77A6C]/30',
@@ -44,7 +43,6 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
     { 
       name: 'isha', 
       label: 'Isha', 
-      baseTime: '19:45', 
       color: 'from-[#4B4155] to-[#6A5C74]', 
       bgColor: 'bg-[#4B4155]/10', 
       borderColor: 'border-[#6A5C74]/30',
@@ -52,21 +50,16 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
     }
   ];
 
-  const generateTimeOptions = (baseTime: string) => {
-    const [hours, minutes] = baseTime.split(':').map(Number);
-    const times = [];
-    
-    for (let offset = -15; offset <= 15; offset += 5) {
-      const totalMinutes = hours * 60 + minutes + offset;
-      const newHours = Math.floor(totalMinutes / 60);
-      const newMinutes = totalMinutes % 60;
-      
-      if (newHours >= 0 && newHours < 24) {
-        times.push(`${newHours.toString().padStart(2, '0')}:${newMinutes.toString().padStart(2, '0')}`);
+  // Generate unique times for each prayer from actual masjid data
+  const getAvailableTimes = (prayerName: string) => {
+    const times = new Set<string>();
+    masjids.forEach(masjid => {
+      const time = masjid.prayerTimes[prayerName as keyof typeof masjid.prayerTimes];
+      if (time) {
+        times.add(time);
       }
-    }
-    
-    return times;
+    });
+    return Array.from(times).sort();
   };
 
   const handlePrayerClick = (prayerName: string) => {
@@ -101,7 +94,10 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
       <div id="filter-accordion" className="space-y-2">
         {prayers.map((prayer) => {
           const isExpanded = expandedPrayer === prayer.name;
-          const timeOptions = generateTimeOptions(prayer.baseTime);
+          const availableTimes = getAvailableTimes(prayer.name);
+          
+          // Only show prayer if there are times available
+          if (availableTimes.length === 0) return null;
           
           return (
             <div key={prayer.name} className="border border-white/20 rounded-lg overflow-hidden">
@@ -109,7 +105,10 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
                 onClick={() => handlePrayerClick(prayer.name)}
                 className={`w-full p-4 text-left flex items-center justify-between bg-gradient-to-r ${prayer.color} text-white font-semibold hover:opacity-90 transition-opacity duration-200`}
               >
-                <span>{prayer.label}</span>
+                <span className="flex items-center gap-2">
+                  {prayer.label}
+                  <span className="text-xs opacity-75">({availableTimes.length} times)</span>
+                </span>
                 {isExpanded ? (
                   <ChevronUp className="w-5 h-5" />
                 ) : (
@@ -120,7 +119,7 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
               {isExpanded && (
                 <div className={`${prayer.bgColor} p-3`}>
                   <div className="flex flex-col gap-2">
-                    {timeOptions.map((time) => (
+                    {availableTimes.map((time) => (
                       <button
                         key={time}
                         onClick={() => handleTimeClick(prayer.name, time)}

@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { WelcomeHeader } from './WelcomeHeader';
 import { MasjidTabs } from './MasjidTabs';
@@ -113,6 +112,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
         return (
           <FilterTab 
             masjids={filteredMasjids}
+            allMasjids={masjids}
             selectedPrayer={selectedPrayer}
             selectedTime={selectedTime}
             onFilterChange={handleFilterChange}

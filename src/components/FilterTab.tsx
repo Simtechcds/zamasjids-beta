@@ -7,6 +7,7 @@ import { Masjid } from '@/hooks/useMasjidData';
 
 interface FilterTabProps {
   masjids: Masjid[];
+  allMasjids: Masjid[];
   selectedPrayer: string | null;
   selectedTime: string | null;
   onFilterChange: (prayer: string, time: string) => void;
@@ -16,6 +17,7 @@ interface FilterTabProps {
 
 export const FilterTab = ({ 
   masjids, 
+  allMasjids,
   selectedPrayer, 
   selectedTime, 
   onFilterChange, 
@@ -45,6 +47,7 @@ export const FilterTab = ({
             selectedPrayer={selectedPrayer}
             selectedTime={selectedTime}
             onFilterChange={onFilterChange}
+            masjids={allMasjids}
           />
         </div>
       </div>

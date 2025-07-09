@@ -1,5 +1,6 @@
 
 import { MapPin, Star } from 'lucide-react';
+import { Badge } from './ui/badge';
 import { Masjid } from '@/hooks/useMasjidData';
 
 interface MasjidCardProps {
@@ -33,6 +34,24 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
     }
   };
 
+  // Province badge colors - muted and subtle
+  const getProvinceBadgeStyle = (province: string) => {
+    const provinceColors = {
+      'Lusaka': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      'Copperbelt': 'bg-amber-100 text-amber-800 border-amber-200',
+      'Central': 'bg-blue-100 text-blue-800 border-blue-200',
+      'Eastern': 'bg-purple-100 text-purple-800 border-purple-200',
+      'Northern': 'bg-teal-100 text-teal-800 border-teal-200',
+      'Luapula': 'bg-indigo-100 text-indigo-800 border-indigo-200',
+      'North-Western': 'bg-rose-100 text-rose-800 border-rose-200',
+      'Southern': 'bg-orange-100 text-orange-800 border-orange-200',
+      'Western': 'bg-cyan-100 text-cyan-800 border-cyan-200',
+      'Muchinga': 'bg-violet-100 text-violet-800 border-violet-200'
+    };
+    
+    return provinceColors[province as keyof typeof provinceColors] || 'bg-gray-100 text-gray-800 border-gray-200';
+  };
+
   return (
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg">
       {/* Header */}
@@ -43,12 +62,15 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
             <h3 className="text-lg font-bold text-slate-800 leading-tight mb-1">
               {masjid.name}
             </h3>
-            <p className="text-sm text-slate-600 leading-tight">
+            <p className="text-sm text-slate-600 leading-tight mb-2">
               {masjid.area && `${masjid.area}, `}{masjid.city}
             </p>
-            <p className="text-xs text-slate-500">
+            <Badge 
+              variant="outline" 
+              className={`text-xs font-medium border ${getProvinceBadgeStyle(masjid.province)}`}
+            >
               {masjid.province} Province
-            </p>
+            </Badge>
           </div>
         </div>
         <button
