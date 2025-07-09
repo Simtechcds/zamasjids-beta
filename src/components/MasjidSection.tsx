@@ -164,7 +164,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
           className="w-full h-full object-cover object-center transition-opacity duration-1000"
           style={{ 
             opacity: imageOpacity / 100,
-            imageRendering: 'high-quality',
+            imageRendering: 'crisp-edges',
             filter: 'none'
           }}
         />
