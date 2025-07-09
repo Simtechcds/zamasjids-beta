@@ -8,13 +8,11 @@ export const WelcomeHeader = () => {
   return (
     <div className="text-center mb-12">
       <div className="flex items-center justify-center mb-6">
-        <div className="bg-gradient-to-br from-amber-400 to-amber-600 p-2 rounded-full shadow-lg">
-          <img 
-            src="/lovable-uploads/8d576b2d-5d89-4d8d-b159-a0b94b54de16.png" 
-            alt="Zambia Salaah Times Logo" 
-            className="w-16 h-16 object-contain"
-          />
-        </div>
+        <img 
+          src="/lovable-uploads/8d576b2d-5d89-4d8d-b159-a0b94b54de16.png" 
+          alt="Zambia Salaah Times Logo" 
+          className="w-20 h-20 object-contain"
+        />
       </div>
       
       <button

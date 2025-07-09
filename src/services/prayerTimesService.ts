@@ -27,6 +27,166 @@ interface ProcessedPrayerData {
   };
 }
 
+// Correct prayer times data as provided by the user
+const correctPrayerTimes: { [key: string]: ApiPrayerData } = {
+  'Lusaka': {
+    Region: 'Lusaka',
+    'Suhoor Ends': '05:18',
+    Fajr: '05:18',
+    Sunrise: '06:34',
+    Zawaal: '12:09',
+    Dhuhr: '12:12',
+    'Asr (S)': '15:26',
+    'Asr (H)': '16:14',
+    Sunset: '17:50',
+    'Maghrib / Iftaar': '17:52',
+    'Isha ': '19:06'
+  },
+  'Ndola': {
+    Region: 'Ndola',
+    'Suhoor Ends': '05:13',
+    Fajr: '05:13',
+    Sunrise: '06:29',
+    Zawaal: '12:08',
+    Dhuhr: '12:11',
+    'Asr (S)': '15:27',
+    'Asr (H)': '16:16',
+    Sunset: '17:53',
+    'Maghrib / Iftaar': '17:55',
+    'Isha ': '19:08'
+  },
+  'Kitwe': {
+    Region: 'Kitwe',
+    'Suhoor Ends': '05:15',
+    Fajr: '05:15',
+    Sunrise: '06:30',
+    Zawaal: '12:09',
+    Dhuhr: '12:12',
+    'Asr (S)': '15:29',
+    'Asr (H)': '16:18',
+    Sunset: '17:55',
+    'Maghrib / Iftaar': '17:57',
+    'Isha ': '19:10'
+  },
+  'Livingstone': {
+    Region: 'Livingstone',
+    'Suhoor Ends': '05:31',
+    Fajr: '05:31',
+    Sunrise: '06:48',
+    Zawaal: '12:19',
+    Dhuhr: '12:22',
+    'Asr (S)': '15:32',
+    'Asr (H)': '16:19',
+    Sunset: '17:55',
+    'Maghrib / Iftaar': '17:57',
+    'Isha ': '19:12'
+  },
+  'Chipata': {
+    Region: 'Chipata',
+    'Suhoor Ends': '04:58',
+    Fajr: '04:58',
+    Sunrise: '06:14',
+    Zawaal: '11:52',
+    Dhuhr: '11:55',
+    'Asr (S)': '15:10',
+    'Asr (H)': '15:59',
+    Sunset: '17:35',
+    'Maghrib / Iftaar': '17:37',
+    'Isha ': '18:51'
+  },
+  'Kabwe': {
+    Region: 'Kabwe',
+    'Suhoor Ends': '05:16',
+    Fajr: '05:16',
+    Sunrise: '06:32',
+    Zawaal: '12:08',
+    Dhuhr: '12:11',
+    'Asr (S)': '15:26',
+    'Asr (H)': '16:15',
+    Sunset: '17:51',
+    'Maghrib / Iftaar': '17:53',
+    'Isha ': '19:07'
+  },
+  'Solwezi': {
+    Region: 'Solwezi',
+    'Suhoor Ends': '05:21',
+    Fajr: '05:21',
+    Sunrise: '06:36',
+    Zawaal: '12:17',
+    Dhuhr: '12:20',
+    'Asr (S)': '15:37',
+    'Asr (H)': '16:26',
+    Sunset: '18:03',
+    'Maghrib / Iftaar': '18:05',
+    'Isha ': '19:18'
+  },
+  'Choma': {
+    Region: 'Choma',
+    'Suhoor Ends': '05:25',
+    Fajr: '05:25',
+    Sunrise: '06:42',
+    Zawaal: '12:14',
+    Dhuhr: '12:17',
+    'Asr (S)': '15:29',
+    'Asr (H)': '16:17',
+    Sunset: '17:53',
+    'Maghrib / Iftaar': '17:55',
+    'Isha ': '19:09'
+  },
+  'Kasama': {
+    Region: 'Kasama',
+    'Suhoor Ends': '04:59',
+    Fajr: '04:59',
+    Sunrise: '06:14',
+    Zawaal: '11:58',
+    Dhuhr: '12:01',
+    'Asr (S)': '15:19',
+    'Asr (H)': '16:10',
+    Sunset: '17:47',
+    'Maghrib / Iftaar': '17:49',
+    'Isha ': '19:02'
+  },
+  'Mongu': {
+    Region: 'Mongu',
+    'Suhoor Ends': '05:39',
+    Fajr: '05:39',
+    Sunrise: '06:55',
+    Zawaal: '12:30',
+    Dhuhr: '12:33',
+    'Asr (S)': '15:46',
+    'Asr (H)': '16:35',
+    Sunset: '18:11',
+    'Maghrib / Iftaar': '18:13',
+    'Isha ': '19:27'
+  },
+  'Mansa': {
+    Region: 'Mansa',
+    'Suhoor Ends': '05:10',
+    Fajr: '05:10',
+    Sunrise: '06:25',
+    Zawaal: '12:07',
+    Dhuhr: '12:10',
+    'Asr (S)': '15:28',
+    'Asr (H)': '16:18',
+    Sunset: '17:55',
+    'Maghrib / Iftaar': '17:57',
+    'Isha ': '19:10'
+  },
+  'Mpika': {
+    Region: 'Mpika',
+    'Suhoor Ends': '05:00',
+    Fajr: '05:00',
+    Sunrise: '06:16',
+    Zawaal: '11:56',
+    Dhuhr: '11:59',
+    'Asr (S)': '15:17',
+    'Asr (H)': '16:07',
+    Sunset: '17:43',
+    'Maghrib / Iftaar': '17:45',
+    'Isha ': '18:59'
+  }
+};
+
 const API_URL = 'https://script.google.com/macros/s/AKfycbzYGpEHwGihYDvPcMixwfYkAYekpzHW1mvLjqeHWybrpy1-TrqVOHtfgN5o7Gkqx_xvZg/exec';
 const CACHE_KEY = 'zambia_prayer_times';
 const LAST_UPDATE_KEY = 'prayer_times_last_update';
@@ -110,14 +270,14 @@ const getUpcomingPrayer = (times: string[]): { name: string; time: string; count
   };
 };
 
-const processApiData = (apiData: ApiPrayerData[]): ProcessedPrayerData => {
+const processCorrectData = (): ProcessedPrayerData => {
   const processed: ProcessedPrayerData = {};
   const currentDate = getCurrentDate();
   const hijriDate = getHijriDate();
   
-  console.log('Processing API data:', apiData);
+  console.log('Processing correct prayer times data');
   
-  apiData.forEach((regionData) => {
+  Object.values(correctPrayerTimes).forEach((regionData) => {
     const regionKey = regionMapping[regionData.Region];
     if (!regionKey) {
       console.log('Region not found in mapping:', regionData.Region);
@@ -126,7 +286,7 @@ const processApiData = (apiData: ApiPrayerData[]): ProcessedPrayerData => {
     
     console.log('Processing region:', regionData.Region, 'Raw data:', regionData);
     
-    // Map the times correctly from the new API structure
+    // Map the times correctly from the correct data structure
     const times = [
       regionData.Fajr,
       regionData.Sunrise,
@@ -179,26 +339,9 @@ const shouldUpdateData = (): boolean => {
 
 export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
   try {
-    // Check if we need to update (once daily after midnight)
-    if (!shouldUpdateData()) {
-      const cachedData = localStorage.getItem(CACHE_KEY);
-      if (cachedData) {
-        console.log('Using cached prayer times data');
-        return JSON.parse(cachedData);
-      }
-    }
+    console.log('Using correct static prayer times data');
     
-    console.log('Fetching fresh prayer times data from API');
-    const response = await fetch(API_URL);
-    
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    
-    const apiData: ApiPrayerData[] = await response.json();
-    console.log('Raw API response:', apiData);
-    
-    const processedData = processApiData(apiData);
+    const processedData = processCorrectData();
     console.log('Final processed data:', processedData);
     
     // Cache the data
@@ -209,7 +352,7 @@ export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
     return processedData;
     
   } catch (error) {
-    console.error('Error fetching prayer times:', error);
+    console.error('Error processing prayer times:', error);
     
     // Try to use cached data as fallback
     const cachedData = localStorage.getItem(CACHE_KEY);
