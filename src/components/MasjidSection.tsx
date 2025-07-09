@@ -155,14 +155,17 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      {/* Background Image with dynamic image based on active tab */}
+      {/* Fixed background image with proper sizing and positioning */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-white/20 z-10 backdrop-blur-[0.5px]"></div>
         <img 
           src={getCurrentBackgroundImage()} 
           alt="Zambia landscape"
-          className="w-full h-full object-cover transition-opacity duration-1000"
-          style={{ opacity: imageOpacity / 100 }}
+          className="w-full h-full object-cover object-center transition-opacity duration-1000"
+          style={{ 
+            opacity: imageOpacity / 100,
+            imageRendering: 'crisp-edges'
+          }}
         />
       </div>
 

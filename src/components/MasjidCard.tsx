@@ -13,43 +13,43 @@ interface MasjidCardProps {
 export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedTime }: MasjidCardProps) => {
   const prayerColors = {
     fajr: { 
-      gradient: 'from-[#2A3B29] to-[#3B4D3A]', 
-      muted: 'from-[#2A3B29]/80 to-[#3B4D3A]/80',
+      gradient: 'from-emerald-700 to-emerald-800', 
+      muted: 'from-emerald-600/80 to-emerald-700/80',
       text: 'text-white'
     },
     dhuhr: { 
-      gradient: 'from-[#6B5D42] to-[#8C7C58]', 
-      muted: 'from-[#6B5D42]/80 to-[#8C7C58]/80',
+      gradient: 'from-amber-600 to-amber-700', 
+      muted: 'from-amber-500/80 to-amber-600/80',
       text: 'text-white'
     },
     asr: { 
-      gradient: 'from-[#6B453C] to-[#875F52]', 
-      muted: 'from-[#6B453C]/80 to-[#875F52]/80',
+      gradient: 'from-orange-600 to-orange-700', 
+      muted: 'from-orange-500/80 to-orange-600/80',
       text: 'text-white'
     },
     isha: { 
-      gradient: 'from-[#3A2F3F] to-[#4B4155]', 
-      muted: 'from-[#3A2F3F]/80 to-[#4B4155]/80',
+      gradient: 'from-indigo-700 to-indigo-800', 
+      muted: 'from-indigo-600/80 to-indigo-700/80',
       text: 'text-white'
     }
   };
 
-  // Province badge colors with specific styling as requested
+  // Fixed province badge colors with proper contrast and visibility
   const getProvinceBadgeStyle = (province: string) => {
     const provinceColors = {
-      'Lusaka': 'bg-emerald-100 text-emerald-900 border-emerald-200 font-semibold',
-      'Eastern': 'bg-red-100 text-red-900 border-red-200 font-semibold',
-      'Southern': 'bg-blue-100 text-blue-900 border-blue-200 font-semibold',
-      'Copperbelt': 'bg-amber-100 text-amber-800 border-amber-200',
-      'Central': 'bg-purple-100 text-purple-800 border-purple-200',
-      'Northern': 'bg-teal-100 text-teal-800 border-teal-200',
-      'Luapula': 'bg-indigo-100 text-indigo-800 border-indigo-200',
-      'North-Western': 'bg-rose-100 text-rose-800 border-rose-200',
-      'Western': 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      'Muchinga': 'bg-violet-100 text-violet-800 border-violet-200'
+      'Lusaka': 'bg-emerald-500 text-white border-emerald-600 font-semibold shadow-sm',
+      'Eastern': 'bg-red-500 text-white border-red-600 font-semibold shadow-sm',
+      'Southern': 'bg-blue-500 text-white border-blue-600 font-semibold shadow-sm',
+      'Copperbelt': 'bg-amber-500 text-white border-amber-600 font-semibold shadow-sm',
+      'Central': 'bg-purple-500 text-white border-purple-600 font-semibold shadow-sm',
+      'Northern': 'bg-teal-500 text-white border-teal-600 font-semibold shadow-sm',
+      'Luapula': 'bg-indigo-500 text-white border-indigo-600 font-semibold shadow-sm',
+      'North-Western': 'bg-rose-500 text-white border-rose-600 font-semibold shadow-sm',
+      'Western': 'bg-cyan-500 text-white border-cyan-600 font-semibold shadow-sm',
+      'Muchinga': 'bg-violet-500 text-white border-violet-600 font-semibold shadow-sm'
     };
     
-    return provinceColors[province as keyof typeof provinceColors] || 'bg-gray-100 text-gray-800 border-gray-200';
+    return provinceColors[province as keyof typeof provinceColors] || 'bg-gray-500 text-white border-gray-600 font-semibold shadow-sm';
   };
 
   return (
@@ -67,7 +67,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
             </p>
             <Badge 
               variant="outline" 
-              className={`text-xs font-medium border ${getProvinceBadgeStyle(masjid.province)}`}
+              className={`text-xs border-2 ${getProvinceBadgeStyle(masjid.province)}`}
             >
               {masjid.province} Province
             </Badge>
