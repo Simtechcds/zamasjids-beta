@@ -11,10 +11,26 @@ interface MasjidCardProps {
 
 export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedTime }: MasjidCardProps) => {
   const prayerColors = {
-    fajr: { gradient: 'from-[#3B4D3A] to-[#566E52]', muted: 'from-[#3B4D3A]/50 to-[#566E52]/50' },
-    dhuhr: { gradient: 'from-[#8C7C58] to-[#B2A377]', muted: 'from-[#8C7C58]/50 to-[#B2A377]/50' },
-    asr: { gradient: 'from-[#875F52] to-[#A77A6C]', muted: 'from-[#875F52]/50 to-[#A77A6C]/50' },
-    isha: { gradient: 'from-[#4B4155] to-[#6A5C74]', muted: 'from-[#4B4155]/50 to-[#6A5C74]/50' }
+    fajr: { 
+      gradient: 'from-[#2A3B29] to-[#3B4D3A]', 
+      muted: 'from-[#2A3B29]/80 to-[#3B4D3A]/80',
+      text: 'text-white'
+    },
+    dhuhr: { 
+      gradient: 'from-[#6B5D42] to-[#8C7C58]', 
+      muted: 'from-[#6B5D42]/80 to-[#8C7C58]/80',
+      text: 'text-white'
+    },
+    asr: { 
+      gradient: 'from-[#6B453C] to-[#875F52]', 
+      muted: 'from-[#6B453C]/80 to-[#875F52]/80',
+      text: 'text-white'
+    },
+    isha: { 
+      gradient: 'from-[#3A2F3F] to-[#4B4155]', 
+      muted: 'from-[#3A2F3F]/80 to-[#4B4155]/80',
+      text: 'text-white'
+    }
   };
 
   return (
@@ -53,8 +69,8 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
               className={`
                 rounded-lg p-3 text-center transition-all duration-200 border-2
                 ${isSelected 
-                  ? `bg-gradient-to-r ${colors.gradient} text-white border-white/30 shadow-md` 
-                  : `bg-gradient-to-r ${colors.muted} text-slate-700 border-transparent hover:border-white/20`
+                  ? `bg-gradient-to-r ${colors.gradient} ${colors.text} border-white/30 shadow-md` 
+                  : `bg-gradient-to-r ${colors.muted} ${colors.text} border-transparent hover:border-white/20`
                 }
               `}
             >

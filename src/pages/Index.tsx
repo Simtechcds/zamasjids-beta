@@ -6,6 +6,7 @@ import { ImagePanel } from '@/components/ImagePanel';
 import { RegionsPanel } from '@/components/RegionsPanel';
 import { ProTip } from '@/components/ProTip';
 import { MasjidSection } from '@/components/MasjidSection';
+import { Footer } from '@/components/Footer';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
 
 const Index = () => {
@@ -108,7 +109,7 @@ const Index = () => {
       <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-amber-400 mx-auto mb-4"></div>
-          <p className="text-xl text-amber-400">Loading prayer times...</p>
+          <p className="text-xl text-amber-400">Loading Zambia Times...</p>
         </div>
       </div>
     );
@@ -140,6 +141,8 @@ const Index = () => {
         backgroundImages={backgroundImages}
         setBackgroundImages={setBackgroundImages}
       />
+
+      <Footer />
 
       {showImagePanel && (
         <ImagePanel
