@@ -34,17 +34,17 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
     }
   };
 
-  // Province badge colors - muted and subtle
+  // Province badge colors with specific styling as requested
   const getProvinceBadgeStyle = (province: string) => {
     const provinceColors = {
-      'Lusaka': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      'Lusaka': 'bg-emerald-100 text-emerald-900 border-emerald-200 font-semibold',
+      'Eastern': 'bg-red-100 text-red-900 border-red-200 font-semibold',
+      'Southern': 'bg-blue-100 text-blue-900 border-blue-200 font-semibold',
       'Copperbelt': 'bg-amber-100 text-amber-800 border-amber-200',
-      'Central': 'bg-blue-100 text-blue-800 border-blue-200',
-      'Eastern': 'bg-purple-100 text-purple-800 border-purple-200',
+      'Central': 'bg-purple-100 text-purple-800 border-purple-200',
       'Northern': 'bg-teal-100 text-teal-800 border-teal-200',
       'Luapula': 'bg-indigo-100 text-indigo-800 border-indigo-200',
       'North-Western': 'bg-rose-100 text-rose-800 border-rose-200',
-      'Southern': 'bg-orange-100 text-orange-800 border-orange-200',
       'Western': 'bg-cyan-100 text-cyan-800 border-cyan-200',
       'Muchinga': 'bg-violet-100 text-violet-800 border-violet-200'
     };
