@@ -1,4 +1,3 @@
-
 interface MasjidData {
   Masjid: string;
   Fajr: string;
@@ -50,6 +49,7 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
         const lusakaData: MasjidJsonData = JSON.parse(lusakaText);
         lusakaMasjids = lusakaData[currentDateKey] || [];
         console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
+        console.log('Sample Lusaka masjid data:', lusakaMasjids[0]);
       } else {
         console.log('Lusaka JSON file not available, status:', lusakaResponse.status);
       }
@@ -66,6 +66,7 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
         const regionsData: MasjidJsonData = JSON.parse(regionsText);
         regionsMasjids = regionsData[currentDateKey] || [];
         console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
+        console.log('Sample Regions masjid data:', regionsMasjids[0]);
       } else {
         console.log('Regions JSON file not available, status:', regionsResponse.status);
       }
@@ -108,7 +109,6 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
   }
 };
 
-// Comprehensive fallback sample data for when JSON files are not available
 const getFallbackMasjidData = (): MasjidData[] => {
   return [
     {
@@ -267,21 +267,31 @@ const getFallbackMasjidData = (): MasjidData[] => {
 export const processMasjidData = (rawData: MasjidData[]) => {
   console.log('Processing masjid data:', rawData.length, 'items');
   
-  return rawData.map((masjid, index) => ({
-    id: index + 1,
-    name: masjid.Masjid,
-    location: `${masjid["Area / Region"]}, ${masjid.City}, ${masjid.Province}`,
-    prayerTimes: {
+  return rawData.map((masjid, index) => {
+    console.log(`Processing masjid ${index + 1}:`, {
+      name: masjid.Masjid,
       fajr: masjid.Fajr,
       dhuhr: masjid.Dhuhr,
       asr: masjid.Asr,
-      isha: masjid.Esha // Correctly mapping Esha from JSON to isha in interface
-    },
-    isFavorite: false,
-    area: masjid["Area / Region"],
-    city: masjid.City,
-    province: masjid.Province
-  }));
+      esha: masjid.Esha
+    });
+    
+    return {
+      id: index + 1,
+      name: masjid.Masjid,
+      location: `${masjid["Area / Region"]}, ${masjid.City}, ${masjid.Province}`,
+      prayerTimes: {
+        fajr: masjid.Fajr,
+        dhuhr: masjid.Dhuhr,
+        asr: masjid.Asr,
+        isha: masjid.Esha // Correctly mapping Esha from JSON to isha
+      },
+      isFavorite: false,
+      area: masjid["Area / Region"],
+      city: masjid.City,
+      province: masjid.Province
+    };
+  });
 };
 
 // Function to clear cache (useful for debugging)
