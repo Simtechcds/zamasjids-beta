@@ -1,11 +1,9 @@
 
 import { useState } from 'react';
 import { Building, ChevronDown, ChevronUp } from 'lucide-react';
-import { useIslamicDate } from '@/hooks/useIslamicDate';
 
 export const WelcomeHeader = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const { islamicDate } = useIslamicDate();
 
   return (
     <div className="text-center mb-12">
@@ -32,11 +30,8 @@ export const WelcomeHeader = () => {
       </button>
       
       <div className="mb-4">
-        <p className="text-xl md:text-2xl text-slate-600 font-medium mb-2">
+        <p className="text-xl md:text-2xl text-slate-600 font-medium">
           Discover and bookmark your preferred masjids
-        </p>
-        <p className="text-sm text-slate-500">
-          {islamicDate}
         </p>
       </div>
       

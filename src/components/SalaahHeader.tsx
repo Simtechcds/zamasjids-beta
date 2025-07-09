@@ -1,6 +1,7 @@
 
 import { PrayerTimesGrid } from './PrayerTimesGrid';
 import { CountdownBlocks } from './CountdownBlocks';
+import { useIslamicDate } from '@/hooks/useIslamicDate';
 
 interface SalaahHeaderProps {
   currentData: any;
@@ -21,6 +22,8 @@ export const SalaahHeader = ({
   onDrop,
   onOpacityChange
 }: SalaahHeaderProps) => {
+  const { islamicDate } = useIslamicDate();
+
   return (
     <header 
       className="relative min-h-screen overflow-hidden transition-all duration-700 ease-out cursor-pointer"
@@ -47,7 +50,7 @@ export const SalaahHeader = ({
             {currentData.name} • {currentData.date}
           </p>
           <p className="text-lg text-amber-300/80 mt-2 drop-shadow-lg">
-            {currentData.hijri}
+            {islamicDate}
           </p>
         </div>
 

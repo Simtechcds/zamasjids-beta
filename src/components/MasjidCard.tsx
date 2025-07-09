@@ -11,71 +11,62 @@ interface MasjidCardProps {
 
 export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedTime }: MasjidCardProps) => {
   const prayerColors = {
-    fajr: 'from-green-800 to-green-700',
-    dhuhr: 'from-yellow-600 to-yellow-500', 
-    asr: 'from-orange-600 to-orange-500',
-    isha: 'from-indigo-700 to-indigo-600'
-  };
-
-  const getPrayerStyle = (prayer: string, time: string) => {
-    const isSelected = selectedPrayer === prayer && selectedTime === time;
-    const baseClasses = `p-3 rounded-lg text-white font-semibold text-center transition-all duration-300`;
-    
-    if (isSelected) {
-      return `${baseClasses} bg-gradient-to-br ${prayerColors[prayer as keyof typeof prayerColors]} shadow-lg transform scale-105`;
-    }
-    
-    return `${baseClasses} bg-gradient-to-br ${prayerColors[prayer as keyof typeof prayerColors]} opacity-70 hover:opacity-90`;
+    fajr: { gradient: 'from-[#3B4D3A] to-[#566E52]', muted: 'from-[#3B4D3A]/50 to-[#566E52]/50' },
+    dhuhr: { gradient: 'from-[#8C7C58] to-[#B2A377]', muted: 'from-[#8C7C58]/50 to-[#B2A377]/50' },
+    asr: { gradient: 'from-[#875F52] to-[#A77A6C]', muted: 'from-[#875F52]/50 to-[#A77A6C]/50' },
+    isha: { gradient: 'from-[#4B4155] to-[#6A5C74]', muted: 'from-[#4B4155]/50 to-[#6A5C74]/50' }
   };
 
   return (
-    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/20 hover:shadow-lg transition-all duration-300">
+    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center space-x-2">
-          <MapPin className="w-5 h-5 text-slate-600" />
+        <div className="flex items-center gap-2">
+          <MapPin className="w-4 h-4 text-slate-600" />
           <div>
-            <h3 className="font-bold text-slate-800 text-lg">{masjid.name}</h3>
-            <p className="text-slate-600 text-sm">{masjid.location}</p>
+            <h3 className="text-lg font-bold text-slate-800">{masjid.name}</h3>
+            <p className="text-sm text-slate-600">{masjid.location}</p>
           </div>
         </div>
-        
         <button
           onClick={() => onToggleFavorite(masjid.id)}
-          className="p-2 hover:bg-white/30 rounded-full transition-all duration-200"
-          title="Click to favorite this masjid"
+          className="p-2 hover:bg-white/20 rounded-full transition-colors duration-200"
         >
           <Star 
-            className={`w-6 h-6 transition-colors duration-200 ${
-              masjid.isFavorite 
-                ? 'fill-yellow-400 text-yellow-400' 
-                : 'text-slate-400 hover:text-yellow-400'
-            }`} 
+            className={`w-5 h-5 ${masjid.isFavorite 
+              ? 'fill-yellow-400 text-yellow-400' 
+              : 'text-slate-400 hover:text-yellow-400'
+            }`}
           />
         </button>
       </div>
 
       {/* Prayer Times Grid */}
       <div className="grid grid-cols-2 gap-3">
-        <div className={getPrayerStyle('fajr', masjid.prayerTimes.fajr)}>
-          <div className="text-sm opacity-90">Fajr</div>
-          <div className="text-lg font-bold">{masjid.prayerTimes.fajr}</div>
-        </div>
-        
-        <div className={getPrayerStyle('dhuhr', masjid.prayerTimes.dhuhr)}>
-          <div className="text-sm opacity-90">Dhuhr</div>
-          <div className="text-lg font-bold">{masjid.prayerTimes.dhuhr}</div>
-        </div>
-        
-        <div className={getPrayerStyle('asr', masjid.prayerTimes.asr)}>
-          <div className="text-sm opacity-90">Asr</div>
-          <div className="text-lg font-bold">{masjid.prayerTimes.asr}</div>
-        </div>
-        
-        <div className={getPrayerStyle('isha', masjid.prayerTimes.isha)}>
-          <div className="text-sm opacity-90">Isha</div>
-          <div className="text-lg font-bold">{masjid.prayerTimes.isha}</div>
-        </div>
+        {Object.entries(masjid.prayerTimes).map(([prayer, time]) => {
+          const isSelected = selectedPrayer === prayer && selectedTime === time;
+          const colors = prayerColors[prayer as keyof typeof prayerColors];
+          
+          return (
+            <div
+              key={prayer}
+              className={`
+                rounded-lg p-3 text-center transition-all duration-200 border-2
+                ${isSelected 
+                  ? `bg-gradient-to-r ${colors.gradient} text-white border-white/30 shadow-md` 
+                  : `bg-gradient-to-r ${colors.muted} text-slate-700 border-transparent hover:border-white/20`
+                }
+              `}
+            >
+              <p className="text-xs font-semibold capitalize mb-1 opacity-90">
+                {prayer}
+              </p>
+              <p className="text-sm font-bold">
+                {time}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

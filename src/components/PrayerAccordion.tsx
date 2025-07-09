@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, ArrowUp } from 'lucide-react';
 import { Button } from './ui/button';
 
 interface PrayerAccordionProps {
@@ -11,19 +11,51 @@ interface PrayerAccordionProps {
 
 export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }: PrayerAccordionProps) => {
   const [expandedPrayer, setExpandedPrayer] = useState<string | null>(null);
+  const [showScrollToTop, setShowScrollToTop] = useState(false);
 
   const prayers = [
-    { name: 'fajr', label: 'Fajr', baseTime: '05:15', color: 'from-green-700 to-green-600', bgColor: 'bg-green-50', borderColor: 'border-green-200' },
-    { name: 'dhuhr', label: 'Dhuhr', baseTime: '12:45', color: 'from-yellow-500 to-yellow-400', bgColor: 'bg-yellow-50', borderColor: 'border-yellow-200' },
-    { name: 'asr', label: 'Asr', baseTime: '16:15', color: 'from-orange-500 to-orange-400', bgColor: 'bg-orange-50', borderColor: 'border-orange-200' },
-    { name: 'isha', label: 'Isha', baseTime: '19:45', color: 'from-indigo-600 to-indigo-500', bgColor: 'bg-indigo-50', borderColor: 'border-indigo-200' }
+    { 
+      name: 'fajr', 
+      label: 'Fajr', 
+      baseTime: '05:15', 
+      color: 'from-[#3B4D3A] to-[#566E52]', 
+      bgColor: 'bg-[#3B4D3A]/10', 
+      borderColor: 'border-[#566E52]/30',
+      hoverColor: 'hover:bg-[#3B4D3A]/20'
+    },
+    { 
+      name: 'dhuhr', 
+      label: 'Dhuhr', 
+      baseTime: '12:45', 
+      color: 'from-[#8C7C58] to-[#B2A377]', 
+      bgColor: 'bg-[#8C7C58]/10', 
+      borderColor: 'border-[#B2A377]/30',
+      hoverColor: 'hover:bg-[#8C7C58]/20'
+    },
+    { 
+      name: 'asr', 
+      label: 'Asr', 
+      baseTime: '16:15', 
+      color: 'from-[#875F52] to-[#A77A6C]', 
+      bgColor: 'bg-[#875F52]/10', 
+      borderColor: 'border-[#A77A6C]/30',
+      hoverColor: 'hover:bg-[#875F52]/20'
+    },
+    { 
+      name: 'isha', 
+      label: 'Isha', 
+      baseTime: '19:45', 
+      color: 'from-[#4B4155] to-[#6A5C74]', 
+      bgColor: 'bg-[#4B4155]/10', 
+      borderColor: 'border-[#6A5C74]/30',
+      hoverColor: 'hover:bg-[#4B4155]/20'
+    }
   ];
 
   const generateTimeOptions = (baseTime: string) => {
     const [hours, minutes] = baseTime.split(':').map(Number);
     const times = [];
     
-    // Generate times ±15 minutes in 5-minute increments
     for (let offset = -15; offset <= 15; offset += 5) {
       const totalMinutes = hours * 60 + minutes + offset;
       const newHours = Math.floor(totalMinutes / 60);
@@ -43,54 +75,84 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange }
 
   const handleTimeClick = (prayer: string, time: string) => {
     onFilterChange(prayer, time);
+    
+    // On mobile, scroll to results and show back-to-top button
+    if (window.innerWidth < 1024) {
+      setTimeout(() => {
+        const resultsSection = document.getElementById('filter-results');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth' });
+          setShowScrollToTop(true);
+        }
+      }, 300);
+    }
+  };
+
+  const scrollToTop = () => {
+    const filterSection = document.getElementById('filter-accordion');
+    if (filterSection) {
+      filterSection.scrollIntoView({ behavior: 'smooth' });
+      setShowScrollToTop(false);
+    }
   };
 
   return (
-    <div className="space-y-2">
-      {prayers.map((prayer) => {
-        const isExpanded = expandedPrayer === prayer.name;
-        const timeOptions = generateTimeOptions(prayer.baseTime);
-        
-        return (
-          <div key={prayer.name} className="border border-white/20 rounded-lg overflow-hidden">
-            {/* Prayer Header */}
-            <button
-              onClick={() => handlePrayerClick(prayer.name)}
-              className={`w-full p-4 text-left flex items-center justify-between bg-gradient-to-r ${prayer.color} text-white font-semibold hover:opacity-90 transition-opacity duration-200`}
-            >
-              <span>{prayer.label}</span>
-              {isExpanded ? (
-                <ChevronUp className="w-5 h-5" />
-              ) : (
-                <ChevronDown className="w-5 h-5" />
-              )}
-            </button>
+    <div className="relative">
+      <div id="filter-accordion" className="space-y-2">
+        {prayers.map((prayer) => {
+          const isExpanded = expandedPrayer === prayer.name;
+          const timeOptions = generateTimeOptions(prayer.baseTime);
+          
+          return (
+            <div key={prayer.name} className="border border-white/20 rounded-lg overflow-hidden">
+              <button
+                onClick={() => handlePrayerClick(prayer.name)}
+                className={`w-full p-4 text-left flex items-center justify-between bg-gradient-to-r ${prayer.color} text-white font-semibold hover:opacity-90 transition-opacity duration-200`}
+              >
+                <span>{prayer.label}</span>
+                {isExpanded ? (
+                  <ChevronUp className="w-5 h-5" />
+                ) : (
+                  <ChevronDown className="w-5 h-5" />
+                )}
+              </button>
 
-            {/* Time Options */}
-            {isExpanded && (
-              <div className={`${prayer.bgColor} p-3`}>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-2">
-                  {timeOptions.map((time) => (
-                    <button
-                      key={time}
-                      onClick={() => handleTimeClick(prayer.name, time)}
-                      className={`
-                        px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-200
-                        ${selectedPrayer === prayer.name && selectedTime === time
-                          ? `bg-gradient-to-r ${prayer.color} text-white ${prayer.borderColor} shadow-md`
-                          : `bg-white text-slate-700 ${prayer.borderColor} hover:${prayer.bgColor} hover:shadow-sm`
-                        }
-                      `}
-                    >
-                      {time}
-                    </button>
-                  ))}
+              {isExpanded && (
+                <div className={`${prayer.bgColor} p-3`}>
+                  <div className="flex flex-col gap-2">
+                    {timeOptions.map((time) => (
+                      <button
+                        key={time}
+                        onClick={() => handleTimeClick(prayer.name, time)}
+                        className={`
+                          px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-200
+                          ${selectedPrayer === prayer.name && selectedTime === time
+                            ? `bg-gradient-to-r ${prayer.color} text-white ${prayer.borderColor} shadow-md`
+                            : `bg-white text-slate-700 ${prayer.borderColor} ${prayer.hoverColor} hover:shadow-sm`
+                          }
+                        `}
+                      >
+                        {time}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        );
-      })}
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Mobile scroll-to-top button */}
+      {showScrollToTop && (
+        <Button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 z-50 rounded-full w-12 h-12 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 shadow-lg lg:hidden"
+          size="sm"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </Button>
+      )}
     </div>
   );
 };

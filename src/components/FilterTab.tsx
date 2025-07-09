@@ -50,7 +50,7 @@ export const FilterTab = ({
       </div>
 
       {/* Right Content Area - Filtered Results */}
-      <div className="flex-1">
+      <div id="filter-results" className="flex-1">
         <div className="mb-6">
           {selectedPrayer && selectedTime ? (
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
