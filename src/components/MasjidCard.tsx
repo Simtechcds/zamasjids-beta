@@ -13,23 +13,23 @@ interface MasjidCardProps {
 export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedTime }: MasjidCardProps) => {
   const prayerColors = {
     fajr: { 
-      gradient: 'from-emerald-700 to-emerald-800', 
-      muted: 'from-emerald-600/80 to-emerald-700/80',
+      gradient: 'from-[#2A3B29]/80 to-[#3B4D3A]/80', 
+      muted: 'from-[#2A3B29]/80 to-[#3B4D3A]/80',
       text: 'text-white'
     },
     dhuhr: { 
-      gradient: 'from-amber-600 to-amber-700', 
-      muted: 'from-amber-500/80 to-amber-600/80',
+      gradient: 'from-[#6B5D42]/80 to-[#8C7C58]/80', 
+      muted: 'from-[#6B5D42]/80 to-[#8C7C58]/80',
       text: 'text-white'
     },
     asr: { 
-      gradient: 'from-orange-600 to-orange-700', 
-      muted: 'from-orange-500/80 to-orange-600/80',
+      gradient: 'from-[#6B453C]/80 to-[#875F52]/80', 
+      muted: 'from-[#6B453C]/80 to-[#875F52]/80',
       text: 'text-white'
     },
     isha: { 
-      gradient: 'from-indigo-700 to-indigo-800', 
-      muted: 'from-indigo-600/80 to-indigo-700/80',
+      gradient: 'from-[#3A2F3F]/80 to-[#4B4155]/80', 
+      muted: 'from-[#3A2F3F]/80 to-[#4B4155]/80',
       text: 'text-white'
     }
   };

@@ -275,7 +275,7 @@ export const processMasjidData = (rawData: MasjidData[]) => {
       fajr: masjid.Fajr,
       dhuhr: masjid.Dhuhr,
       asr: masjid.Asr,
-      isha: masjid.Esha // Fixed: Map "Esha" from JSON to "isha" in the interface
+      isha: masjid.Esha // Correctly mapping Esha from JSON to isha in interface
     },
     isFavorite: false,
     area: masjid["Area / Region"],
