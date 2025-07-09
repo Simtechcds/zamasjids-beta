@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { WelcomeHeader } from './WelcomeHeader';
 import { MasjidTabs } from './MasjidTabs';
@@ -154,16 +155,17 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      {/* Fixed background image with reduced blur and proper sizing */}
+      {/* Clear, sharp background image */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-white/10 z-10"></div>
+        <div className="absolute inset-0 bg-white/5 z-10"></div>
         <img 
           src={getCurrentBackgroundImage()} 
           alt="Zambia landscape"
           className="w-full h-full object-cover object-center transition-opacity duration-1000"
           style={{ 
             opacity: imageOpacity / 100,
-            imageRendering: 'auto'
+            imageRendering: 'high-quality',
+            filter: 'none'
           }}
         />
       </div>
