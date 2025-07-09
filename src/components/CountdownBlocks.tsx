@@ -25,7 +25,7 @@ export const CountdownBlocks = ({ currentData, backgroundImage, imageOpacity }: 
                 <span>LIVE SEHRI</span>
               </div>
             </div>
-            <h3 className="text-lg font-semibold mb-1 text-teal-200 drop-shadow-lg">Subha Sadiq</h3>
+            <h3 className="text-lg font-semibold mb-1 text-teal-200 drop-shadow-lg">Suhoor Ends</h3>
             <div className="text-2xl font-bold text-white/80 mb-2">
               {currentData.sehri.countdown}
             </div>
@@ -49,7 +49,7 @@ export const CountdownBlocks = ({ currentData, backgroundImage, imageOpacity }: 
           <div className="relative z-10">
             <div className="mb-2">
               <div className="bg-amber-500 text-slate-950 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold">
-                <span>UPCOMING SALAAH</span>
+                <span>UPCOMING TIME</span>
               </div>
             </div>
             <h3 className="text-lg font-semibold mb-1 text-white drop-shadow-lg">{currentData.upcoming.name}</h3>
@@ -106,7 +106,7 @@ export const CountdownBlocks = ({ currentData, backgroundImage, imageOpacity }: 
           <div className="relative z-10">
             <div className="mb-3">
               <div className="bg-amber-500 text-slate-950 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold">
-                <span>UPCOMING SALAAH</span>
+                <span>UPCOMING TIME</span>
               </div>
             </div>
             <h3 className="text-xl font-semibold mb-2 text-white">{currentData.upcoming.name}</h3>
@@ -172,7 +172,7 @@ export const CountdownBlocks = ({ currentData, backgroundImage, imageOpacity }: 
                       <span>LIVE SEHRI</span>
                     </div>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2 text-teal-200">Subha Sadiq</h3>
+                  <h3 className="text-xl font-semibold mb-2 text-teal-200">Suhoor Ends</h3>
                   <div className="text-3xl font-bold text-white/80 mb-4">
                     {currentData.sehri.countdown}
                   </div>
@@ -202,7 +202,7 @@ export const CountdownBlocks = ({ currentData, backgroundImage, imageOpacity }: 
           <div className="relative z-10">
             <div className="mb-3">
               <div className="bg-amber-500 text-slate-950 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold">
-                <span>UPCOMING SALAAH</span>
+                <span>UPCOMING TIME</span>
               </div>
             </div>
             <h3 className="text-xl font-semibold mb-2 text-white">{currentData.upcoming.name}</h3>
@@ -268,7 +268,7 @@ export const CountdownBlocks = ({ currentData, backgroundImage, imageOpacity }: 
                       <span>LIVE SEHRI</span>
                     </div>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2 text-teal-200">Subha Sadiq</h3>
+                  <h3 className="text-xl font-semibold mb-2 text-teal-200">Suhoor Ends</h3>
                   <div className="text-3xl font-bold text-white/80 mb-4">
                     {currentData.sehri.countdown}
                   </div>

@@ -1,3 +1,4 @@
+
 import { salaahData as fallbackData } from '@/data/salaahData';
 
 interface ApiPrayerData {
@@ -26,7 +27,7 @@ interface ProcessedPrayerData {
   };
 }
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbzk9siOmurOj9_10g_GG2vkVaYgonzgbhIUMe3FEBnXtAss-0u2IEwlT87trWvehL__CA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwIDaLJnHFX1Z62Iq7Fp5A9EPw273jvRH60JeAkcaPdqQql3r4nDlqpBW8kjoDS4NSjmQ/exec';
 const CACHE_KEY = 'zambia_prayer_times';
 const LAST_UPDATE_KEY = 'prayer_times_last_update';
 
