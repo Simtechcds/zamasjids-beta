@@ -27,21 +27,66 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
     console.log('Fetching masjid data for date:', currentDateKey);
     
     // Fetch Lusaka masjids
+    console.log('Fetching Lusaka masjids...');
     const lusakaResponse = await fetch('/json/zmLUSAKA-m25.json');
-    const lusakaData: MasjidJsonData = await lusakaResponse.json();
+    console.log('Lusaka response status:', lusakaResponse.status);
+    
+    if (!lusakaResponse.ok) {
+      console.error('Failed to fetch Lusaka data:', lusakaResponse.status, lusakaResponse.statusText);
+      throw new Error(`Failed to fetch Lusaka data: ${lusakaResponse.status}`);
+    }
+    
+    const lusakaText = await lusakaResponse.text();
+    console.log('Lusaka response first 100 chars:', lusakaText.substring(0, 100));
+    
+    let lusakaData: MasjidJsonData;
+    try {
+      lusakaData = JSON.parse(lusakaText);
+    } catch (parseError) {
+      console.error('Failed to parse Lusaka JSON:', parseError);
+      console.error('Response text:', lusakaText);
+      throw new Error('Invalid JSON format for Lusaka data');
+    }
     
     // Fetch other regions masjids
+    console.log('Fetching Regions masjids...');
     const regionsResponse = await fetch('/json/zmREGIONS-m25.json');
-    const regionsData: MasjidJsonData = await regionsResponse.json();
+    console.log('Regions response status:', regionsResponse.status);
+    
+    if (!regionsResponse.ok) {
+      console.error('Failed to fetch Regions data:', regionsResponse.status, regionsResponse.statusText);
+      throw new Error(`Failed to fetch Regions data: ${regionsResponse.status}`);
+    }
+    
+    const regionsText = await regionsResponse.text();
+    console.log('Regions response first 100 chars:', regionsText.substring(0, 100));
+    
+    let regionsData: MasjidJsonData;
+    try {
+      regionsData = JSON.parse(regionsText);
+    } catch (parseError) {
+      console.error('Failed to parse Regions JSON:', parseError);
+      console.error('Response text:', regionsText);
+      throw new Error('Invalid JSON format for Regions data');
+    }
     
     // Get today's data from both files
     const lusakaMasjids = lusakaData[currentDateKey] || [];
     const regionsMasjids = regionsData[currentDateKey] || [];
     
+    console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
+    console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
+    
+    // Log available dates to debug
+    console.log('Available dates in Lusaka data:', Object.keys(lusakaData).slice(0, 10));
+    console.log('Available dates in Regions data:', Object.keys(regionsData).slice(0, 10));
+    
     // Combine all masjids
     const allMasjids = [...lusakaMasjids, ...regionsMasjids];
     
     console.log(`Found ${allMasjids.length} masjids for ${currentDateKey}`);
+    console.log('Sample masjid data:', allMasjids[0]);
+    
     return allMasjids;
     
   } catch (error) {
@@ -51,6 +96,8 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
 };
 
 export const processMasjidData = (rawData: MasjidData[]) => {
+  console.log('Processing masjid data:', rawData.length, 'items');
+  
   return rawData.map((masjid, index) => ({
     id: index + 1,
     name: masjid.Masjid,
