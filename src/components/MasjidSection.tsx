@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { WelcomeHeader } from './WelcomeHeader';
 import { MasjidTabs } from './MasjidTabs';
@@ -20,6 +21,14 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageOpacity, setImageOpacity] = useState(80);
   const [showImagePanel, setShowImagePanel] = useState(false);
+
+  // Default background image - the uploaded landscape
+  const defaultBackgroundImage = '/lovable-uploads/236abdca-4862-4475-9d20-30b093f26be9.png';
+  
+  // Use the uploaded image as default if no custom images are set
+  const currentBackgroundImage = backgroundImages.length > 0 
+    ? backgroundImages[currentImageIndex] 
+    : defaultBackgroundImage;
 
   const handleDoubleClick = () => {
     setShowImagePanel(!showImagePanel);
@@ -88,7 +97,8 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
         <div className="flex items-center justify-center py-16">
           <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-8 text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400 mx-auto mb-4"></div>
-            <p className="text-slate-700 font-medium">Loading masjids...</p>
+            <p className="text-slate-700 font-medium text-lg">Loading Zambia Masjid Times...</p>
+            <p className="text-slate-600 text-sm mt-2">Fetching prayer schedules for all regions</p>
           </div>
         </div>
       );
@@ -97,9 +107,9 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
     if (error) {
       return (
         <div className="flex items-center justify-center py-16">
-          <div className="bg-red-50 border border-red-200 rounded-xl p-8 text-center">
+          <div className="bg-red-50/80 backdrop-blur-md border border-red-200 rounded-xl p-8 text-center">
             <p className="text-red-700 font-medium">Error: {error}</p>
-            <p className="text-red-600 text-sm mt-2">Please check if the JSON files are available</p>
+            <p className="text-red-600 text-sm mt-2">Using sample data while we resolve the issue</p>
           </div>
         </div>
       );
@@ -134,12 +144,12 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      {/* Background Image */}
+      {/* Background Image with full intensity */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-white/60 z-10 backdrop-blur-[0.5px]"></div>
+        <div className="absolute inset-0 bg-white/20 z-10 backdrop-blur-[0.5px]"></div>
         <img 
-          src={backgroundImages[currentImageIndex]} 
-          alt="Background"
+          src={currentBackgroundImage} 
+          alt="Zambia landscape"
           className="w-full h-full object-cover transition-opacity duration-1000"
           style={{ opacity: imageOpacity / 100 }}
         />
@@ -162,7 +172,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
 
       {showImagePanel && (
         <ImagePanel
-          backgroundImages={backgroundImages}
+          backgroundImages={backgroundImages.length > 0 ? backgroundImages : [defaultBackgroundImage]}
           currentImageIndex={currentImageIndex}
           imageOpacity={imageOpacity}
           onClose={() => setShowImagePanel(false)}
