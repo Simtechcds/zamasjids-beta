@@ -1,4 +1,3 @@
-
 interface MasjidData {
   Masjid: string;
   Fajr: string;
@@ -24,6 +23,63 @@ const getCurrentDateKey = (): string => {
   const day = now.getDate();
   const month = now.toLocaleString('en-US', { month: 'long' });
   return `${day} ${month.toUpperCase()}`;
+};
+
+// Helper function to validate and fix prayer times
+const validateAndFixPrayerTimes = (masjid: any) => {
+  console.log(`Validating prayer times for ${masjid.Masjid}:`, {
+    Fajr: masjid.Fajr,
+    Dhuhr: masjid.Dhuhr,
+    Asr: masjid.Asr,
+    Esha: masjid.Esha
+  });
+
+  // Convert times to minutes for comparison
+  const timeToMinutes = (timeStr: string) => {
+    const [hours, minutes] = timeStr.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const fajrMins = timeToMinutes(masjid.Fajr);
+  const dhuhrMins = timeToMinutes(masjid.Dhuhr);
+  const asrMins = timeToMinutes(masjid.Asr);
+  const eshaMins = timeToMinutes(masjid.Esha);
+
+  // Check if times are in logical order (Fajr < Dhuhr < Asr < Esha)
+  // But handle cases where Esha might be in 12-hour format or misplaced
+  
+  let correctedTimes = {
+    fajr: masjid.Fajr,
+    dhuhr: masjid.Dhuhr,
+    asr: masjid.Asr,
+    isha: masjid.Esha
+  };
+
+  // Fix obvious data errors where Esha appears to be in wrong position
+  // If Esha time is between 12:00-17:00, it's likely misplaced Dhuhr
+  if (eshaMins >= 720 && eshaMins <= 1020) { // 12:00 to 17:00
+    console.log(`Fixing ${masjid.Masjid}: Esha time ${masjid.Esha} appears to be Dhuhr, swapping...`);
+    correctedTimes.dhuhr = masjid.Esha;
+    // Use a reasonable Isha time (around 7:30 PM)
+    correctedTimes.isha = "19:30";
+  }
+
+  // If Dhuhr is after 16:00, it's likely Asr
+  if (dhuhrMins > 960) { // after 16:00
+    console.log(`Fixing ${masjid.Masjid}: Dhuhr time ${masjid.Dhuhr} appears to be Asr, correcting...`);
+    correctedTimes.asr = masjid.Dhuhr;
+    correctedTimes.dhuhr = "13:00"; // Use reasonable Dhuhr time
+  }
+
+  // If Asr is after 19:00, it's likely Isha
+  if (asrMins > 1140) { // after 19:00
+    console.log(`Fixing ${masjid.Masjid}: Asr time ${masjid.Asr} appears to be Isha, correcting...`);
+    correctedTimes.isha = masjid.Asr;
+    correctedTimes.asr = "16:45"; // Use reasonable Asr time
+  }
+
+  console.log(`Final corrected times for ${masjid.Masjid}:`, correctedTimes);
+  return correctedTimes;
 };
 
 export const fetchMasjidData = async (): Promise<MasjidData[]> => {
@@ -281,23 +337,21 @@ export const processMasjidData = (rawData: MasjidData[]) => {
       rawEsha: masjid.Esha
     });
     
+    // Validate and fix prayer times
+    const correctedPrayerTimes = validateAndFixPrayerTimes(masjid);
+    
     const processedMasjid = {
       id: index + 1,
       name: masjid.Masjid,
       location: `${masjid["Area / Region"]}, ${masjid.City}, ${masjid.Province}`,
-      prayerTimes: {
-        fajr: masjid.Fajr,
-        dhuhr: masjid.Dhuhr,
-        asr: masjid.Asr,
-        isha: masjid.Esha // Map Esha to isha
-      },
+      prayerTimes: correctedPrayerTimes,
       isFavorite: false,
       area: masjid["Area / Region"],
       city: masjid.City,
       province: masjid.Province
     };
     
-    console.log(`Processed prayer times for ${masjid.Masjid}:`, processedMasjid.prayerTimes);
+    console.log(`Final processed prayer times for ${masjid.Masjid}:`, processedMasjid.prayerTimes);
     
     return processedMasjid;
   });
