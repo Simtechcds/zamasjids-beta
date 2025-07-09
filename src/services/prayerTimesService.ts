@@ -27,7 +27,7 @@ interface ProcessedPrayerData {
   };
 }
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbwIDaLJnHFX1Z62Iq7Fp5A9EPw273jvRH60JeAkcaPdqQql3r4nDlqpBW8kjoDS4NSjmQ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzYGpEHwGihYDvPcMixwfYkAYekpzHW1mvLjqeHWybrpy1-TrqVOHtfgN5o7Gkqx_xvZg/exec';
 const CACHE_KEY = 'zambia_prayer_times';
 const LAST_UPDATE_KEY = 'prayer_times_last_update';
 
