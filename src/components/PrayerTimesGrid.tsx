@@ -3,7 +3,8 @@ interface PrayerTimesGridProps {
   currentData: any;
 }
 
-const prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Maghrib', 'Isha'];
+// Updated prayer names to include Sunset in the sequence
+const prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Sunset', 'Maghrib', 'Isha'];
 
 export const PrayerTimesGrid = ({ currentData }: PrayerTimesGridProps) => {
   // Filter prayer times for mobile/tablet (exclude upcoming prayer)
@@ -21,8 +22,8 @@ export const PrayerTimesGrid = ({ currentData }: PrayerTimesGridProps) => {
 
   return (
     <>
-      {/* Prayer Times Grid - Desktop shows all 7, Mobile/Tablet shows 6 */}
-      <div className="hidden lg:grid grid-cols-7 gap-3 md:gap-4 mb-6">
+      {/* Prayer Times Grid - Desktop shows all 8, Mobile/Tablet shows 7 */}
+      <div className="hidden lg:grid grid-cols-8 gap-3 md:gap-4 mb-6">
         {currentData.times.map((time: string, index: number) => (
           <div key={index} className="bg-white/10 backdrop-blur-md rounded-xl p-3 md:p-4 text-center border border-white/20 shadow-lg">
             <h3 className="text-xs md:text-sm font-semibold mb-1 text-amber-300 drop-shadow-lg">
@@ -35,8 +36,8 @@ export const PrayerTimesGrid = ({ currentData }: PrayerTimesGridProps) => {
         ))}
       </div>
 
-      {/* Mobile/Tablet - 6 prayers only */}
-      <div className="lg:hidden grid grid-cols-3 md:grid-cols-3 gap-2 md:gap-3 mb-6">
+      {/* Mobile/Tablet - 7 prayers only (excluding upcoming) */}
+      <div className="lg:hidden grid grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 mb-6">
         {nonUpcomingPrayers.map((prayer) => (
           <div 
             key={prayer.name}

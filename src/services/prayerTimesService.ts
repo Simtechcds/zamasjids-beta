@@ -191,7 +191,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYGpEHwGihYDvPcMixwfYk
 const CACHE_KEY = 'zambia_prayer_times';
 const LAST_UPDATE_KEY = 'prayer_times_last_update';
 
-const prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Maghrib', 'Isha'];
+// Updated prayer names to include Sunset in the sequence
+const prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Sunset', 'Maghrib', 'Isha'];
 
 // Region name mapping from API to internal keys
 const regionMapping: { [key: string]: string } = {
@@ -286,13 +287,14 @@ const processCorrectData = (): ProcessedPrayerData => {
     
     console.log('Processing region:', regionData.Region, 'Raw data:', regionData);
     
-    // Map the times correctly from the correct data structure
+    // Map the times correctly from the correct data structure including Sunset
     const times = [
       regionData.Fajr,
       regionData.Sunrise,
       regionData.Dhuhr,
       regionData["Asr (S)"],
       regionData["Asr (H)"],
+      regionData.Sunset, // Added Sunset to the sequence
       regionData["Maghrib / Iftaar"],
       regionData["Isha "] || regionData["Isha"] // Handle both with and without space
     ];
@@ -300,7 +302,7 @@ const processCorrectData = (): ProcessedPrayerData => {
     console.log('Processed times for', regionData.Region, ':', times);
     
     const upcoming = getUpcomingPrayer(times);
-    const sehriTime = regionData["Suhoor Ends"];
+    const sehriTime = regionData["Suhoor Ends"]; // Use Suhoor Ends instead of Fajr
     const iftarTime = regionData["Maghrib / Iftaar"];
     
     processed[regionKey] = {

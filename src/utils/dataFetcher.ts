@@ -71,7 +71,7 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
   console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
   
-  // Combine all masjids
+  // Combine all masjids from both files
   const allMasjids = [...lusakaMasjids, ...regionsMasjids];
   console.log(`Found ${allMasjids.length} total masjids for ${currentDateKey}`);
   
