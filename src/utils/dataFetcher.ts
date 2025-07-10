@@ -41,10 +41,32 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
 export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   try {
     console.log(`🔄 Fetching data from: ${url}`);
+    
+    // Check browser cache first
+    const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
+    const cachedData = localStorage.getItem(cacheKey);
+    const cacheTimestamp = localStorage.getItem(`${cacheKey}_timestamp`);
+    
+    // If cached data exists and is less than 1 hour old, use it
+    if (cachedData && cacheTimestamp) {
+      const cacheAge = Date.now() - parseInt(cacheTimestamp);
+      if (cacheAge < 60 * 60 * 1000) { // 1 hour
+        console.log(`✅ Using cached data for ${url}`);
+        const parsedData = JSON.parse(cachedData);
+        return parsedData.map(correctPrayerTimes);
+      }
+    }
+    
     const response = await fetch(url);
     
     if (!response.ok) {
-      console.log(`❌ Failed to fetch ${url}, status: ${response.status} - Using fallback data`);
+      console.log(`❌ Failed to fetch ${url}, status: ${response.status}`);
+      // Try to return cached data even if expired
+      if (cachedData) {
+        console.log(`🔄 Using expired cached data for ${url}`);
+        const parsedData = JSON.parse(cachedData);
+        return parsedData.map(correctPrayerTimes);
+      }
       return [];
     }
     
@@ -73,12 +95,29 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
       }
     }
     
+    // Cache the data in browser
+    if (rawMasjids.length > 0) {
+      localStorage.setItem(cacheKey, JSON.stringify(rawMasjids));
+      localStorage.setItem(`${cacheKey}_timestamp`, Date.now().toString());
+      console.log(`💾 Cached ${rawMasjids.length} masjids for ${url}`);
+    }
+    
     const correctedMasjids = rawMasjids.map(correctPrayerTimes);
     console.log(`🎯 Successfully processed ${correctedMasjids.length} masjids from ${url}`);
     
     return correctedMasjids;
   } catch (error) {
     console.error(`💥 Error fetching ${url}:`, error);
+    
+    // Try to return cached data on error
+    const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
+    const cachedData = localStorage.getItem(cacheKey);
+    if (cachedData) {
+      console.log(`🔄 Using cached data due to error for ${url}`);
+      const parsedData = JSON.parse(cachedData);
+      return parsedData.map(correctPrayerTimes);
+    }
+    
     return [];
   }
 };
@@ -86,20 +125,16 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   console.log('🚀 === FETCHING ALL MASJID DATA ===');
   
+  // Use correct public paths
   const filePaths = [
-    '/zmtLUSAKA25.json',
-    '/zmtREGIONS25.json'
+    './zmtLUSAKA25.json',
+    './zmtREGIONS25.json'
   ];
   
   const promises = filePaths.map(path => fetchJsonData(path));
   const results = await Promise.all(promises);
   
   const allMasjids = results.flat();
-  
-  // If no data from files, return empty array (fallback will be used)
-  if (allMasjids.length === 0) {
-    console.log('⚠️ No data from JSON files, will use fallback data');
-  }
   
   console.log(`🎯 === TOTAL MASJIDS: ${allMasjids.length} ===`);
   

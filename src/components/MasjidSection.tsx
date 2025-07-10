@@ -19,6 +19,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [showImagePanel, setShowImagePanel] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0); // Force re-render when image changes
 
   const backgroundManager = BackgroundManager({ 
     backgroundImages, 
@@ -48,6 +49,21 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const handleImagePanelClose = () => {
     console.log('MasjidSection - Closing image panel');
     setShowImagePanel(false);
+    // Force refresh to apply changes
+    setRefreshKey(prev => prev + 1);
+  };
+
+  const handleImageSelect = (index: number) => {
+    console.log('MasjidSection - Image select handler called with index:', index);
+    backgroundManager.handleImageSelect(index);
+    // Force refresh to apply changes immediately
+    setRefreshKey(prev => prev + 1);
+  };
+
+  const handleOpacityChange = (value: number[]) => {
+    backgroundManager.handleOpacityChange(value);
+    // Force refresh to apply opacity changes immediately
+    setRefreshKey(prev => prev + 1);
   };
 
   // Get current background image based on active tab
@@ -55,6 +71,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
 
   return (
     <section 
+      key={refreshKey} // Force re-render when image changes
       className="relative min-h-screen bg-white transition-all duration-700 ease-out"
       onDoubleClick={handleDoubleClick}
     >
@@ -98,9 +115,9 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
             currentImageIndex={backgroundManager.currentImageIndex}
             imageOpacity={backgroundManager.imageOpacity}
             onClose={handleImagePanelClose}
-            onImageSelect={backgroundManager.handleImageSelect}
+            onImageSelect={handleImageSelect}
             onImageUpload={backgroundManager.handleImageUpload}
-            onOpacityChange={backgroundManager.handleOpacityChange}
+            onOpacityChange={handleOpacityChange}
           />
         </div>
       )}

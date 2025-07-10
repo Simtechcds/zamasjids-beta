@@ -6,29 +6,53 @@ interface CacheData {
   timestamp: number | null;
 }
 
-const cache: CacheData = {
-  data: null,
-  timestamp: null
-};
-
-const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+const CACHE_KEY = 'zambia_masjid_data';
+const CACHE_TIMESTAMP_KEY = 'zambia_masjid_data_timestamp';
+const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 export const getCachedData = (): MasjidData[] | null => {
-  const now = Date.now();
-  if (cache.data && cache.timestamp && (now - cache.timestamp < CACHE_DURATION)) {
-    console.log('Returning cached masjid data:', cache.data.length, 'masjids');
-    return cache.data;
+  try {
+    const cachedDataStr = localStorage.getItem(CACHE_KEY);
+    const timestampStr = localStorage.getItem(CACHE_TIMESTAMP_KEY);
+    
+    if (!cachedDataStr || !timestampStr) {
+      console.log('No cached masjid data found');
+      return null;
+    }
+    
+    const timestamp = parseInt(timestampStr);
+    const now = Date.now();
+    
+    if (now - timestamp < CACHE_DURATION) {
+      const cachedData = JSON.parse(cachedDataStr);
+      console.log('Returning cached masjid data:', cachedData.length, 'masjids');
+      return cachedData;
+    } else {
+      console.log('Cached masjid data expired');
+      return null;
+    }
+  } catch (error) {
+    console.error('Error reading cached data:', error);
+    return null;
   }
-  return null;
 };
 
 export const setCachedData = (data: MasjidData[]): void => {
-  cache.data = data;
-  cache.timestamp = Date.now();
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    localStorage.setItem(CACHE_TIMESTAMP_KEY, Date.now().toString());
+    console.log('Cached', data.length, 'masjids in browser storage');
+  } catch (error) {
+    console.error('Error caching data:', error);
+  }
 };
 
 export const clearCache = (): void => {
-  cache.data = null;
-  cache.timestamp = null;
-  console.log('Masjid cache cleared');
+  try {
+    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(CACHE_TIMESTAMP_KEY);
+    console.log('Masjid cache cleared');
+  } catch (error) {
+    console.error('Error clearing cache:', error);
+  }
 };
