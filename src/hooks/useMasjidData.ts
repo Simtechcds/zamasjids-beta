@@ -50,7 +50,7 @@ export const useMasjidData = () => {
         console.error('❌ Failed to load masjid data:', err);
         setError(`Failed to load masjid data: ${err}`);
         
-        // Set empty array on error
+        // Set empty array on error so fallback can be handled
         setMasjids([]);
       } finally {
         setIsLoading(false);

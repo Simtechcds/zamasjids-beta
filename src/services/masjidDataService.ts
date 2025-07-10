@@ -4,28 +4,8 @@ import { fetchAllMasjidData } from '@/utils/dataFetcher';
 import { getFallbackMasjidData } from '@/utils/fallbackData';
 import { processMasjidData } from '@/utils/dataProcessor';
 
-// Clear all cache on service initialization
-const clearAllCache = (): void => {
-  try {
-    const keysToRemove = Object.keys(localStorage).filter(key => 
-      key.includes('masjid') || 
-      key.includes('prayer') || 
-      key.includes('zambia') ||
-      key.includes('cache')
-    );
-    
-    keysToRemove.forEach(key => localStorage.removeItem(key));
-    console.log(`🧹 Cleared ${keysToRemove.length} cache entries`);
-  } catch (error) {
-    console.error('Error clearing cache:', error);
-  }
-};
-
 export const fetchMasjidData = async (): Promise<MasjidData[]> => {
-  console.log('🚀 Starting fresh masjid data fetch...');
-  
-  // Always clear cache for fresh data
-  clearAllCache();
+  console.log('🚀 Starting masjid data fetch...');
   
   try {
     const allMasjids = await fetchAllMasjidData();
@@ -33,6 +13,7 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
     if (allMasjids.length === 0) {
       console.log('⚠️ No data from JSON files, using fallback');
       const fallbackData = getFallbackMasjidData();
+      console.log(`📊 Using ${fallbackData.length} fallback masjids`);
       return fallbackData;
     }
     
@@ -40,10 +21,11 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
     return allMasjids;
   } catch (error) {
     console.error('❌ Error in fetchMasjidData:', error);
+    console.log('🔄 Falling back to hardcoded data');
     const fallbackData = getFallbackMasjidData();
+    console.log(`📊 Using ${fallbackData.length} fallback masjids`);
     return fallbackData;
   }
 };
 
 export { processMasjidData };
-export const clearMasjidCache = clearAllCache;

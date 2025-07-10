@@ -42,14 +42,15 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   try {
     console.log(`🔄 Fetching masjid data from: ${url}`);
     
-    // Add cache busting with timestamp
-    const cacheBuster = `?v=${Date.now()}&t=${Math.random()}`;
-    
-    // Try multiple URL variations to ensure it works in all environments
+    // Try different URL patterns that work in both dev and production
     const urlsToTry = [
-      `/${url}${cacheBuster}`,
-      `./${url}${cacheBuster}`,
-      `${url}${cacheBuster}`
+      `/${url}`,
+      `./${url}`,
+      `${url}`,
+      `/public/${url}`,
+      `./public/${url}`,
+      `${window.location.origin}/${url}`,
+      `${window.location.origin}/public/${url}`
     ];
     
     let response;
@@ -59,20 +60,22 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
       try {
         console.log(`🌐 Trying URL: ${tryUrl}`);
         response = await fetch(tryUrl, {
-          cache: 'no-cache',
+          method: 'GET',
           headers: {
-            'Cache-Control': 'no-cache, no-store, must-revalidate',
-            'Pragma': 'no-cache',
-            'Expires': '0'
-          }
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          cache: 'no-cache'
         });
         
         if (response.ok) {
           console.log(`✅ Successfully fetched from: ${tryUrl}`);
           break;
+        } else {
+          console.log(`❌ Failed with status ${response.status} from: ${tryUrl}`);
         }
       } catch (error) {
-        console.log(`❌ Failed to fetch from ${tryUrl}:`, error);
+        console.log(`❌ Network error from ${tryUrl}:`, error);
         lastError = error;
         continue;
       }
@@ -138,13 +141,6 @@ const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
 };
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
-  // Clear any existing localStorage data first
-  Object.keys(localStorage).forEach(key => {
-    if (key.includes('masjid') || key.includes('prayer') || key.includes('zambia')) {
-      localStorage.removeItem(key);
-    }
-  });
-  
   const jsonFiles = [
     'zmtLUSAKA25.json',
     'zmtREGIONS25.json'
@@ -152,7 +148,7 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   
   const allMasjids: MasjidData[] = [];
   
-  console.log('🧹 Cleared all cache for fresh data load');
+  console.log('🔄 Starting to fetch all masjid data files...');
   
   for (const fileName of jsonFiles) {
     try {
