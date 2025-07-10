@@ -148,7 +148,7 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
     'MASJID-UL-BUSHRA.json'
   ];
   
-  // Create full paths
+  // Create full paths - FIXED to use correct path (public folder is served from root)
   const filePaths = jsonFiles.map(filename => `/json/${filename}`);
   
   console.log('📁 Loading from files:', filePaths);

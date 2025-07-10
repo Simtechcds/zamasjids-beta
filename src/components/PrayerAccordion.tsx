@@ -119,17 +119,25 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
               {isExpanded && (
                 <div className={`${prayer.bgColor} p-3`}>
                   <div className="flex flex-col gap-2">
-                    {availableTimes.map((time) => (
+                     {availableTimes.map((time) => (
                       <button
                         key={time}
                         onClick={() => handleTimeClick(prayer.name, time)}
                         className={`
-                          px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-200
+                          px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-100
                           ${selectedPrayer === prayer.name && selectedTime === time
-                            ? `bg-gradient-to-r ${prayer.color} text-white ${prayer.borderColor} shadow-md`
-                            : `bg-white text-slate-700 ${prayer.borderColor} ${prayer.hoverColor} hover:shadow-sm`
+                            ? `bg-gradient-to-r ${prayer.color} text-white border-current shadow-md`
+                            : `bg-white/80 text-slate-700 border-current ${prayer.hoverColor} hover:shadow-sm`
                           }
                         `}
+                        style={{
+                          borderColor: selectedPrayer === prayer.name && selectedTime === time 
+                            ? 'currentColor'
+                            : prayer.name === 'fajr' ? '#566E52'
+                            : prayer.name === 'dhuhr' ? '#B2A377'
+                            : prayer.name === 'asr' ? '#A77A6C'
+                            : '#6A5C74'
+                        }}
                       >
                         {time}
                       </button>

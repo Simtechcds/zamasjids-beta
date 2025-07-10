@@ -33,9 +33,16 @@ export const BackgroundManager = ({
     console.log('BackgroundManager - currentImageIndex:', currentImageIndex);
     
     if (activeTab === 'PREFERRED') {
-      // Use waterfall image (index 5) for preferred view
+      // Use waterfall image (index 5) for preferred view - INSTANT LOAD
       const waterfallImage = defaultImages[5];
       console.log('BackgroundManager - Using waterfall image for PREFERRED:', waterfallImage);
+      // Force immediate background update
+      setTimeout(() => {
+        const header = document.querySelector('.salaah-header');
+        if (header) {
+          (header as HTMLElement).style.backgroundImage = `url('${waterfallImage}')`;
+        }
+      }, 0);
       return waterfallImage;
     } else if (activeTab === 'MASJIDS' || activeTab === 'FILTER') {
       // Use day image (index 0) for masjid and filter views
