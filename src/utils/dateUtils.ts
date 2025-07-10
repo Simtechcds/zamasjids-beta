@@ -6,9 +6,7 @@ export const getCurrentDateKey = (): string => {
                      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const month = monthNames[now.getMonth()];
   
-  const dateKey = `${day} ${month}`;
-  console.log('Generated date key:', dateKey);
-  return dateKey;
+  return `${day} ${month}`;
 };
 
 // Alternative date key formats to try

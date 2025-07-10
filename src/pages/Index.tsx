@@ -9,19 +9,13 @@ import { ProTip } from '@/components/ProTip';
 import { MasjidSection } from '@/components/MasjidSection';
 import { Footer } from '@/components/Footer';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
+import { BackgroundManager } from '@/components/BackgroundManager';
 
 const Index = () => {
   const { prayerTimes, isLoading } = usePrayerTimes();
   const [currentLocation, setCurrentLocation] = useState('lusaka');
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showImagePanel, setShowImagePanel] = useState(false);
   const [showRegionsPanel, setShowRegionsPanel] = useState(false);
-  const [customImages, setCustomImages] = useState<string[]>([]);
-  const [imageOpacity, setImageOpacity] = useState(80);
-
-  const allRegions = Object.keys(prayerTimes);
-  const [visibleRegions, setVisibleRegions] = useState<string[]>(allRegions);
-  const [defaultRegion, setDefaultRegion] = useState('lusaka');
 
   const defaultImages = [
     '/lovable-uploads/8deb0f12-7736-449e-b0e8-f41b6c03051a.png',
@@ -33,7 +27,15 @@ const Index = () => {
   ];
 
   const [backgroundImages, setBackgroundImages] = useState(defaultImages);
+  
+  const backgroundManager = BackgroundManager({
+    backgroundImages,
+    setBackgroundImages
+  });
 
+  const allRegions = Object.keys(prayerTimes);
+  const [visibleRegions, setVisibleRegions] = useState<string[]>(allRegions);
+  const [defaultRegion, setDefaultRegion] = useState('lusaka');
   const currentData = prayerTimes[currentLocation as keyof typeof prayerTimes];
 
   const handleDoubleClick = () => {
@@ -44,54 +46,17 @@ const Index = () => {
     setShowRegionsPanel(true);
   };
 
-  const handleImageSelect = (index: number) => {
-    setCurrentImageIndex(index);
-    // Force re-render to update background
-    const newImages = [...backgroundImages];
-    setBackgroundImages(newImages);
-  };
-
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
-    if (files) {
-      Array.from(files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const newImage = e.target?.result as string;
-          setCustomImages(prev => [...prev, newImage]);
-          setBackgroundImages(prev => [...prev, newImage]);
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-  };
-
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
   };
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
-    const files = Array.from(e.dataTransfer.files);
-    files.forEach(file => {
-      if (file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const newImage = e.target?.result as string;
-          setCustomImages(prev => [...prev, newImage]);
-          setBackgroundImages(prev => [...prev, newImage]);
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  };
-
-  const handleOpacityChange = (value: number[]) => {
-    setImageOpacity(value[0]);
+    backgroundManager.handleDrop(e);
   };
 
   const handleToggleRegion = (region: string) => {
-    if (region === defaultRegion) return; // Cannot toggle default region
+    if (region === defaultRegion) return;
     
     setVisibleRegions(prev => 
       prev.includes(region) 
@@ -102,7 +67,6 @@ const Index = () => {
 
   const handleSetDefault = (region: string) => {
     setDefaultRegion(region);
-    // Ensure the new default region is visible
     if (!visibleRegions.includes(region)) {
       setVisibleRegions(prev => [...prev, region]);
     }
@@ -123,12 +87,12 @@ const Index = () => {
     <div className="min-h-screen bg-slate-950 text-white">
       <SalaahHeader
         currentData={currentData}
-        backgroundImage={backgroundImages[currentImageIndex]}
-        imageOpacity={imageOpacity}
+        backgroundImage={backgroundManager.getCurrentBackgroundImage()}
+        imageOpacity={backgroundManager.imageOpacity}
         onDoubleClick={handleDoubleClick}
         onDragOver={handleDragOver}
         onDrop={handleDrop}
-        onOpacityChange={handleOpacityChange}
+        onOpacityChange={backgroundManager.handleOpacityChange}
       />
 
       <LocationButtons
@@ -151,13 +115,13 @@ const Index = () => {
 
       {showImagePanel && (
         <ImagePanel
-          backgroundImages={backgroundImages}
-          currentImageIndex={currentImageIndex}
-          imageOpacity={imageOpacity}
+          backgroundImages={backgroundManager.allAvailableImages}
+          currentImageIndex={backgroundManager.currentImageIndex}
+          imageOpacity={backgroundManager.imageOpacity}
           onClose={() => setShowImagePanel(false)}
-          onImageSelect={handleImageSelect}
-          onImageUpload={handleImageUpload}
-          onOpacityChange={handleOpacityChange}
+          onImageSelect={backgroundManager.handleImageSelect}
+          onImageUpload={backgroundManager.handleImageUpload}
+          onOpacityChange={backgroundManager.handleOpacityChange}
         />
       )}
 

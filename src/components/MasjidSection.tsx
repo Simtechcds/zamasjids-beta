@@ -19,16 +19,13 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [showImagePanel, setShowImagePanel] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0); // Force re-render when image changes
 
   const backgroundManager = BackgroundManager({ 
     backgroundImages, 
-    setBackgroundImages, 
-    activeTab 
+    setBackgroundImages
   });
 
   const handleDoubleClick = () => {
-    console.log('MasjidSection - Double click detected, toggling image panel');
     setShowImagePanel(!showImagePanel);
   };
 
@@ -46,49 +43,13 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
     setSelectedTime(null);
   };
 
-  const handleImagePanelClose = () => {
-    console.log('MasjidSection - Closing image panel');
-    setShowImagePanel(false);
-    // Force refresh to apply changes
-    setRefreshKey(prev => prev + 1);
-  };
-
-  const handleImageSelect = (index: number) => {
-    console.log('MasjidSection - Image select handler called with index:', index);
-    backgroundManager.handleImageSelect(index);
-    
-    // Apply changes immediately without waiting
-    const newImage = backgroundManager.allAvailableImages[index];
-    if (newImage) {
-      console.log('MasjidSection - Immediately applying image:', newImage);
-      // Force immediate re-render
-      setRefreshKey(prev => prev + 1);
-      
-      // Update background images array immediately
-      const updatedImages = [...backgroundManager.allAvailableImages];
-      setBackgroundImages(updatedImages);
-    }
-  };
-
-  const handleOpacityChange = (value: number[]) => {
-    backgroundManager.handleOpacityChange(value);
-    
-    // Apply opacity changes immediately
-    console.log('MasjidSection - Immediately applying opacity:', value[0]);
-    setRefreshKey(prev => prev + 1);
-  };
-
-  // Get current background image based on active tab
-  const currentBackgroundImage = backgroundManager.getCurrentBackgroundImage();
-
   return (
     <section 
-      key={refreshKey} // Force re-render when image changes
       className="relative min-h-screen bg-white"
       onDoubleClick={handleDoubleClick}
     >
       <BackgroundImageDisplay
-        backgroundImage={currentBackgroundImage}
+        backgroundImage={backgroundManager.getCurrentBackgroundImage()}
         imageOpacity={backgroundManager.imageOpacity}
         onDragOver={handleDragOver}
         onDrop={backgroundManager.handleDrop}
@@ -126,10 +87,10 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
             backgroundImages={backgroundManager.allAvailableImages}
             currentImageIndex={backgroundManager.currentImageIndex}
             imageOpacity={backgroundManager.imageOpacity}
-            onClose={handleImagePanelClose}
-            onImageSelect={handleImageSelect}
+            onClose={() => setShowImagePanel(false)}
+            onImageSelect={backgroundManager.handleImageSelect}
             onImageUpload={backgroundManager.handleImageUpload}
-            onOpacityChange={handleOpacityChange}
+            onOpacityChange={backgroundManager.handleOpacityChange}
           />
         </div>
       )}
