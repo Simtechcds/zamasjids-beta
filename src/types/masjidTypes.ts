@@ -6,6 +6,8 @@ export interface MasjidData {
   Asr: string;
   Esha: string;
   "Area / Region": string;
+  Name: string; // Added Name property
+  Area: string; // Added Area property
   City: string;
   Province: string;
 }

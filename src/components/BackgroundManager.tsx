@@ -17,12 +17,12 @@ export const BackgroundManager = ({
   const [customImages, setCustomImages] = useState<string[]>([]);
 
   const defaultImages = [
+    '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png', // Day image - now 1st/default
     '/lovable-uploads/8deb0f12-7736-449e-b0e8-f41b6c03051a.png',
     '/lovable-uploads/f61032b9-dfe3-422a-a226-ed9086a8f72e.png',
     '/lovable-uploads/2818c1f9-e0ff-409b-9d71-fd32e78b0a51.png',
-    '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png', // Day image - now 4th
     '/lovable-uploads/30e5484e-0aaf-406f-8aa4-76e8c3994bcd.png',
-    '/lovable-uploads/e73fbac1-490f-4bc0-86ec-7767e6641088.png'
+    '/lovable-uploads/e73fbac1-490f-4bc0-86ec-7767e6641088.png' // Waterfall image - now 6th
   ];
 
   const allAvailableImages = [...defaultImages, ...customImages];
@@ -38,8 +38,8 @@ export const BackgroundManager = ({
       console.log('BackgroundManager - Using waterfall image for PREFERRED:', waterfallImage);
       return waterfallImage;
     } else if (activeTab === 'MASJIDS' || activeTab === 'FILTER') {
-      // Use day image (4th image) for masjid and filter views
-      const dayImage = allAvailableImages[3] || defaultImages[3];
+      // Use day image (1st image) for masjid and filter views
+      const dayImage = allAvailableImages[0] || defaultImages[0];
       console.log('BackgroundManager - Using day image for MASJIDS/FILTER:', dayImage);
       return dayImage;
     }
@@ -67,16 +67,14 @@ export const BackgroundManager = ({
             console.log('BackgroundManager - Added custom image, total custom images:', updated.length);
             return updated;
           });
-          setBackgroundImages(prev => {
-            const updated = [...prev, newImage];
-            console.log('BackgroundManager - Updated background images, total:', updated.length);
-            return updated;
-          });
+          const updatedImages = [...backgroundImages, newImage];
+          setBackgroundImages(updatedImages);
+          console.log('BackgroundManager - Updated background images, total:', updatedImages.length);
         };
         reader.readAsDataURL(file);
       });
     }
-  }, [setBackgroundImages]);
+  }, [backgroundImages, setBackgroundImages]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -91,16 +89,14 @@ export const BackgroundManager = ({
             console.log('BackgroundManager - Dropped custom image, total custom images:', updated.length);
             return updated;
           });
-          setBackgroundImages(prev => {
-            const updated = [...prev, newImage];
-            console.log('BackgroundManager - Updated background images after drop, total:', updated.length);
-            return updated;
-          });
+          const updatedImages = [...backgroundImages, newImage];
+          setBackgroundImages(updatedImages);
+          console.log('BackgroundManager - Updated background images after drop, total:', updatedImages.length);
         };
         reader.readAsDataURL(file);
       }
     });
-  }, [setBackgroundImages]);
+  }, [backgroundImages, setBackgroundImages]);
 
   const handleOpacityChange = useCallback((value: number[]) => {
     const newOpacity = value[0];
