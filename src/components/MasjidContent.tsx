@@ -1,0 +1,87 @@
+
+import { MasjidsTab } from './MasjidsTab';
+import { FilterTab } from './FilterTab';
+import { PreferredTab } from './PreferredTab';
+import { Masjid } from '@/hooks/useMasjidData';
+
+interface MasjidContentProps {
+  activeTab: string;
+  isLoading: boolean;
+  error: string | null;
+  masjids: Masjid[];
+  selectedPrayer: string | null;
+  selectedTime: string | null;
+  onFilterChange: (prayer: string, time: string) => void;
+  onClearFilter: () => void;
+  onToggleFavorite: (id: number) => void;
+  onSwitchToMasjids: () => void;
+}
+
+export const MasjidContent = ({ 
+  activeTab, 
+  isLoading, 
+  error, 
+  masjids, 
+  selectedPrayer, 
+  selectedTime, 
+  onFilterChange, 
+  onClearFilter, 
+  onToggleFavorite, 
+  onSwitchToMasjids 
+}: MasjidContentProps) => {
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-16">
+        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-8 text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400 mx-auto mb-4"></div>
+          <p className="text-slate-700 font-medium text-lg">Loading Zambia Masjid Times...</p>
+          <p className="text-slate-600 text-sm mt-2">Fetching prayer schedules for all regions</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex items-center justify-center py-16">
+        <div className="bg-red-50/80 backdrop-blur-md border border-red-200 rounded-xl p-8 text-center">
+          <p className="text-red-700 font-medium">Error: {error}</p>
+          <p className="text-red-600 text-sm mt-2">Using sample data while we resolve the issue</p>
+        </div>
+      </div>
+    );
+  }
+
+  const filteredMasjids = selectedPrayer && selectedTime 
+    ? masjids.filter(masjid => masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes] === selectedTime)
+    : masjids;
+
+  const favoriteMasjids = masjids.filter(masjid => masjid.isFavorite);
+
+  switch (activeTab) {
+    case 'MASJIDS':
+      return <MasjidsTab masjids={masjids} onToggleFavorite={onToggleFavorite} />;
+    case 'FILTER':
+      return (
+        <FilterTab 
+          masjids={filteredMasjids}
+          allMasjids={masjids}
+          selectedPrayer={selectedPrayer}
+          selectedTime={selectedTime}
+          onFilterChange={onFilterChange}
+          onClearFilter={onClearFilter}
+          onToggleFavorite={onToggleFavorite}
+        />
+      );
+    case 'PREFERRED':
+      return (
+        <PreferredTab 
+          masjids={favoriteMasjids} 
+          onToggleFavorite={onToggleFavorite} 
+          onSwitchToMasjids={onSwitchToMasjids} 
+        />
+      );
+    default:
+      return <MasjidsTab masjids={masjids} onToggleFavorite={onToggleFavorite} />;
+  }
+};
