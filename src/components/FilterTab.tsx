@@ -4,6 +4,7 @@ import { MasjidCard } from './MasjidCard';
 import { Button } from './ui/button';
 import { X } from 'lucide-react';
 import { Masjid } from '@/hooks/useMasjidData';
+import { useEffect, useRef } from 'react';
 
 interface FilterTabProps {
   masjids: Masjid[];
@@ -26,9 +27,24 @@ export const FilterTab = ({
   onToggleFavorite,
   onTimeBlockSelect
 }: FilterTabProps) => {
-  console.log('FilterTab - masjids count:', masjids.length);
-  console.log('FilterTab - selectedPrayer:', selectedPrayer);
-  console.log('FilterTab - selectedTime:', selectedTime);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  // Mobile slide-down effect when time block is selected
+  useEffect(() => {
+    if (selectedPrayer && selectedTime && resultsRef.current) {
+      // Check if mobile view (screen width < 768px)
+      const isMobile = window.innerWidth < 768;
+      
+      if (isMobile) {
+        setTimeout(() => {
+          resultsRef.current?.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+          });
+        }, 300); // Small delay to allow content to render
+      }
+    }
+  }, [selectedPrayer, selectedTime]);
 
   return (
     <div className="flex flex-col md:flex-row gap-6">
@@ -62,7 +78,7 @@ export const FilterTab = ({
       </div>
 
       {/* Right Content Area - Filtered Results */}
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0" ref={resultsRef}>
         <div className="mb-4 md:mb-6">
           {selectedPrayer && selectedTime ? (
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
