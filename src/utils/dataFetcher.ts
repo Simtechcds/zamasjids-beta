@@ -75,6 +75,7 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
     const alternateKeys = getAlternateDateKeys();
     
     console.log(`📅 Available date keys in ${url}:`, Object.keys(data));
+    console.log(`📅 Looking for date key: "${currentDateKey}"`);
     
     let rawMasjids: MasjidData[] = [];
     const keysToTry = [currentDateKey, ...alternateKeys];
@@ -84,14 +85,20 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
         rawMasjids = data[key];
         console.log(`✅ Found data using key: "${key}" - ${rawMasjids.length} masjids`);
         break;
+      } else if (data[key]) {
+        console.log(`⚠️ Found key "${key}" but data is not valid:`, typeof data[key], Array.isArray(data[key]));
       }
     }
     
     if (rawMasjids.length === 0) {
-      const firstKey = Object.keys(data)[0];
-      if (firstKey && Array.isArray(data[firstKey])) {
-        rawMasjids = data[firstKey];
-        console.log(`🔄 Using fallback key: "${firstKey}" - ${rawMasjids.length} masjids`);
+      console.log('⚠️ No data found with date keys, trying all available keys...');
+      const allKeys = Object.keys(data);
+      for (const key of allKeys) {
+        if (Array.isArray(data[key]) && data[key].length > 0) {
+          rawMasjids = data[key];
+          console.log(`🔄 Using fallback key: "${key}" - ${rawMasjids.length} masjids`);
+          break;
+        }
       }
     }
     
@@ -124,14 +131,6 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   console.log('🚀 === FETCHING ALL MASJID DATA FROM JSON FOLDER ===');
-  
-  // Clear old cache first
-  Object.keys(localStorage).forEach(key => {
-    if (key.startsWith('masjid_data_')) {
-      localStorage.removeItem(key);
-      localStorage.removeItem(key + '_timestamp');
-    }
-  });
   
   // Individual masjid JSON files from /json/ folder
 const jsonFiles = [

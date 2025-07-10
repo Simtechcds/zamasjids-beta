@@ -6,9 +6,9 @@ export const Footer = () => {
       <div className="container mx-auto px-4 text-center space-y-3">
         <Badge 
           variant="outline" 
-          className="bg-amber-500/90 text-slate-900 border-amber-400 font-medium text-sm px-4 py-1"
+          className="bg-slate-700 text-white border-slate-600 font-normal text-sm px-4 py-1"
         >
-          ⚠️ BETA VERSION - EXPECT ERRORS
+          BETA VERSION
         </Badge>
         <p className="text-slate-300 text-sm">
           © 2025 • <span className="text-amber-400 font-medium">www.zamasjdis.com</span> • All Rights Reserved

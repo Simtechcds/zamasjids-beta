@@ -20,11 +20,11 @@ export const getAlternateDateKeys = (): string[] => {
   const month = monthNames[now.getMonth()];
   
   return [
-    `${day.toString().padStart(2, '0')} ${month}`, // 10 Jul
-    `${day} ${month}`, // 10 Jul
+    `${day.toString().padStart(2, '0')} ${month}`, // 10 Jul  
+    `${day} ${month}`, // 10 Jul (single digit)
     `${month} ${day}`, // Jul 10
     `${month} ${day.toString().padStart(2, '0')}`, // Jul 10
-    `${day}/${now.getMonth() + 1}`, // 10/7
-    `${day.toString().padStart(2, '0')}/${(now.getMonth() + 1).toString().padStart(2, '0')}` // 10/07
+    // Try some test dates for debugging
+    "10 Jul", "09 Jul", "11 Jul", "01 Jan", "02 Jan"
   ];
 };

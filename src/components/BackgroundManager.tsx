@@ -32,16 +32,9 @@ export const BackgroundManager = ({
     console.log('BackgroundManager - currentImageIndex:', currentImageIndex);
     
     if (activeTab === 'PREFERRED') {
-      // Use waterfall image (index 5) for preferred view - INSTANT LOAD
+      // Use waterfall image (index 5) for preferred view
       const waterfallImage = defaultImages[5];
       console.log('BackgroundManager - Using waterfall image for PREFERRED:', waterfallImage);
-      // Force immediate background update
-      setTimeout(() => {
-        const header = document.querySelector('.salaah-header');
-        if (header) {
-          (header as HTMLElement).style.backgroundImage = `url('${waterfallImage}')`;
-        }
-      }, 0);
       return waterfallImage;
     } else if (activeTab === 'MASJIDS' || activeTab === 'FILTER') {
       // Use day image (index 0) for masjid and filter views
@@ -61,19 +54,10 @@ export const BackgroundManager = ({
     console.log('BackgroundManager - Available images:', allAvailableImages.length);
     setCurrentImageIndex(index);
     
-    // Force immediate background update
-    setTimeout(() => {
-      const header = document.querySelector('.salaah-header');
-      if (header) {
-        const selectedImage = allAvailableImages[index];
-        (header as HTMLElement).style.backgroundImage = `url('${selectedImage}')`;
-        console.log('🖼️ Background updated to:', selectedImage);
-      }
-    }, 0);
-    
-    // Force update of background images array to trigger re-render
+    // Update background images array to trigger re-render
     const updatedImages = [...allAvailableImages];
     setBackgroundImages(updatedImages);
+    console.log('🖼️ Background updated to:', allAvailableImages[index]);
   }, [allAvailableImages, setBackgroundImages]);
 
   const handleImageUpload = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
@@ -121,15 +105,6 @@ export const BackgroundManager = ({
     const newOpacity = value[0];
     console.log('BackgroundManager - Opacity changed to:', newOpacity);
     setImageOpacity(newOpacity);
-    
-    // Force immediate opacity update
-    setTimeout(() => {
-      const overlay = document.querySelector('.background-overlay');
-      if (overlay) {
-        (overlay as HTMLElement).style.background = `linear-gradient(135deg, rgba(0,0,0,${newOpacity/100}) 0%, rgba(0,0,0,${newOpacity/100 * 0.7}) 100%)`;
-        console.log('🔧 Opacity updated to:', newOpacity);
-      }
-    }, 0);
   }, []);
 
   return {

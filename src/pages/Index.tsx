@@ -46,6 +46,9 @@ const Index = () => {
 
   const handleImageSelect = (index: number) => {
     setCurrentImageIndex(index);
+    // Force re-render to update background
+    const newImages = [...backgroundImages];
+    setBackgroundImages(newImages);
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
