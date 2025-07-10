@@ -19,10 +19,10 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [imageOpacity, setImageOpacity] = useState(100);
+  const [imageOpacity, setImageOpacity] = useState(75); // Better default for readability
   const [showImagePanel, setShowImagePanel] = useState(false);
 
-  // Define background images for different tabs
+  // Define background images for different tabs - all same quality
   const masjidViewImage = '/lovable-uploads/e0aef7d3-2149-4ed2-b791-54f6d1b0c99d.png';
   const filterViewImage = '/lovable-uploads/236abdca-4862-4475-9d20-30b093f26be9.png';
   const preferredViewImage = '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png';
@@ -155,17 +155,16 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      {/* Clear, sharp background image */}
+      {/* Consistent, sharp background image across all tabs */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-white/5 z-10"></div>
+        <div className="absolute inset-0 bg-white/10 z-10"></div>
         <img 
           src={getCurrentBackgroundImage()} 
           alt="Zambia landscape"
           className="w-full h-full object-cover object-center transition-opacity duration-1000"
           style={{ 
             opacity: imageOpacity / 100,
-            imageRendering: 'crisp-edges',
-            filter: 'none'
+            imageRendering: 'crisp-edges'
           }}
         />
       </div>
@@ -186,15 +185,17 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       </div>
 
       {showImagePanel && (
-        <ImagePanel
-          backgroundImages={backgroundImages.length > 0 ? backgroundImages : [getCurrentBackgroundImage()]}
-          currentImageIndex={currentImageIndex}
-          imageOpacity={imageOpacity}
-          onClose={() => setShowImagePanel(false)}
-          onImageSelect={handleImageSelect}
-          onImageUpload={handleImageUpload}
-          onOpacityChange={handleOpacityChange}
-        />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <ImagePanel
+            backgroundImages={backgroundImages.length > 0 ? backgroundImages : [getCurrentBackgroundImage()]}
+            currentImageIndex={currentImageIndex}
+            imageOpacity={imageOpacity}
+            onClose={() => setShowImagePanel(false)}
+            onImageSelect={handleImageSelect}
+            onImageUpload={handleImageUpload}
+            onOpacityChange={handleOpacityChange}
+          />
+        </div>
       )}
     </section>
   );

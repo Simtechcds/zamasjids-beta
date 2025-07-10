@@ -1,5 +1,5 @@
 interface MasjidData {
-  Masjid: string;
+  Date: string;
   Fajr: string;
   Dhuhr: string;
   Asr: string;
@@ -20,66 +20,10 @@ const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 const getCurrentDateKey = (): string => {
   const now = new Date();
-  const day = now.getDate();
-  const month = now.toLocaleString('en-US', { month: 'long' });
-  return `${day} ${month.toUpperCase()}`;
-};
-
-// Helper function to validate and fix prayer times
-const validateAndFixPrayerTimes = (masjid: any) => {
-  console.log(`Validating prayer times for ${masjid.Masjid}:`, {
-    Fajr: masjid.Fajr,
-    Dhuhr: masjid.Dhuhr,
-    Asr: masjid.Asr,
-    Esha: masjid.Esha
-  });
-
-  // Convert times to minutes for comparison
-  const timeToMinutes = (timeStr: string) => {
-    const [hours, minutes] = timeStr.split(':').map(Number);
-    return hours * 60 + minutes;
-  };
-
-  const fajrMins = timeToMinutes(masjid.Fajr);
-  const dhuhrMins = timeToMinutes(masjid.Dhuhr);
-  const asrMins = timeToMinutes(masjid.Asr);
-  const eshaMins = timeToMinutes(masjid.Esha);
-
-  // Check if times are in logical order (Fajr < Dhuhr < Asr < Esha)
-  // But handle cases where Esha might be in 12-hour format or misplaced
-  
-  let correctedTimes = {
-    fajr: masjid.Fajr,
-    dhuhr: masjid.Dhuhr,
-    asr: masjid.Asr,
-    isha: masjid.Esha
-  };
-
-  // Fix obvious data errors where Esha appears to be in wrong position
-  // If Esha time is between 12:00-17:00, it's likely misplaced Dhuhr
-  if (eshaMins >= 720 && eshaMins <= 1020) { // 12:00 to 17:00
-    console.log(`Fixing ${masjid.Masjid}: Esha time ${masjid.Esha} appears to be Dhuhr, swapping...`);
-    correctedTimes.dhuhr = masjid.Esha;
-    // Use a reasonable Isha time (around 7:30 PM)
-    correctedTimes.isha = "19:30";
-  }
-
-  // If Dhuhr is after 16:00, it's likely Asr
-  if (dhuhrMins > 960) { // after 16:00
-    console.log(`Fixing ${masjid.Masjid}: Dhuhr time ${masjid.Dhuhr} appears to be Asr, correcting...`);
-    correctedTimes.asr = masjid.Dhuhr;
-    correctedTimes.dhuhr = "13:00"; // Use reasonable Dhuhr time
-  }
-
-  // If Asr is after 19:00, it's likely Isha
-  if (asrMins > 1140) { // after 19:00
-    console.log(`Fixing ${masjid.Masjid}: Asr time ${masjid.Asr} appears to be Isha, correcting...`);
-    correctedTimes.isha = masjid.Asr;
-    correctedTimes.asr = "16:45"; // Use reasonable Asr time
-  }
-
-  console.log(`Final corrected times for ${masjid.Masjid}:`, correctedTimes);
-  return correctedTimes;
+  const day = String(now.getDate()).padStart(2, '0');
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const month = monthNames[now.getMonth()];
+  return `${day} ${month}`;
 };
 
 export const fetchMasjidData = async (): Promise<MasjidData[]> => {
@@ -97,7 +41,7 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
     let lusakaMasjids: MasjidData[] = [];
     let regionsMasjids: MasjidData[] = [];
     
-    // Fetch Lusaka masjids
+    // Fetch Lusaka masjids from your uploaded JSON
     try {
       console.log('Attempting to fetch Lusaka masjids...');
       const lusakaResponse = await fetch('/json/zmLUSAKA-m25.json');
@@ -107,7 +51,7 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
         lusakaMasjids = lusakaData[currentDateKey] || [];
         console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
         if (lusakaMasjids.length > 0) {
-          console.log('Sample Lusaka masjid raw data:', lusakaMasjids[0]);
+          console.log('Sample Lusaka masjid data:', lusakaMasjids[0]);
         }
       } else {
         console.log('Lusaka JSON file not available, status:', lusakaResponse.status);
@@ -116,17 +60,17 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
       console.log('Could not fetch Lusaka data:', error);
     }
 
-    // Fetch regions masjids
+    // Fetch regions masjids from zmtREGIONS25.json
     try {
       console.log('Attempting to fetch Regions masjids...');
-      const regionsResponse = await fetch('/json/zmREGIONS-m25.json');
+      const regionsResponse = await fetch('/json/zmtREGIONS25.json');
       if (regionsResponse.ok) {
         const regionsText = await regionsResponse.text();
         const regionsData: MasjidJsonData = JSON.parse(regionsText);
         regionsMasjids = regionsData[currentDateKey] || [];
         console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
         if (regionsMasjids.length > 0) {
-          console.log('Sample Regions masjid raw data:', regionsMasjids[0]);
+          console.log('Sample Regions masjid data:', regionsMasjids[0]);
         }
       } else {
         console.log('Regions JSON file not available, status:', regionsResponse.status);
@@ -173,7 +117,7 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
 const getFallbackMasjidData = (): MasjidData[] => {
   return [
     {
-      Masjid: "Lusaka Central Mosque",
+      Date: "01 Jan",
       Fajr: "05:18",
       Dhuhr: "12:12",
       Asr: "15:26",
@@ -183,7 +127,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Lusaka"
     },
     {
-      Masjid: "Kabulonga Mosque",
+      Date: "01 Jan",
       Fajr: "05:20",
       Dhuhr: "12:12",
       Asr: "15:26",
@@ -193,7 +137,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Lusaka"
     },
     {
-      Masjid: "Chelstone Mosque",
+      Date: "01 Jan",
       Fajr: "05:18",
       Dhuhr: "12:15",
       Asr: "15:28",
@@ -203,7 +147,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Lusaka"
     },
     {
-      Masjid: "Chipata Central Mosque",
+      Date: "01 Jan",
       Fajr: "04:58",
       Dhuhr: "11:55",
       Asr: "15:10",
@@ -213,7 +157,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Eastern"
     },
     {
-      Masjid: "Chipata Islamic Center",
+      Date: "01 Jan",
       Fajr: "05:00",
       Dhuhr: "11:55",
       Asr: "15:12",
@@ -223,7 +167,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Eastern"
     },
     {
-      Masjid: "Petauke Mosque",
+      Date: "01 Jan",
       Fajr: "04:56",
       Dhuhr: "11:53",
       Asr: "15:08",
@@ -233,7 +177,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Eastern"
     },
     {
-      Masjid: "Livingstone Mosque",
+      Date: "01 Jan",
       Fajr: "05:31",
       Dhuhr: "12:22",
       Asr: "15:32",
@@ -243,7 +187,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Southern"
     },
     {
-      Masjid: "Victoria Falls Mosque",
+      Date: "01 Jan",
       Fajr: "05:33",
       Dhuhr: "12:24",
       Asr: "15:34",
@@ -253,7 +197,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Southern"
     },
     {
-      Masjid: "Choma Mosque",
+      Date: "01 Jan",
       Fajr: "05:28",
       Dhuhr: "12:20",
       Asr: "15:30",
@@ -263,7 +207,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Southern"
     },
     {
-      Masjid: "Ndola Islamic Center",
+      Date: "01 Jan",
       Fajr: "05:13",
       Dhuhr: "12:11",
       Asr: "15:27",
@@ -273,7 +217,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Copperbelt"
     },
     {
-      Masjid: "Kitwe Central Mosque",
+      Date: "01 Jan",
       Fajr: "05:15",
       Dhuhr: "12:13",
       Asr: "15:29",
@@ -283,7 +227,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Copperbelt"
     },
     {
-      Masjid: "Chingola Mosque",
+      Date: "01 Jan",
       Fajr: "05:11",
       Dhuhr: "12:09",
       Asr: "15:25",
@@ -293,7 +237,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Copperbelt"
     },
     {
-      Masjid: "Kabwe Central Mosque",
+      Date: "01 Jan",
       Fajr: "05:16",
       Dhuhr: "12:14",
       Asr: "15:28",
@@ -303,7 +247,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Central"
     },
     {
-      Masjid: "Kapiri Mposhi Mosque",
+      Date: "01 Jan",
       Fajr: "05:14",
       Dhuhr: "12:12",
       Asr: "15:26",
@@ -313,7 +257,7 @@ const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Central"
     },
     {
-      Masjid: "Kasama Mosque",
+      Date: "01 Jan",
       Fajr: "05:08",
       Dhuhr: "12:06",
       Asr: "15:20",
@@ -330,28 +274,30 @@ export const processMasjidData = (rawData: MasjidData[]) => {
   
   return rawData.map((masjid, index) => {
     console.log(`Processing masjid ${index + 1}:`, {
-      name: masjid.Masjid,
+      name: masjid["Area / Region"], // Using Area/Region as masjid name since no Masjid field
       rawFajr: masjid.Fajr,
       rawDhuhr: masjid.Dhuhr,
       rawAsr: masjid.Asr,
       rawEsha: masjid.Esha
     });
     
-    // Validate and fix prayer times
-    const correctedPrayerTimes = validateAndFixPrayerTimes(masjid);
-    
     const processedMasjid = {
       id: index + 1,
-      name: masjid.Masjid,
+      name: `${masjid["Area / Region"]} Masjid`, // Create name from area
       location: `${masjid["Area / Region"]}, ${masjid.City}, ${masjid.Province}`,
-      prayerTimes: correctedPrayerTimes,
+      prayerTimes: {
+        fajr: masjid.Fajr,
+        dhuhr: masjid.Dhuhr,
+        asr: masjid.Asr,
+        isha: masjid.Esha // Correctly map Esha to isha
+      },
       isFavorite: false,
       area: masjid["Area / Region"],
       city: masjid.City,
       province: masjid.Province
     };
     
-    console.log(`Final processed prayer times for ${masjid.Masjid}:`, processedMasjid.prayerTimes);
+    console.log(`Final processed prayer times for ${processedMasjid.name}:`, processedMasjid.prayerTimes);
     
     return processedMasjid;
   });
