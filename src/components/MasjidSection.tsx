@@ -72,7 +72,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   return (
     <section 
       key={refreshKey} // Force re-render when image changes
-      className="relative min-h-screen bg-white transition-all duration-700 ease-out"
+      className="relative min-h-screen bg-white"
       onDoubleClick={handleDoubleClick}
     >
       <BackgroundImageDisplay

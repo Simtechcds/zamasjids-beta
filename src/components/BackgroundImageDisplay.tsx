@@ -22,7 +22,7 @@ export const BackgroundImageDisplay = ({
       <img 
         src={backgroundImage} 
         alt="Zambia landscape"
-        className="w-full h-full object-cover object-center transition-opacity duration-500"
+        className="w-full h-full object-cover object-center"
         style={{ 
           opacity: imageOpacity / 100,
           imageRendering: 'crisp-edges'

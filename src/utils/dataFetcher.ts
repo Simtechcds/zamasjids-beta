@@ -127,8 +127,8 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   
   // Use correct public paths
   const filePaths = [
-    './zmtLUSAKA25.json',
-    './zmtREGIONS25.json'
+    '/zmtLUSAKA25.json',
+    '/zmtREGIONS25.json'
   ];
   
   const promises = filePaths.map(path => fetchJsonData(path));

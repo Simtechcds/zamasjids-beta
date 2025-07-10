@@ -22,7 +22,7 @@ export const BackgroundManager = ({
     '/lovable-uploads/f61032b9-dfe3-422a-a226-ed9086a8f72e.png', // index 2
     '/lovable-uploads/2818c1f9-e0ff-409b-9d71-fd32e78b0a51.png', // index 3
     '/lovable-uploads/30e5484e-0aaf-406f-8aa4-76e8c3994bcd.png', // index 4
-    '/lovable-uploads/e73fbac1-490f-4bc0-86ec-7767e6641088.png'  // Waterfall image - index 5
+    '/lovable-uploads/a859de5e-52e3-44f0-b3ef-fe7cba33e734.png'  // PREFERRED Waterfall image - index 5
   ];
 
   const allAvailableImages = [...defaultImages, ...customImages];
