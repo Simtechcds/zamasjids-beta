@@ -10,6 +10,8 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Asr: "15:26",
       Esha: "19:06",
       "Area / Region": "City Center",
+      Name: "City Center Masjid",
+      Area: "City Center",
       City: "Lusaka",
       Province: "Lusaka"
     },
@@ -20,6 +22,8 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Asr: "15:26",
       Esha: "19:06",
       "Area / Region": "Kabulonga",
+      Name: "Kabulonga Masjid",
+      Area: "Kabulonga",
       City: "Lusaka",
       Province: "Lusaka"
     }
