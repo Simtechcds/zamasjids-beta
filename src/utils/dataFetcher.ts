@@ -125,10 +125,18 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   console.log('🚀 === FETCHING ALL MASJID DATA FROM JSON FOLDER ===');
   
+  // Clear old cache first
+  Object.keys(localStorage).forEach(key => {
+    if (key.startsWith('masjid_data_')) {
+      localStorage.removeItem(key);
+      localStorage.removeItem(key + '_timestamp');
+    }
+  });
+  
   // Individual masjid JSON files from /json/ folder
   const jsonFiles = [
     'BUSTAANUL HIDAYAH.json',
-    'CHIPATA JAME MASJID.json',
+    'CHIPATA JAME MASJID.json', 
     'CUMBRIA MASJID.json',
     'JAAME MASJID.json',
     'KABWE MASJID.json',
@@ -148,17 +156,26 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
     'MASJID-UL-BUSHRA.json'
   ];
   
-  // Create full paths - FIXED to use correct path (public folder is served from root)
+  // Create full paths - public folder is served from root
   const filePaths = jsonFiles.map(filename => `/json/${filename}`);
   
   console.log('📁 Loading from files:', filePaths);
   
-  const promises = filePaths.map(path => fetchJsonData(path));
-  const results = await Promise.all(promises);
+  // Load files one by one to catch errors
+  const allMasjids: MasjidData[] = [];
   
-  const allMasjids = results.flat();
+  for (const path of filePaths) {
+    try {
+      const masjids = await fetchJsonData(path);
+      allMasjids.push(...masjids);
+      console.log(`✅ Loaded ${masjids.length} masjids from ${path}`);
+    } catch (error) {
+      console.error(`❌ Failed to load ${path}:`, error);
+    }
+  }
   
   console.log(`🎯 === TOTAL MASJIDS FROM JSON FOLDER: ${allMasjids.length} ===`);
+  console.log('📋 Masjid names:', allMasjids.map(m => m.Name || m["Area / Region"]));
   
   return allMasjids;
 };

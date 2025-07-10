@@ -127,7 +127,7 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
                           px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-100
                           ${selectedPrayer === prayer.name && selectedTime === time
                             ? `bg-gradient-to-r ${prayer.color} text-white border-current shadow-md`
-                            : `bg-white/80 text-slate-700 border-current ${prayer.hoverColor} hover:shadow-sm`
+                            : `text-slate-700 border-current ${prayer.hoverColor} hover:shadow-sm`
                           }
                         `}
                         style={{
@@ -136,7 +136,13 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
                             : prayer.name === 'fajr' ? '#566E52'
                             : prayer.name === 'dhuhr' ? '#B2A377'
                             : prayer.name === 'asr' ? '#A77A6C'
-                            : '#6A5C74'
+                            : '#6A5C74',
+                          backgroundColor: selectedPrayer === prayer.name && selectedTime === time
+                            ? undefined
+                            : prayer.name === 'fajr' ? '#566E52' + '20'
+                            : prayer.name === 'dhuhr' ? '#B2A377' + '20'
+                            : prayer.name === 'asr' ? '#A77A6C' + '20'
+                            : '#6A5C74' + '20'
                         }}
                       >
                         {time}

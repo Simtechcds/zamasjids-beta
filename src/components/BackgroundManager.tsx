@@ -1,4 +1,3 @@
-
 import { useState, useCallback } from 'react';
 
 interface BackgroundManagerProps {
@@ -62,6 +61,16 @@ export const BackgroundManager = ({
     console.log('BackgroundManager - Available images:', allAvailableImages.length);
     setCurrentImageIndex(index);
     
+    // Force immediate background update
+    setTimeout(() => {
+      const header = document.querySelector('.salaah-header');
+      if (header) {
+        const selectedImage = allAvailableImages[index];
+        (header as HTMLElement).style.backgroundImage = `url('${selectedImage}')`;
+        console.log('🖼️ Background updated to:', selectedImage);
+      }
+    }, 0);
+    
     // Force update of background images array to trigger re-render
     const updatedImages = [...allAvailableImages];
     setBackgroundImages(updatedImages);
@@ -112,6 +121,15 @@ export const BackgroundManager = ({
     const newOpacity = value[0];
     console.log('BackgroundManager - Opacity changed to:', newOpacity);
     setImageOpacity(newOpacity);
+    
+    // Force immediate opacity update
+    setTimeout(() => {
+      const overlay = document.querySelector('.background-overlay');
+      if (overlay) {
+        (overlay as HTMLElement).style.background = `linear-gradient(135deg, rgba(0,0,0,${newOpacity/100}) 0%, rgba(0,0,0,${newOpacity/100 * 0.7}) 100%)`;
+        console.log('🔧 Opacity updated to:', newOpacity);
+      }
+    }, 0);
   }, []);
 
   return {

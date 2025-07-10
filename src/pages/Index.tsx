@@ -137,13 +137,13 @@ const Index = () => {
       />
 
       <ProTip />
-      <BetaVersion />
 
       <MasjidSection 
         backgroundImages={backgroundImages}
         setBackgroundImages={setBackgroundImages}
       />
 
+      <BetaVersion />
       <Footer />
 
       {showImagePanel && (
