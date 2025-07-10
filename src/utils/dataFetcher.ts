@@ -112,21 +112,22 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   const jsonFiles = [
-    'zmtLUSAKA25.json',
-    'zmtREGIONS25.json'
+    './zmtLUSAKA25.json',
+    './zmtREGIONS25.json'
   ];
   
   const allMasjids: MasjidData[] = [];
   
   for (const fileName of jsonFiles) {
     try {
-      const path = `/${fileName}`;
-      const masjids = await fetchJsonData(path);
+      const masjids = await fetchJsonData(fileName);
       allMasjids.push(...masjids);
+      console.log(`✅ Loaded ${masjids.length} masjids from ${fileName}`);
     } catch (error) {
-      console.error(`Failed to load ${fileName}:`, error);
+      console.error(`❌ Failed to load ${fileName}:`, error);
     }
   }
   
+  console.log(`📊 Total masjids loaded: ${allMasjids.length}`);
   return allMasjids;
 };

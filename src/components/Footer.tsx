@@ -6,7 +6,7 @@ export const Footer = () => {
       <div className="container mx-auto px-4 text-center space-y-3">
         <Badge 
           variant="outline" 
-          className="bg-slate-700 text-white border-slate-600 font-normal text-sm px-4 py-1"
+          className="bg-slate-900 text-white border-slate-700 font-normal text-sm px-4 py-1"
         >
           BETA VERSION
         </Badge>

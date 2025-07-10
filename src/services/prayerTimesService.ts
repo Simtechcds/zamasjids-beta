@@ -191,8 +191,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYGpEHwGihYDvPcMixwfYk
 const CACHE_KEY = 'zambia_prayer_times';
 const LAST_UPDATE_KEY = 'prayer_times_last_update';
 
-// Updated prayer names to include Sunset in the sequence
-const prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Sunset', 'Maghrib', 'Isha'];
+// Updated prayer names to include Zawal and Sunset in the sequence
+const prayerNames = ['Fajr', 'Sunrise', 'Zawal', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Sunset', 'Maghrib', 'Isha'];
 
 // Region name mapping from API to internal keys
 const regionMapping: { [key: string]: string } = {
@@ -287,10 +287,11 @@ const processApiData = (apiData: ApiPrayerData[]): ProcessedPrayerData => {
     
     console.log('✅ Processing live data for region:', regionData.Region);
     
-    // Map the times correctly from API data
+    // Map the times correctly from API data including Zawal
     const times = [
       regionData.Fajr,
       regionData.Sunrise,
+      regionData.Zawaal,
       regionData.Dhuhr,
       regionData["Asr (S)"],
       regionData["Asr (H)"],
@@ -339,16 +340,17 @@ const processCorrectData = (): ProcessedPrayerData => {
     
     console.log('Processing region:', regionData.Region, 'Raw data:', regionData);
     
-    // Map the times correctly from the correct data structure including Sunset
+    // Map the times correctly from the correct data structure including Zawal and Sunset
     const times = [
       regionData.Fajr,
       regionData.Sunrise,
+      regionData.Zawaal,
       regionData.Dhuhr,
       regionData["Asr (S)"],
       regionData["Asr (H)"],
-      regionData.Sunset, // Added Sunset to the sequence
+      regionData.Sunset,
       regionData["Maghrib / Iftaar"],
-      regionData["Isha "] || regionData["Isha"] // Handle both with and without space
+      regionData["Isha "] || regionData["Isha"]
     ];
     
     console.log('Processed times for', regionData.Region, ':', times);
