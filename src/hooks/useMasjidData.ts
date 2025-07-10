@@ -28,29 +28,30 @@ export const useMasjidData = () => {
       try {
         setIsLoading(true);
         setError(null);
-        console.log('Starting masjid data load...');
+        console.log('🚀 Starting masjid data load...');
         
         const rawData = await fetchMasjidData();
-        console.log('Raw masjid data received:', rawData.length, 'entries');
+        console.log('📊 Raw masjid data received:', rawData.length, 'entries');
+        
+        if (rawData.length === 0) {
+          throw new Error('No masjid data received');
+        }
         
         const processedData = processMasjidData(rawData);
-        console.log('Processed masjid data:', processedData.length, 'masjids');
+        console.log('✅ Processed masjid data:', processedData.length, 'masjids');
+        
+        if (processedData.length === 0) {
+          throw new Error('No processed masjid data');
+        }
         
         setMasjids(processedData);
-        console.log('Masjid data loaded successfully and cached');
+        console.log('✅ Masjid data loaded successfully');
       } catch (err) {
-        console.error('Failed to load masjid data:', err);
-        setError('Failed to load masjid data');
+        console.error('❌ Failed to load masjid data:', err);
+        setError(`Failed to load masjid data: ${err}`);
         
-        // Even on error, try to use fallback data
-        try {
-          const fallbackData = await fetchMasjidData();
-          const processedFallback = processMasjidData(fallbackData);
-          setMasjids(processedFallback);
-          console.log('Using fallback data:', processedFallback.length, 'masjids');
-        } catch (fallbackErr) {
-          console.error('Even fallback data failed:', fallbackErr);
-        }
+        // Set empty array on error
+        setMasjids([]);
       } finally {
         setIsLoading(false);
       }

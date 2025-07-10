@@ -1,3 +1,4 @@
+
 import type { MasjidData, MasjidJsonData } from '@/types/masjidTypes';
 import { getCurrentDateKey, getAlternateDateKeys } from './dateUtils';
 
@@ -39,30 +40,50 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
 
 export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   try {
-    console.log(`🔄 Fetching fresh masjid data from: ${url}`);
+    console.log(`🔄 Fetching masjid data from: ${url}`);
     
-    // Clear any existing cache for fresh data
-    const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
-    localStorage.removeItem(cacheKey);
-    localStorage.removeItem(`${cacheKey}_timestamp`);
+    // Add cache busting with timestamp
+    const cacheBuster = `?v=${Date.now()}&t=${Math.random()}`;
     
-    // Try to fetch from public folder first
-    const publicUrl = url.startsWith('./') ? url.substring(2) : url;
+    // Try multiple URL variations to ensure it works in all environments
+    const urlsToTry = [
+      `/${url}${cacheBuster}`,
+      `./${url}${cacheBuster}`,
+      `${url}${cacheBuster}`
+    ];
+    
     let response;
+    let lastError;
     
-    try {
-      response = await fetch(`/${publicUrl}?v=${Date.now()}`);
-    } catch (error) {
-      console.log(`❌ Failed to fetch from /${publicUrl}, trying original path...`);
-      response = await fetch(`${url}?v=${Date.now()}`);
+    for (const tryUrl of urlsToTry) {
+      try {
+        console.log(`🌐 Trying URL: ${tryUrl}`);
+        response = await fetch(tryUrl, {
+          cache: 'no-cache',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache',
+            'Expires': '0'
+          }
+        });
+        
+        if (response.ok) {
+          console.log(`✅ Successfully fetched from: ${tryUrl}`);
+          break;
+        }
+      } catch (error) {
+        console.log(`❌ Failed to fetch from ${tryUrl}:`, error);
+        lastError = error;
+        continue;
+      }
     }
     
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+    if (!response || !response.ok) {
+      throw new Error(`Failed to fetch from all URLs. Last error: ${lastError}`);
     }
     
     const data: MasjidJsonData = await response.json();
-    console.log(`📊 Raw JSON data structure:`, Object.keys(data));
+    console.log(`📊 Raw JSON data structure keys:`, Object.keys(data).slice(0, 10));
     
     return processJsonData(data, url);
   } catch (error) {
@@ -81,7 +102,7 @@ const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
   const keysToTry = [currentDateKey, ...alternateKeys];
   
   console.log(`🔍 Looking for date keys: ${keysToTry.join(', ')}`);
-  console.log(`📋 Available keys in data: ${Object.keys(data).join(', ')}`);
+  console.log(`📋 Available keys in data: ${Object.keys(data).slice(0, 20).join(', ')}`);
   
   // Try to find data for current date first
   for (const key of keysToTry) {
@@ -104,20 +125,26 @@ const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
     }
   }
   
-  if (rawMasjids.length > 0) {
-    // Cache the fresh data
-    const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
-    localStorage.setItem(cacheKey, JSON.stringify(rawMasjids));
-    localStorage.setItem(`${cacheKey}_timestamp`, Date.now().toString());
-    console.log(`💾 Fresh cached ${rawMasjids.length} masjids from ${url}`);
-  } else {
+  if (rawMasjids.length === 0) {
     console.log(`⚠️ No masjid data found in ${url}`);
+    return [];
   }
   
-  return rawMasjids.map(correctPrayerTimes);
+  console.log(`📊 Processing ${rawMasjids.length} masjids from ${url}`);
+  const processedMasjids = rawMasjids.map(correctPrayerTimes);
+  console.log(`✅ Successfully processed ${processedMasjids.length} masjids`);
+  
+  return processedMasjids;
 };
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
+  // Clear any existing localStorage data first
+  Object.keys(localStorage).forEach(key => {
+    if (key.includes('masjid') || key.includes('prayer') || key.includes('zambia')) {
+      localStorage.removeItem(key);
+    }
+  });
+  
   const jsonFiles = [
     'zmtLUSAKA25.json',
     'zmtREGIONS25.json'
@@ -125,26 +152,29 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   
   const allMasjids: MasjidData[] = [];
   
-  // Clear all existing masjid cache for fresh start
-  const cacheKeys = Object.keys(localStorage).filter(key => key.startsWith('masjid_data_'));
-  cacheKeys.forEach(key => {
-    localStorage.removeItem(key);
-    localStorage.removeItem(`${key}_timestamp`);
-  });
-  
-  console.log('🧹 Cleared all masjid cache for fresh data load');
+  console.log('🧹 Cleared all cache for fresh data load');
   
   for (const fileName of jsonFiles) {
     try {
-      console.log(`🔄 Loading fresh ${fileName}...`);
+      console.log(`🔄 Loading ${fileName}...`);
       const masjids = await fetchJsonData(fileName);
-      allMasjids.push(...masjids);
-      console.log(`✅ Loaded ${masjids.length} masjids from ${fileName}`);
+      
+      if (masjids.length > 0) {
+        allMasjids.push(...masjids);
+        console.log(`✅ Loaded ${masjids.length} masjids from ${fileName}`);
+      } else {
+        console.log(`⚠️ No data loaded from ${fileName}`);
+      }
     } catch (error) {
       console.error(`❌ Failed to load ${fileName}:`, error);
     }
   }
   
-  console.log(`📊 Total masjids loaded fresh: ${allMasjids.length}`);
+  console.log(`📊 Total masjids loaded: ${allMasjids.length}`);
+  
+  if (allMasjids.length === 0) {
+    console.error('❌ No masjid data loaded from any source!');
+  }
+  
   return allMasjids;
 };
