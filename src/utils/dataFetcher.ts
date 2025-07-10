@@ -134,43 +134,24 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   });
   
   // Individual masjid JSON files from /json/ folder
-  const jsonFiles = [
-    'BUSTAANUL HIDAYAH.json',
-    'CHIPATA JAME MASJID.json', 
-    'CUMBRIA MASJID.json',
-    'JAAME MASJID.json',
-    'KABWE MASJID.json',
-    'KAFUE MASJID.json',
-    'KATETE MASJID.json',
-    'KHADEEJATUL KUBRA.json',
-    'LIVINGSTONE MASJID.json',
-    'LUNDAZI JAME MASJID.json',
-    'MASJID AL IHSAN.json',
-    'MASJID BARAKAH.json',
-    'MASJID TAWHEED.json',
-    'MASJID-E-BILAL.json',
-    'MASJID-E-DA\'WAH.json',
-    'MASJID-E-LUQMAN.json',
-    'MASJID-E-NOOR.json',
-    'MASJID-E-UMAR.json',
-    'MASJID-UL-BUSHRA.json'
-  ];
+const jsonFiles = [
+  'zmtLUSAKA25.json',
+  'zmtREGIONS25.json'
+];
   
-  // Create full paths - public folder is served from root
-  const filePaths = jsonFiles.map(filename => `/json/${filename}`);
-  
-  console.log('📁 Loading from files:', filePaths);
+  console.log('📁 Loading from files:', jsonFiles);
   
   // Load files one by one to catch errors
   const allMasjids: MasjidData[] = [];
   
-  for (const path of filePaths) {
+  for (const fileName of jsonFiles) {
     try {
+      const path = `/${fileName}`;
       const masjids = await fetchJsonData(path);
       allMasjids.push(...masjids);
-      console.log(`✅ Loaded ${masjids.length} masjids from ${path}`);
+      console.log(`✅ Loaded ${masjids.length} masjids from ${fileName}`);
     } catch (error) {
-      console.error(`❌ Failed to load ${path}:`, error);
+      console.error(`❌ Failed to load ${fileName}:`, error);
     }
   }
   

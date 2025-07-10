@@ -5,7 +5,7 @@ import { LocationButtons } from '@/components/LocationButtons';
 import { ImagePanel } from '@/components/ImagePanel';
 import { RegionsPanel } from '@/components/RegionsPanel';
 import { ProTip } from '@/components/ProTip';
-import { BetaVersion } from '@/components/BetaVersion';
+
 import { MasjidSection } from '@/components/MasjidSection';
 import { Footer } from '@/components/Footer';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
@@ -143,7 +143,7 @@ const Index = () => {
         setBackgroundImages={setBackgroundImages}
       />
 
-      <BetaVersion />
+      
       <Footer />
 
       {showImagePanel && (
