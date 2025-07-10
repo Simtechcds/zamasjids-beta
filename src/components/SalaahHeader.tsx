@@ -16,7 +16,7 @@ interface SalaahHeaderProps {
 export const SalaahHeader = ({ 
   currentData, 
   backgroundImage, 
-  imageOpacity,
+  imageOpacity = 60, // Default to 60%
   onDoubleClick, 
   onDragOver, 
   onDrop,
@@ -36,8 +36,11 @@ export const SalaahHeader = ({
         <img 
           src={backgroundImage} 
           alt="Zambia landscape"
-          className="w-full h-full object-cover transition-opacity duration-1000"
-          style={{ opacity: imageOpacity / 100 }}
+          className="w-full h-full object-cover transition-opacity duration-500"
+          style={{ 
+            opacity: imageOpacity / 100,
+            imageRendering: 'crisp-edges'
+          }}
         />
       </div>
 
