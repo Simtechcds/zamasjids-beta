@@ -85,15 +85,22 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      <SalaahHeader
-        currentData={currentData}
-        backgroundImage={backgroundManager.getCurrentBackgroundImage()}
-        imageOpacity={backgroundManager.imageOpacity}
-        onDoubleClick={handleDoubleClick}
-        onDragOver={handleDragOver}
-        onDrop={handleDrop}
-        onOpacityChange={backgroundManager.handleOpacityChange}
-      />
+        <SalaahHeader 
+          currentData={currentData}
+          backgroundImage={backgroundManager.getCurrentBackgroundImage()}
+          imageOpacity={backgroundManager.imageOpacity}
+          onDoubleClick={handleDoubleClick}
+          onDragOver={handleDragOver}
+          onDrop={handleDrop}
+          onOpacityChange={backgroundManager.handleOpacityChange}
+          onTimeBlockClick={(prayer, time) => {
+            // Scroll to masjid section when time block is clicked
+            const masjidSection = document.querySelector('[data-masjid-section]');
+            if (masjidSection) {
+              masjidSection.scrollIntoView({ behavior: 'smooth' });
+            }
+          }}
+        />
 
       <LocationButtons
         currentLocation={currentLocation}
@@ -105,10 +112,16 @@ const Index = () => {
 
       <ProTip />
 
-      <MasjidSection 
-        backgroundImages={backgroundImages}
-        setBackgroundImages={setBackgroundImages}
-      />
+        <div data-masjid-section>
+          <MasjidSection 
+            backgroundImages={backgroundImages} 
+            setBackgroundImages={setBackgroundImages}
+            onTimeBlockClick={(prayer, time) => {
+              // Handle time block selection from masjid section
+              console.log('Time block selected:', prayer, time);
+            }}
+          />
+        </div>
 
       
       <Footer />

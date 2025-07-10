@@ -15,6 +15,7 @@ interface MasjidContentProps {
   onClearFilter: () => void;
   onToggleFavorite: (id: number) => void;
   onSwitchToMasjids: () => void;
+  onTimeBlockSelect?: (prayer: string, time: string) => void;
 }
 
 export const MasjidContent = ({ 
@@ -27,7 +28,8 @@ export const MasjidContent = ({
   onFilterChange, 
   onClearFilter, 
   onToggleFavorite, 
-  onSwitchToMasjids 
+  onSwitchToMasjids,
+  onTimeBlockSelect
 }: MasjidContentProps) => {
   if (isLoading) {
     return (
@@ -71,6 +73,7 @@ export const MasjidContent = ({
           onFilterChange={onFilterChange}
           onClearFilter={onClearFilter}
           onToggleFavorite={onToggleFavorite}
+          onTimeBlockSelect={onTimeBlockSelect}
         />
       );
     case 'PREFERRED':

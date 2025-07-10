@@ -11,6 +11,7 @@ interface SalaahHeaderProps {
   onDragOver: (e: React.DragEvent) => void;
   onDrop: (e: React.DragEvent) => void;
   onOpacityChange: (value: number[]) => void;
+  onTimeBlockClick?: (prayerName: string, time: string) => void;
 }
 
 export const SalaahHeader = ({ 
@@ -20,7 +21,8 @@ export const SalaahHeader = ({
   onDoubleClick, 
   onDragOver, 
   onDrop,
-  onOpacityChange
+  onOpacityChange,
+  onTimeBlockClick
 }: SalaahHeaderProps) => {
   const { islamicDate } = useIslamicDate();
 
@@ -57,7 +59,10 @@ export const SalaahHeader = ({
           </p>
         </div>
 
-        <PrayerTimesGrid currentData={currentData} />
+        <PrayerTimesGrid 
+          currentData={currentData} 
+          onTimeBlockClick={onTimeBlockClick}
+        />
         <CountdownBlocks 
           currentData={currentData} 
           backgroundImage={backgroundImage} 

@@ -13,16 +13,18 @@ interface FilterTabProps {
   onFilterChange: (prayer: string, time: string) => void;
   onClearFilter: () => void;
   onToggleFavorite: (id: number) => void;
+  onTimeBlockSelect?: (prayer: string, time: string) => void;
 }
 
 export const FilterTab = ({ 
   masjids, 
-  allMasjids,
+  allMasjids, 
   selectedPrayer, 
   selectedTime, 
   onFilterChange, 
   onClearFilter, 
-  onToggleFavorite 
+  onToggleFavorite,
+  onTimeBlockSelect
 }: FilterTabProps) => {
   console.log('FilterTab - masjids count:', masjids.length);
   console.log('FilterTab - selectedPrayer:', selectedPrayer);
@@ -48,10 +50,13 @@ export const FilterTab = ({
           </div>
           
           <PrayerAccordion 
+            masjids={allMasjids}
             selectedPrayer={selectedPrayer}
             selectedTime={selectedTime}
-            onFilterChange={onFilterChange}
-            masjids={allMasjids}
+            onFilterChange={(prayer, time) => {
+              onFilterChange(prayer, time);
+              onTimeBlockSelect?.(prayer, time);
+            }}
           />
         </div>
       </div>

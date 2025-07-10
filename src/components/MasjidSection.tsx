@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { WelcomeHeader } from './WelcomeHeader';
 import { MasjidTabs } from './MasjidTabs';
 import { MasjidContent } from './MasjidContent';
@@ -7,18 +7,23 @@ import { ImagePanel } from './ImagePanel';
 import { BackgroundImageDisplay } from './BackgroundImageDisplay';
 import { BackgroundManager } from './BackgroundManager';
 import { useMasjidData } from '@/hooks/useMasjidData';
+import { ChevronUp } from 'lucide-react';
+import { Button } from './ui/button';
 
 interface MasjidSectionProps {
   backgroundImages: string[];
   setBackgroundImages: (images: string[]) => void;
+  onTimeBlockClick?: (prayerName: string, time: string) => void;
 }
 
-export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidSectionProps) => {
+export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlockClick }: MasjidSectionProps) => {
   const { masjids, isLoading, error, toggleFavorite } = useMasjidData();
   const [activeTab, setActiveTab] = useState('MASJIDS');
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [showImagePanel, setShowImagePanel] = useState(false);
+  const [isSlideDown, setIsSlideDown] = useState(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
   const backgroundManager = BackgroundManager({ 
     backgroundImages, 
@@ -41,11 +46,30 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const handleClearFilter = () => {
     setSelectedPrayer(null);
     setSelectedTime(null);
+    setIsSlideDown(false);
+  };
+
+  const handleTimeBlockSelect = (prayer: string, time: string) => {
+    // Only for mobile and only in FILTER tab
+    const isMobile = window.innerWidth < 768;
+    if (isMobile && activeTab === 'FILTER') {
+      setSelectedPrayer(prayer);
+      setSelectedTime(time);
+      setIsSlideDown(true);
+      // Trigger the parent callback for header block selection
+      onTimeBlockClick?.(prayer, time);
+    }
+  };
+
+  const handleSlideUp = () => {
+    setIsSlideDown(false);
+    // Scroll back to tabs
+    tabsRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section 
-      className="relative min-h-screen bg-white"
+      className={`relative min-h-screen bg-white transition-all duration-500 ${isSlideDown ? 'transform translate-y-0' : ''}`}
       onDoubleClick={handleDoubleClick}
     >
       <BackgroundImageDisplay
@@ -58,13 +82,16 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       <div className="container mx-auto px-4 py-16 relative z-20">
         <WelcomeHeader />
         
-        <div className="mt-12">
+        <div className="mt-12" ref={tabsRef}>
           <MasjidTabs 
             activeTab={activeTab} 
-            onTabChange={setActiveTab}
+            onTabChange={(tab) => {
+              setActiveTab(tab);
+              setIsSlideDown(false);
+            }}
           />
           
-          <div className="mt-8">
+          <div className={`mt-8 transition-all duration-500 ${isSlideDown ? 'transform translate-y-4' : ''}`}>
             <MasjidContent
               activeTab={activeTab}
               isLoading={isLoading}
@@ -76,9 +103,24 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
               onClearFilter={handleClearFilter}
               onToggleFavorite={toggleFavorite}
               onSwitchToMasjids={() => setActiveTab('MASJIDS')}
+              onTimeBlockSelect={handleTimeBlockSelect}
             />
           </div>
         </div>
+        
+        {/* Mobile slide up arrow - only visible when slid down */}
+        {isSlideDown && (
+          <div className="md:hidden fixed bottom-8 left-1/2 transform -translate-x-1/2 z-30">
+            <Button
+              onClick={handleSlideUp}
+              variant="outline"
+              size="sm"
+              className="bg-white/90 backdrop-blur-md border-white/30 text-slate-700 hover:bg-white hover:text-slate-800 rounded-full p-3 shadow-lg animate-bounce"
+            >
+              <ChevronUp className="h-5 w-5" />
+            </Button>
+          </div>
+        )}
       </div>
 
       {showImagePanel && (
