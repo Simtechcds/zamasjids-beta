@@ -1,6 +1,6 @@
 
 import type { MasjidData, MasjidJsonData } from '@/types/masjidTypes';
-import { getCurrentDateKey } from './dateUtils';
+import { getCurrentDateKey, getAlternateDateKeys } from './dateUtils';
 
 const validatePrayerTime = (time: string): string => {
   if (!time || time === '00:00' || time === '') {
@@ -35,45 +35,104 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
 
 export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   try {
-    console.log(`Fetching data from: ${url}`);
+    console.log(`Attempting to fetch data from: ${url}`);
     const response = await fetch(url);
     
     if (!response.ok) {
-      console.log(`Failed to fetch ${url}, status: ${response.status}`);
+      console.log(`Failed to fetch ${url}, status: ${response.status} - ${response.statusText}`);
       return [];
     }
     
     const text = await response.text();
+    console.log(`Raw response from ${url}:`, text.substring(0, 200) + '...');
+    
     const data: MasjidJsonData = JSON.parse(text);
     const currentDateKey = getCurrentDateKey();
+    const alternateKeys = getAlternateDateKeys();
     
-    const rawMasjids = data[currentDateKey] || [];
+    console.log(`Available date keys in ${url}:`, Object.keys(data));
+    console.log(`Trying date keys:`, [currentDateKey, ...alternateKeys]);
+    
+    // Try current date key first, then alternatives
+    let rawMasjids: MasjidData[] = [];
+    const keysToTry = [currentDateKey, ...alternateKeys];
+    
+    for (const key of keysToTry) {
+      if (data[key] && data[key].length > 0) {
+        rawMasjids = data[key];
+        console.log(`✓ Found data using key: "${key}" - ${rawMasjids.length} masjids`);
+        break;
+      }
+    }
+    
+    if (rawMasjids.length === 0) {
+      console.log(`No data found for any date key in ${url}`);
+      return [];
+    }
+    
     const correctedMasjids = rawMasjids.map(correctPrayerTimes);
     
-    console.log(`Successfully fetched ${correctedMasjids.length} masjids from ${url}`);
+    console.log(`Successfully processed ${correctedMasjids.length} masjids from ${url}`);
+    if (correctedMasjids.length > 0) {
+      console.log(`Sample masjid data from ${url}:`, correctedMasjids[0]);
+    }
+    
     return correctedMasjids;
   } catch (error) {
-    console.log(`Error fetching ${url}:`, error);
+    console.error(`Error fetching ${url}:`, error);
     return [];
   }
 };
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   const currentDateKey = getCurrentDateKey();
-  console.log('Fetching fresh masjid data for date:', currentDateKey);
+  console.log('=== FETCHING MASJID DATA ===');
+  console.log('Current date key:', currentDateKey);
   
-  // Fetch both datasets concurrently for better performance
-  const [lusakaMasjids, regionsMasjids] = await Promise.all([
-    fetchJsonData('/zmtLUSAKA25.json'),
-    fetchJsonData('/zmtREGIONS25.json')
-  ]);
+  // Try different possible file paths
+  const possiblePaths = [
+    '/zmtLUSAKA25.json',
+    '/zmtREGIONS25.json',
+    './zmtLUSAKA25.json',
+    './zmtREGIONS25.json',
+    'zmtLUSAKA25.json',
+    'zmtREGIONS25.json'
+  ];
   
-  console.log(`Lusaka masjids for ${currentDateKey}:`, lusakaMasjids.length);
-  console.log(`Regions masjids for ${currentDateKey}:`, regionsMasjids.length);
+  let lusakaMasjids: MasjidData[] = [];
+  let regionsMasjids: MasjidData[] = [];
+  
+  // Try to fetch Lusaka data from multiple possible paths
+  for (const path of possiblePaths) {
+    if (path.includes('LUSAKA') && lusakaMasjids.length === 0) {
+      lusakaMasjids = await fetchJsonData(path);
+      if (lusakaMasjids.length > 0) {
+        console.log(`✓ Successfully loaded Lusaka data from: ${path}`);
+        break;
+      }
+    }
+  }
+  
+  // Try to fetch Regions data from multiple possible paths
+  for (const path of possiblePaths) {
+    if (path.includes('REGIONS') && regionsMasjids.length === 0) {
+      regionsMasjids = await fetchJsonData(path);
+      if (regionsMasjids.length > 0) {
+        console.log(`✓ Successfully loaded Regions data from: ${path}`);
+        break;
+      }
+    }
+  }
+  
+  console.log(`Final counts - Lusaka: ${lusakaMasjids.length}, Regions: ${regionsMasjids.length}`);
   
   // Combine all masjids from both files
   const allMasjids = [...lusakaMasjids, ...regionsMasjids];
-  console.log(`Found ${allMasjids.length} total masjids for ${currentDateKey}`);
+  console.log(`=== TOTAL MASJIDS FOUND: ${allMasjids.length} ===`);
+  
+  if (allMasjids.length > 0) {
+    console.log('Sample combined masjid:', allMasjids[0]);
+  }
   
   return allMasjids;
 };

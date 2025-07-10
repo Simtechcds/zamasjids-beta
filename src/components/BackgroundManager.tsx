@@ -15,10 +15,10 @@ export const BackgroundManager = ({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageOpacity, setImageOpacity] = useState(60);
 
-  // Define background images for different tabs
-  const masjidViewImage = '/lovable-uploads/e0aef7d3-2149-4ed2-b791-54f6d1b0c99d.png';
-  const filterViewImage = '/lovable-uploads/236abdca-4862-4475-9d20-30b093f26be9.png';
-  const preferredViewImage = '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png';
+  // Define background images for different tabs - using 4th image as default for masjid/filter
+  const masjidViewImage = '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png'; // 4th image as default
+  const filterViewImage = '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png'; // 4th image as default
+  const preferredViewImage = '/lovable-uploads/f61032b9-dfe3-422a-a226-ed9086a8f72e.png'; // Waterfall image
 
   // Get the current background image based on active tab or selected custom image
   const getCurrentBackgroundImage = () => {

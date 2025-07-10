@@ -24,6 +24,10 @@ export const SalaahHeader = ({
 }: SalaahHeaderProps) => {
   const { islamicDate } = useIslamicDate();
 
+  // Debug log to check sehri data
+  console.log('Current data sehri:', currentData?.sehri);
+  console.log('Current data full:', currentData);
+
   return (
     <header 
       className="relative min-h-screen overflow-hidden transition-all duration-700 ease-out cursor-pointer"
