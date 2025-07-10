@@ -21,7 +21,7 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
         fajr: masjid.Fajr || '06:00',
         dhuhr: masjid.Dhuhr || '12:00',
         asr: masjid.Asr || '15:00',
-        isha: masjid.Esha || masjid.Isha || '19:00'
+        isha: masjid.Esha || '19:00'
       },
       isFavorite: false,
       area: areaRegion,

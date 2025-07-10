@@ -1,4 +1,3 @@
-
 import type { MasjidData, MasjidJsonData } from '@/types/masjidTypes';
 import { getCurrentDateKey, getAlternateDateKeys } from './dateUtils';
 
@@ -20,7 +19,7 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
   const fajr = validatePrayerTime(masjid.Fajr);
   const dhuhr = validatePrayerTime(masjid.Dhuhr);
   const asr = validatePrayerTime(masjid.Asr);
-  const esha = validatePrayerTime(masjid.Esha || masjid.Isha);
+  const esha = validatePrayerTime(masjid.Esha);
   
   // Create proper Name and Area from existing data
   const areaRegion = masjid["Area / Region"] || masjid.Area || "Unknown Area";
