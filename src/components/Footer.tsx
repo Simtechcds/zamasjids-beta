@@ -1,3 +1,4 @@
+
 import { Badge } from './ui/badge';
 
 export const Footer = () => {
@@ -6,7 +7,7 @@ export const Footer = () => {
       <div className="container mx-auto px-4 text-center space-y-3">
         <Badge 
           variant="outline" 
-          className="bg-slate-900 text-white border-slate-700 font-normal text-sm px-4 py-1"
+          className="bg-green-800 text-white border-green-700 font-normal text-sm px-4 py-1 shadow-lg"
         >
           BETA VERSION
         </Badge>
