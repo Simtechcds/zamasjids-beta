@@ -42,37 +42,36 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   try {
     console.log(`🔄 Fetching masjid data from: ${url}`);
     
-    // Try different URL patterns that work in both dev and production
+    // Simplified URL pattern - focus on what works in production
+    const baseUrl = window.location.origin;
     const urlsToTry = [
+      `${baseUrl}/${url}`,
+      `${baseUrl}/public/${url}`,
       `/${url}`,
-      `./${url}`,
-      `${url}`,
       `/public/${url}`,
-      `./public/${url}`,
-      `${window.location.origin}/${url}`,
-      `${window.location.origin}/public/${url}`
+      url
     ];
     
-    let response;
-    let lastError;
+    let response: Response | null = null;
+    let lastError: any = null;
     
     for (const tryUrl of urlsToTry) {
       try {
         console.log(`🌐 Trying URL: ${tryUrl}`);
-        response = await fetch(tryUrl, {
+        const fetchResponse = await fetch(tryUrl, {
           method: 'GET',
           headers: {
             'Accept': 'application/json',
-            'Content-Type': 'application/json',
           },
-          cache: 'no-cache'
+          cache: 'no-store'
         });
         
-        if (response.ok) {
+        if (fetchResponse.ok) {
           console.log(`✅ Successfully fetched from: ${tryUrl}`);
+          response = fetchResponse;
           break;
         } else {
-          console.log(`❌ Failed with status ${response.status} from: ${tryUrl}`);
+          console.log(`❌ Failed with status ${fetchResponse.status} from: ${tryUrl}`);
         }
       } catch (error) {
         console.log(`❌ Network error from ${tryUrl}:`, error);
