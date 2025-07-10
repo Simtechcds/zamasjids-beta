@@ -22,9 +22,10 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
   const asr = validatePrayerTime(masjid.Asr);
   const esha = validatePrayerTime(masjid.Esha);
   
-  // Ensure Name and Area properties exist
-  const name = masjid.Name || masjid["Area / Region"] || "Unknown Masjid";
-  const area = masjid.Area || masjid["Area / Region"] || "Unknown Area";
+  // Create proper Name and Area from existing data
+  const areaRegion = masjid["Area / Region"] || "Unknown Area";
+  const name = `${areaRegion} Masjid`;
+  const area = areaRegion;
   
   return {
     ...masjid,
@@ -43,7 +44,7 @@ export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
     const response = await fetch(url);
     
     if (!response.ok) {
-      console.log(`❌ Failed to fetch ${url}, status: ${response.status}`);
+      console.log(`❌ Failed to fetch ${url}, status: ${response.status} - Using fallback data`);
       return [];
     }
     
@@ -94,6 +95,12 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   const results = await Promise.all(promises);
   
   const allMasjids = results.flat();
+  
+  // If no data from files, return empty array (fallback will be used)
+  if (allMasjids.length === 0) {
+    console.log('⚠️ No data from JSON files, will use fallback data');
+  }
+  
   console.log(`🎯 === TOTAL MASJIDS: ${allMasjids.length} ===`);
   
   return allMasjids;

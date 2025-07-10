@@ -50,13 +50,16 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
     setShowImagePanel(false);
   };
 
+  // Get current background image based on active tab
+  const currentBackgroundImage = backgroundManager.getCurrentBackgroundImage();
+
   return (
     <section 
       className="relative min-h-screen bg-white transition-all duration-700 ease-out"
       onDoubleClick={handleDoubleClick}
     >
       <BackgroundImageDisplay
-        backgroundImage={backgroundManager.getCurrentBackgroundImage()}
+        backgroundImage={currentBackgroundImage}
         imageOpacity={backgroundManager.imageOpacity}
         onDragOver={handleDragOver}
         onDrop={backgroundManager.handleDrop}

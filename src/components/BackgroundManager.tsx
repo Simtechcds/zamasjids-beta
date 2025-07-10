@@ -34,12 +34,12 @@ export const BackgroundManager = ({
     
     if (activeTab === 'PREFERRED') {
       // Use waterfall image (6th image, index 5) for preferred view
-      const waterfallImage = allAvailableImages[5] || defaultImages[5];
+      const waterfallImage = defaultImages[5];
       console.log('BackgroundManager - Using waterfall image for PREFERRED:', waterfallImage);
       return waterfallImage;
     } else if (activeTab === 'MASJIDS' || activeTab === 'FILTER') {
       // Use day image (1st image, index 0) for masjid and filter views
-      const dayImage = allAvailableImages[0] || defaultImages[0];
+      const dayImage = defaultImages[0];
       console.log('BackgroundManager - Using day image for MASJIDS/FILTER:', dayImage);
       return dayImage;
     }
@@ -63,7 +63,8 @@ export const BackgroundManager = ({
         reader.onload = (e) => {
           const newImage = e.target?.result as string;
           setCustomImages(prev => [...prev, newImage]);
-          setBackgroundImages([...backgroundImages, newImage]);
+          const updatedImages = [...backgroundImages, newImage];
+          setBackgroundImages(updatedImages);
           console.log('BackgroundManager - Added custom image');
         };
         reader.readAsDataURL(file);
@@ -80,7 +81,8 @@ export const BackgroundManager = ({
         reader.onload = (e) => {
           const newImage = e.target?.result as string;
           setCustomImages(prev => [...prev, newImage]);
-          setBackgroundImages([...backgroundImages, newImage]);
+          const updatedImages = [...backgroundImages, newImage];
+          setBackgroundImages(updatedImages);
           console.log('BackgroundManager - Dropped custom image');
         };
         reader.readAsDataURL(file);

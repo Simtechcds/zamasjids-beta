@@ -26,6 +26,42 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Area: "Kabulonga",
       City: "Lusaka",
       Province: "Lusaka"
+    },
+    {
+      Date: "01 Jan",
+      Fajr: "05:15",
+      Dhuhr: "12:11",
+      Asr: "15:27",
+      Esha: "19:08",
+      "Area / Region": "Ndola Central",
+      Name: "Ndola Central Masjid",
+      Area: "Ndola Central",
+      City: "Ndola",
+      Province: "Copperbelt"
+    },
+    {
+      Date: "01 Jan",
+      Fajr: "05:31",
+      Dhuhr: "12:22",
+      Asr: "15:32",
+      Esha: "19:12",
+      "Area / Region": "Victoria Falls",
+      Name: "Victoria Falls Masjid",
+      Area: "Victoria Falls",
+      City: "Livingstone",
+      Province: "Southern"
+    },
+    {
+      Date: "01 Jan",
+      Fajr: "04:58",
+      Dhuhr: "11:55",
+      Asr: "15:10",
+      Esha: "18:51",
+      "Area / Region": "Chipata Central",
+      Name: "Chipata Central Masjid",
+      Area: "Chipata Central",
+      City: "Chipata",
+      Province: "Eastern"
     }
   ];
 };
