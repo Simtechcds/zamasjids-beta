@@ -8,7 +8,7 @@ interface CacheData {
 
 const CACHE_KEY = 'zambia_masjid_data';
 const CACHE_TIMESTAMP_KEY = 'zambia_masjid_data_timestamp';
-const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
+const CACHE_DURATION = 30 * 60 * 1000; // 30 minutes for faster updates
 
 export const getCachedData = (): MasjidData[] | null => {
   try {
@@ -41,7 +41,14 @@ export const setCachedData = (data: MasjidData[]): void => {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(data));
     localStorage.setItem(CACHE_TIMESTAMP_KEY, Date.now().toString());
-    console.log('Cached', data.length, 'masjids in browser storage');
+    
+    // Also cache individual masjid entries for faster access
+    data.forEach((masjid, index) => {
+      const masjidKey = `masjid_${index}_${masjid.Name?.replace(/[^a-zA-Z0-9]/g, '_') || 'unknown'}`;
+      localStorage.setItem(masjidKey, JSON.stringify(masjid));
+    });
+    
+    console.log('✅ Fast-cached', data.length, 'masjids in browser storage with individual entries');
   } catch (error) {
     console.error('Error caching data:', error);
   }
@@ -51,7 +58,16 @@ export const clearCache = (): void => {
   try {
     localStorage.removeItem(CACHE_KEY);
     localStorage.removeItem(CACHE_TIMESTAMP_KEY);
-    console.log('Masjid cache cleared');
+    
+    // Clear individual masjid entries
+    const keys = Object.keys(localStorage);
+    keys.forEach(key => {
+      if (key.startsWith('masjid_')) {
+        localStorage.removeItem(key);
+      }
+    });
+    
+    console.log('🧹 All masjid cache cleared including individual entries');
   } catch (error) {
     console.error('Error clearing cache:', error);
   }

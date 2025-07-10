@@ -56,13 +56,25 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const handleImageSelect = (index: number) => {
     console.log('MasjidSection - Image select handler called with index:', index);
     backgroundManager.handleImageSelect(index);
-    // Force refresh to apply changes immediately
-    setRefreshKey(prev => prev + 1);
+    
+    // Apply changes immediately without waiting
+    const newImage = backgroundManager.allAvailableImages[index];
+    if (newImage) {
+      console.log('MasjidSection - Immediately applying image:', newImage);
+      // Force immediate re-render
+      setRefreshKey(prev => prev + 1);
+      
+      // Update background images array immediately
+      const updatedImages = [...backgroundManager.allAvailableImages];
+      setBackgroundImages(updatedImages);
+    }
   };
 
   const handleOpacityChange = (value: number[]) => {
     backgroundManager.handleOpacityChange(value);
-    // Force refresh to apply opacity changes immediately
+    
+    // Apply opacity changes immediately
+    console.log('MasjidSection - Immediately applying opacity:', value[0]);
     setRefreshKey(prev => prev + 1);
   };
 

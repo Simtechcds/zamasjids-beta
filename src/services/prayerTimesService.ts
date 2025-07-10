@@ -271,6 +271,58 @@ const getUpcomingPrayer = (times: string[]): { name: string; time: string; count
   };
 };
 
+const processApiData = (apiData: ApiPrayerData[]): ProcessedPrayerData => {
+  const processed: ProcessedPrayerData = {};
+  const currentDate = getCurrentDate();
+  const hijriDate = getHijriDate();
+  
+  console.log('🔄 Processing live API data:', apiData);
+  
+  apiData.forEach((regionData) => {
+    const regionKey = regionMapping[regionData.Region];
+    if (!regionKey) {
+      console.log('⚠️ Region not found in mapping:', regionData.Region);
+      return;
+    }
+    
+    console.log('✅ Processing live data for region:', regionData.Region);
+    
+    // Map the times correctly from API data
+    const times = [
+      regionData.Fajr,
+      regionData.Sunrise,
+      regionData.Dhuhr,
+      regionData["Asr (S)"],
+      regionData["Asr (H)"],
+      regionData.Sunset,
+      regionData["Maghrib / Iftaar"],
+      regionData["Isha "] || regionData["Isha"]
+    ];
+    
+    const upcoming = getUpcomingPrayer(times);
+    const sehriTime = regionData["Suhoor Ends"];
+    const iftarTime = regionData["Maghrib / Iftaar"];
+    
+    processed[regionKey] = {
+      name: regionData.Region,
+      date: currentDate,
+      hijri: hijriDate,
+      times,
+      upcoming,
+      sehri: {
+        time: sehriTime,
+        countdown: calculateCountdown(sehriTime)
+      },
+      iftar: {
+        time: iftarTime,
+        countdown: calculateCountdown(iftarTime)
+      }
+    };
+  });
+  
+  return processed;
+};
+
 const processCorrectData = (): ProcessedPrayerData => {
   const processed: ProcessedPrayerData = {};
   const currentDate = getCurrentDate();
@@ -341,30 +393,53 @@ const shouldUpdateData = (): boolean => {
 
 export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
   try {
-    console.log('Using correct static prayer times data');
+    console.log('🔄 Fetching LIVE prayer times from API...');
     
+    // Try to fetch live data from API
+    try {
+      const response = await fetch(API_URL);
+      if (response.ok) {
+        const apiData = await response.json();
+        console.log('✅ Live API data received:', apiData);
+        
+        if (Array.isArray(apiData) && apiData.length > 0) {
+          const processedApiData = processApiData(apiData);
+          
+          // Cache the live data
+          localStorage.setItem(CACHE_KEY, JSON.stringify(processedApiData));
+          localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
+          
+          console.log('✅ Live prayer times data updated and cached');
+          return processedApiData;
+        }
+      }
+    } catch (apiError) {
+      console.warn('⚠️ API fetch failed, using static data:', apiError);
+    }
+    
+    // Fallback to static data
+    console.log('📊 Using static prayer times data');
     const processedData = processCorrectData();
-    console.log('Final processed data:', processedData);
     
-    // Cache the data
+    // Cache the static data
     localStorage.setItem(CACHE_KEY, JSON.stringify(processedData));
     localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
     
-    console.log('Prayer times data updated and cached');
+    console.log('✅ Static prayer times data updated and cached');
     return processedData;
     
   } catch (error) {
-    console.error('Error processing prayer times:', error);
+    console.error('💥 Error in fetchPrayerTimes:', error);
     
     // Try to use cached data as fallback
     const cachedData = localStorage.getItem(CACHE_KEY);
     if (cachedData) {
-      console.log('Using cached data as fallback');
+      console.log('🔄 Using cached data as fallback');
       return JSON.parse(cachedData);
     }
     
     // Final fallback to static data
-    console.log('Using static fallback data');
+    console.log('🔄 Using final fallback data');
     return fallbackData as ProcessedPrayerData;
   }
 };
