@@ -20,11 +20,11 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
   const fajr = validatePrayerTime(masjid.Fajr);
   const dhuhr = validatePrayerTime(masjid.Dhuhr);
   const asr = validatePrayerTime(masjid.Asr);
-  const esha = validatePrayerTime(masjid.Esha);
+  const esha = validatePrayerTime(masjid.Esha || masjid.Isha);
   
   // Create proper Name and Area from existing data
-  const areaRegion = masjid["Area / Region"] || "Unknown Area";
-  const name = `${areaRegion} Masjid`;
+  const areaRegion = masjid["Area / Region"] || masjid.Area || "Unknown Area";
+  const name = areaRegion.includes('Masjid') ? areaRegion : `${areaRegion} Masjid`;
   const area = areaRegion;
   
   return {
@@ -40,62 +40,40 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
 
 export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   try {
-    console.log(`🔄 Fetching masjid data from: ${url}`);
+    console.log(`🔄 Fetching fresh masjid data from: ${url}`);
     
+    // Clear any existing cache for fresh data
     const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
-    const cachedData = localStorage.getItem(cacheKey);
-    const cacheTimestamp = localStorage.getItem(`${cacheKey}_timestamp`);
-    
-    // Use cached data if less than 24 hours old
-    if (cachedData && cacheTimestamp) {
-      const cacheAge = Date.now() - parseInt(cacheTimestamp);
-      if (cacheAge < 24 * 60 * 60 * 1000) { // 24 hours
-        console.log(`✅ Using cached masjid data for ${url}`);
-        const parsedData = JSON.parse(cachedData);
-        return parsedData.map(correctPrayerTimes);
-      }
-    }
+    localStorage.removeItem(cacheKey);
+    localStorage.removeItem(`${cacheKey}_timestamp`);
     
     // Try to fetch from public folder first
     const publicUrl = url.startsWith('./') ? url.substring(2) : url;
-    const response = await fetch(`/${publicUrl}`);
+    let response;
+    
+    try {
+      response = await fetch(`/${publicUrl}?v=${Date.now()}`);
+    } catch (error) {
+      console.log(`❌ Failed to fetch from /${publicUrl}, trying original path...`);
+      response = await fetch(`${url}?v=${Date.now()}`);
+    }
     
     if (!response.ok) {
-      console.log(`❌ Failed to fetch from /${publicUrl}, trying original path...`);
-      // Try original path
-      const fallbackResponse = await fetch(url);
-      if (!fallbackResponse.ok) {
-        console.log(`❌ Failed to fetch from ${url} as well`);
-        if (cachedData) {
-          console.log(`⚠️ Using stale cached data for ${url}`);
-          const parsedData = JSON.parse(cachedData);
-          return parsedData.map(correctPrayerTimes);
-        }
-        return [];
-      }
-      const data: MasjidJsonData = await fallbackResponse.json();
-      return processJsonData(data, url);
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
     
     const data: MasjidJsonData = await response.json();
+    console.log(`📊 Raw JSON data structure:`, Object.keys(data));
+    
     return processJsonData(data, url);
   } catch (error) {
     console.error(`❌ Error fetching ${url}:`, error);
-    
-    const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
-    const cachedData = localStorage.getItem(cacheKey);
-    if (cachedData) {
-      console.log(`⚠️ Using cached data due to error for ${url}`);
-      const parsedData = JSON.parse(cachedData);
-      return parsedData.map(correctPrayerTimes);
-    }
-    
     return [];
   }
 };
 
 const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
-  console.log(`📊 Processing JSON data from ${url}:`, data);
+  console.log(`📊 Processing JSON data from ${url}`);
   
   const currentDateKey = getCurrentDateKey();
   const alternateKeys = getAlternateDateKeys();
@@ -106,7 +84,7 @@ const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
   console.log(`🔍 Looking for date keys: ${keysToTry.join(', ')}`);
   console.log(`📋 Available keys in data: ${Object.keys(data).join(', ')}`);
   
-  // Try to find data for current date
+  // Try to find data for current date first
   for (const key of keysToTry) {
     if (data[key] && Array.isArray(data[key]) && data[key].length > 0) {
       rawMasjids = data[key];
@@ -115,7 +93,7 @@ const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
     }
   }
   
-  // If no current date data found, use any available date
+  // If no current date data found, use the first available date with data
   if (rawMasjids.length === 0) {
     const allKeys = Object.keys(data);
     for (const key of allKeys) {
@@ -127,12 +105,12 @@ const processJsonData = (data: MasjidJsonData, url: string): MasjidData[] => {
     }
   }
   
-  // Cache the data if we found any
   if (rawMasjids.length > 0) {
+    // Cache the fresh data
     const cacheKey = `masjid_data_${url.replace(/[^a-zA-Z0-9]/g, '_')}`;
     localStorage.setItem(cacheKey, JSON.stringify(rawMasjids));
     localStorage.setItem(`${cacheKey}_timestamp`, Date.now().toString());
-    console.log(`💾 Cached ${rawMasjids.length} masjids from ${url}`);
+    console.log(`💾 Fresh cached ${rawMasjids.length} masjids from ${url}`);
   } else {
     console.log(`⚠️ No masjid data found in ${url}`);
   }
@@ -148,9 +126,18 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   
   const allMasjids: MasjidData[] = [];
   
+  // Clear all existing masjid cache for fresh start
+  const cacheKeys = Object.keys(localStorage).filter(key => key.startsWith('masjid_data_'));
+  cacheKeys.forEach(key => {
+    localStorage.removeItem(key);
+    localStorage.removeItem(`${key}_timestamp`);
+  });
+  
+  console.log('🧹 Cleared all masjid cache for fresh data load');
+  
   for (const fileName of jsonFiles) {
     try {
-      console.log(`🔄 Loading ${fileName}...`);
+      console.log(`🔄 Loading fresh ${fileName}...`);
       const masjids = await fetchJsonData(fileName);
       allMasjids.push(...masjids);
       console.log(`✅ Loaded ${masjids.length} masjids from ${fileName}`);
@@ -159,6 +146,6 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
     }
   }
   
-  console.log(`📊 Total masjids loaded: ${allMasjids.length}`);
+  console.log(`📊 Total masjids loaded fresh: ${allMasjids.length}`);
   return allMasjids;
 };
