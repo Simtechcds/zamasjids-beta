@@ -27,6 +27,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   });
 
   const handleDoubleClick = () => {
+    console.log('MasjidSection - Double click detected, toggling image panel');
     setShowImagePanel(!showImagePanel);
   };
 
@@ -42,6 +43,11 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
   const handleClearFilter = () => {
     setSelectedPrayer(null);
     setSelectedTime(null);
+  };
+
+  const handleImagePanelClose = () => {
+    console.log('MasjidSection - Closing image panel');
+    setShowImagePanel(false);
   };
 
   return (
@@ -83,12 +89,12 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages }: MasjidS
       </div>
 
       {showImagePanel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <ImagePanel
             backgroundImages={backgroundManager.allAvailableImages}
             currentImageIndex={backgroundManager.currentImageIndex}
             imageOpacity={backgroundManager.imageOpacity}
-            onClose={() => setShowImagePanel(false)}
+            onClose={handleImagePanelClose}
             onImageSelect={backgroundManager.handleImageSelect}
             onImageUpload={backgroundManager.handleImageUpload}
             onOpacityChange={backgroundManager.handleOpacityChange}
