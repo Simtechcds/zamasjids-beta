@@ -1,10 +1,10 @@
+
 import { useState } from 'react';
-import { X, Plus, MapPin, Clock, Phone, Send, ChevronDown } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { AddMasjidHeader } from './AddMasjid/AddMasjidHeader';
+import { BasicInfoForm } from './AddMasjid/BasicInfoForm';
+import { PrayerTimesForm } from './AddMasjid/PrayerTimesForm';
+import { AddMasjidFooter } from './AddMasjid/AddMasjidFooter';
 
 interface AddMasjidPanelProps {
   onClose: () => void;
@@ -21,21 +21,6 @@ const PROVINCES_CITIES = {
   'North-Western Province': ['Solwezi', 'Mufumbwe', 'Zambezi', 'Kasempa', 'Kabompo', 'Mwinilunga', 'Manyinga', 'Ikeleng\'i', 'Chavuma'],
   'Southern Province': ['Choma', 'Livingstone', 'Mazabuka', 'Monze', 'Kalomo', 'Siavonga', 'Gwembe', 'Namwala', 'Sinazongwe', 'Kazungula', 'Zimba', 'Pemba'],
   'Western Province': ['Mongu', 'Senanga', 'Kaoma', 'Lukulu', 'Sesheke', 'Kalabo', 'Shangombo', 'Nalolo', 'Mwandi', 'Limulunga', 'Mitete', 'Sikongo']
-};
-
-const TIME_RESTRICTIONS = {
-  fajr: { hours: ['04', '05', '06'] },
-  dhuhr: { hours: ['12', '13'] },
-  asr: { hours: ['16', '17'] },
-  isha: { hours: ['18', '19', '20'] }
-};
-
-const generateMinutes = () => {
-  const minutes = [];
-  for (let i = 0; i < 60; i++) {
-    minutes.push(i.toString().padStart(2, '0'));
-  }
-  return minutes;
 };
 
 export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
@@ -119,174 +104,22 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
     onClose();
   };
 
-  const TimeSelector = ({ prayer, label }: { prayer: string, label: string }) => {
-    const restrictions = TIME_RESTRICTIONS[prayer as keyof typeof TIME_RESTRICTIONS];
-    const minutes = generateMinutes();
-    
-    return (
-      <div className="w-full">
-        <Label className="text-white mb-2 block text-sm">{label}</Label>
-        <div className="flex gap-2 items-center">
-          <Select onValueChange={(value) => handleTimeChange(prayer, 'hour', value)}>
-            <SelectTrigger className="bg-white/10 border-white/20 text-white flex-1 min-w-0">
-              <SelectValue placeholder="HH" />
-            </SelectTrigger>
-            <SelectContent className="bg-slate-800 border-white/20">
-              {restrictions.hours.map((hour) => (
-                <SelectItem key={hour} value={hour} className="text-white hover:bg-white/10 focus:bg-white/10">
-                  {hour}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <span className="text-white text-lg font-bold">:</span>
-          <Select onValueChange={(value) => handleTimeChange(prayer, 'minute', value)}>
-            <SelectTrigger className="bg-white/10 border-white/20 text-white flex-1 min-w-0">
-              <SelectValue placeholder="MM" />
-            </SelectTrigger>
-            <SelectContent className="bg-slate-800 border-white/20 max-h-48">
-              {minutes.map((minute) => (
-                <SelectItem key={minute} value={minute} className="text-white hover:bg-white/10 focus:bg-white/10">
-                  {minute}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
-        <div className="flex justify-between items-center mb-6">
-          <div className="flex items-center gap-3">
-            <div className="bg-amber-500/20 p-2 rounded-xl">
-              <Plus className="w-6 h-6 text-amber-400" />
-            </div>
-            <h2 className="text-2xl font-bold text-white">Add New Masjid</h2>
-          </div>
-          <Button 
-            onClick={onClose}
-            variant="ghost"
-            className="text-white hover:bg-white/20 rounded-full p-2"
-          >
-            <X className="w-6 h-6" />
-          </Button>
-        </div>
+        <AddMasjidHeader onClose={onClose} />
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Basic Information */}
-          <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-            <h3 className="text-lg font-semibold text-amber-300 mb-4 flex items-center gap-2">
-              <MapPin className="w-5 h-5" />
-              Basic Information
-            </h3>
-            
-            <div className="grid md:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="name" className="text-white mb-2 block">Masjid Name *</Label>
-                <Input
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) => handleInputChange('name', e.target.value)}
-                  placeholder="e.g., Masjid Al-Noor"
-                  className="bg-white/10 border-white/20 text-white placeholder-white/50"
-                  required
-                />
-              </div>
-              
-              <div>
-                <Label htmlFor="province" className="text-white mb-2 block">Province *</Label>
-                <Select onValueChange={(value) => handleInputChange('province', value)}>
-                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
-                    <SelectValue placeholder="Select Province" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-slate-800 border-white/20">
-                    {Object.keys(PROVINCES_CITIES).map((province) => (
-                      <SelectItem key={province} value={province} className="text-white hover:bg-white/10 focus:bg-white/10">
-                        {province}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div>
-                <Label htmlFor="city" className="text-white mb-2 block">City/Town *</Label>
-                <Select onValueChange={(value) => handleInputChange('city', value)} disabled={!formData.province}>
-                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
-                    <SelectValue placeholder={formData.province ? "Select City/Town" : "Select Province First"} />
-                  </SelectTrigger>
-                  <SelectContent className="bg-slate-800 border-white/20">
-                    {availableCities.map((city) => (
-                      <SelectItem key={city} value={city} className="text-white hover:bg-white/10 focus:bg-white/10">
-                        {city}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div>
-                <Label htmlFor="whatsapp" className="text-white mb-2 block flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
-                  WhatsApp Number
-                </Label>
-                <Input
-                  id="whatsapp"
-                  value={formData.whatsapp}
-                  onChange={(e) => handleInputChange('whatsapp', e.target.value)}
-                  placeholder="+260 xxx xxx xxx"
-                  className="bg-white/10 border-white/20 text-white placeholder-white/50"
-                />
-              </div>
-            </div>
-          </div>
+          <BasicInfoForm 
+            formData={formData}
+            availableCities={availableCities}
+            onInputChange={handleInputChange}
+          />
 
-          {/* Prayer Times - Mobile-optimized layout */}
-          <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-            <h3 className="text-lg font-semibold text-amber-300 mb-4 flex items-center gap-2">
-              <Clock className="w-5 h-5" />
-              Prayer Times
-            </h3>
-            
-            {/* Mobile: 2x2 grid, Tablet/Desktop: 4 columns */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <TimeSelector prayer="fajr" label="Fajr" />
-              <TimeSelector prayer="dhuhr" label="Dhuhr" />
-              <TimeSelector prayer="asr" label="Asr" />
-              <TimeSelector prayer="isha" label="Isha" />
-            </div>
-          </div>
+          <PrayerTimesForm onTimeChange={handleTimeChange} />
 
-          {/* Submit Section */}
-          <div className="flex gap-4 justify-end pt-4">
-            <Button
-              type="button"
-              onClick={onClose}
-              variant="ghost"
-              className="text-white/70 hover:text-white hover:bg-white/10"
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-medium px-8"
-            >
-              <Send className="w-4 h-4 mr-2" />
-              Submit Masjid
-            </Button>
-          </div>
+          <AddMasjidFooter onCancel={onClose} onSubmit={handleSubmit} />
         </form>
-
-        <div className="mt-6 p-4 bg-amber-500/10 rounded-xl border border-amber-500/20">
-          <p className="text-amber-300 text-sm">
-            <strong>Note:</strong> Your submission will be reviewed and added to our directory within 24-48 hours. 
-            We may contact you via WhatsApp if additional information is needed.
-          </p>
-        </div>
       </div>
     </div>
   );
