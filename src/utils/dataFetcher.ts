@@ -1,5 +1,5 @@
 
-import type { MasjidData, MasjidJsonData } from '@/types/masjidTypes';
+import type { MasjidData } from '@/types/masjidTypes';
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbzHADXziTP-IILpzOjLotFIUGO2ItZBdK2GMgmLylfIfwXmLxOtpaXvd3gwuKCS_vkC/exec';
 const CACHE_KEY = 'masjid_data_cache';
@@ -69,13 +69,19 @@ const setCachedData = (data: MasjidData[]): void => {
 
 export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
   try {
-    console.log('🔄 Fetching fresh masjid data from API...');
+    console.log('🔄 Fetching FRESH masjid data from API (cache bypassed)...');
     
-    const response = await fetch(API_URL, {
+    // Add timestamp to bypass any potential caching
+    const timestamp = Date.now();
+    const urlWithTimestamp = `${API_URL}?t=${timestamp}`;
+    
+    const response = await fetch(urlWithTimestamp, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
-        'Cache-Control': 'no-cache'
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
       },
       cache: 'no-store'
     });
@@ -85,7 +91,7 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
     }
     
     const data = await response.json();
-    console.log('📊 Raw API response received:', data);
+    console.log('📊 FRESH API response received:', data);
     console.log('📊 Total entries from API:', Array.isArray(data) ? data.length : 'Not an array');
     
     if (!Array.isArray(data)) {
@@ -97,14 +103,15 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       throw new Error('API returned empty array');
     }
     
-    // Process and validate all entries
+    // Process and validate all entries - be more lenient with filtering
     const processedMasjids = data
       .filter((masjid: any) => {
         const masjidName = masjid["Masjid Name"];
         const isValid = masjidName && 
                        masjidName.toString().trim() !== '' && 
                        masjidName.toString().toLowerCase() !== 'unknown' &&
-                       masjidName.toString().toLowerCase() !== 'n/a';
+                       masjidName.toString().toLowerCase() !== 'n/a' &&
+                       masjidName.toString().trim().length > 0;
         
         if (!isValid) {
           console.log('🚫 Filtering out invalid entry:', masjid);
@@ -115,6 +122,7 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       .map(correctPrayerTimes);
     
     console.log(`✅ Successfully processed ${processedMasjids.length} valid masjids from ${data.length} total entries`);
+    console.log('📊 First 3 processed masjids:', processedMasjids.slice(0, 3));
     
     // Cache the processed data
     setCachedData(processedMasjids);
@@ -127,27 +135,21 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
 };
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
-  console.log('🚀 Starting masjid data fetch process...');
+  console.log('🚀 Starting FORCED fresh masjid data fetch...');
   
-  // Get cached data and check if expired
-  const { data: cachedData, isExpired } = getCachedData();
-  
-  // If we have fresh cache, use it immediately
-  if (cachedData && !isExpired) {
-    console.log('✅ Using fresh cached data - no API call needed');
-    return cachedData;
-  }
-  
-  // Try to fetch fresh data from API
+  // FORCE fresh data fetch - ignore cache completely for now
   try {
+    console.log('🔄 FORCING fresh API call - bypassing all caching...');
     const freshData = await fetchMasjidDataFromAPI();
+    console.log(`✅ SUCCESS: Fetched ${freshData.length} masjids from API`);
     return freshData;
   } catch (error) {
     console.error('❌ API fetch failed:', error);
     
-    // Use expired cache as fallback if available
+    // Only then try cached data as fallback
+    const { data: cachedData } = getCachedData();
     if (cachedData) {
-      console.log('⚠️ Using expired cache as fallback due to API failure');
+      console.log('⚠️ Using cached data as fallback due to API failure');
       return cachedData;
     }
     
@@ -155,5 +157,5 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   }
 };
 
-// Remove legacy function - no longer needed
+// Remove legacy function
 export const fetchJsonData = fetchAllMasjidData;
