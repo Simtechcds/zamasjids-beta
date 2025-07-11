@@ -1,4 +1,3 @@
-
 interface PrayerTimesGridProps {
   currentData: any;
   onTimeBlockClick?: (prayerName: string, time: string) => void;
@@ -41,27 +40,11 @@ const getBorderClass = (prayer: string, isUpcoming: boolean): string => {
     return 'border-2 border-green-500';
   }
   
-  // Navy border for main prayer times
-  if (['Fajr', 'Dhuhr', 'Maghrib', 'Isha'].includes(prayer)) {
-    return 'border-2 border-blue-900';
-  }
-  
-  // Red border for specific times
-  if (['Sunrise', 'Zawal', 'Sunset'].includes(prayer)) {
-    return 'border-2 border-red-500';
-  }
-  
-  // Light blue border for Ishraq
-  if (prayer === 'Ishraq') {
-    return 'border-2 border-blue-400';
-  }
-  
-  // Default border
+  // Default border for all other prayers (grey/white)
   return 'border border-white/20';
 };
 
 export const PrayerTimesGrid = ({ currentData, onTimeBlockClick }: PrayerTimesGridProps) => {
-  // Create enhanced times array with Ishraq calculated from Sunrise
   const getEnhancedTimes = () => {
     const enhancedTimes = [...currentData.times];
     const sunriseTime = currentData.times[1]; // Sunrise is at index 1

@@ -26,17 +26,23 @@ export const LocationButtons = ({
     visibleRegions.includes(location)
   );
 
+  // Unified handler for region settings - works on all device sizes
+  const handleRegionSettings = () => {
+    onRegionsDoubleClick();
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Desktop - Show all visible locations */}
       <div 
         className="hidden lg:grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 justify-center"
-        onDoubleClick={onRegionsDoubleClick}
+        onDoubleClick={handleRegionSettings}
       >
         {allVisibleLocations.map((location) => (
           <Button
             key={location}
             onClick={() => onLocationChange(location)}
+            onDoubleClick={handleRegionSettings}
             variant="ghost"
             className={`px-6 py-3 rounded-full border-2 transition-all duration-300 text-lg font-medium ${
               location === currentLocation 
@@ -52,12 +58,13 @@ export const LocationButtons = ({
       {/* Mobile/Tablet - Hide current location, show 3 per row */}
       <div 
         className="lg:hidden grid grid-cols-3 gap-4 justify-center"
-        onDoubleClick={onRegionsDoubleClick}
+        onDoubleClick={handleRegionSettings}
       >
         {otherLocations.map((location) => (
           <Button
             key={location}
             onClick={() => onLocationChange(location)}
+            onDoubleClick={handleRegionSettings}
             variant="ghost"
             className={`px-4 py-3 rounded-full border-2 transition-all duration-300 font-medium bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50 ${
               salaahData[location].name === 'Livingstone' 
