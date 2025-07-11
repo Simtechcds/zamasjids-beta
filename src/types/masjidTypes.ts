@@ -1,13 +1,14 @@
 
 export interface MasjidData {
+  "Masjid Name": string;
   Date: string;
   Fajr: string;
   Dhuhr: string;
   Asr: string;
   Esha: string;
   "Area / Region": string;
-  Name: string; // Added Name property
-  Area: string; // Added Area property
+  Name: string; // Processed field
+  Area: string; // Processed field
   City: string;
   Province: string;
 }

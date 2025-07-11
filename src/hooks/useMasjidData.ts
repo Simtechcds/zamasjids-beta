@@ -22,6 +22,7 @@ export const useMasjidData = () => {
   const [masjids, setMasjids] = useState<Masjid[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isOffline, setIsOffline] = useState(false);
 
   useEffect(() => {
     const loadMasjidData = async () => {
@@ -45,10 +46,12 @@ export const useMasjidData = () => {
         }
         
         setMasjids(processedData);
+        setIsOffline(false);
         console.log('✅ Masjid data loaded successfully');
       } catch (err) {
         console.error('❌ Failed to load masjid data:', err);
         setError(`Failed to load masjid data: ${err}`);
+        setIsOffline(navigator.onLine === false);
         
         // Set empty array on error so fallback can be handled
         setMasjids([]);
@@ -57,7 +60,26 @@ export const useMasjidData = () => {
       }
     };
 
+    // Handle online/offline status
+    const handleOnline = () => {
+      console.log('🌐 Back online - data will refresh on next load');
+      setIsOffline(false);
+    };
+
+    const handleOffline = () => {
+      console.log('📴 Gone offline - using cached data');
+      setIsOffline(true);
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
     loadMasjidData();
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
 
   const toggleFavorite = (id: number) => {
@@ -75,6 +97,7 @@ export const useMasjidData = () => {
     masjids,
     isLoading,
     error,
+    isOffline,
     toggleFavorite
   };
 };

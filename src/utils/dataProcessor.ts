@@ -5,17 +5,15 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
   console.log('Processing masjid data:', rawData.length, 'items');
   
   return rawData.map((masjid, index) => {
-    // Handle missing or undefined properties safely
-    const areaRegion = masjid["Area / Region"] || masjid.Area || "Unknown Area";
+    // Use the new API field names
+    const masjidName = masjid["Masjid Name"] || "Unknown Masjid";
+    const areaRegion = masjid["Area / Region"] || "Unknown Area";
     const city = masjid.City || "Unknown City";
     const province = (masjid.Province || "Unknown Province").trim();
     
-    // Create proper name from available data
-    const name = areaRegion.includes('Masjid') ? areaRegion : `${areaRegion} Masjid`;
-    
     return {
       id: index + 1,
-      name: name,
+      name: masjidName,
       location: `${areaRegion}, ${city}, ${province}`,
       prayerTimes: {
         fajr: masjid.Fajr || '06:00',

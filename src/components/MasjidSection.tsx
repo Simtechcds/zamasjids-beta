@@ -1,4 +1,3 @@
-
 import { useState, useRef } from 'react';
 import { WelcomeHeader } from './WelcomeHeader';
 import { MasjidTabs } from './MasjidTabs';
@@ -17,7 +16,7 @@ interface MasjidSectionProps {
 }
 
 export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlockClick }: MasjidSectionProps) => {
-  const { masjids, isLoading, error, toggleFavorite } = useMasjidData();
+  const { masjids, isLoading, error, toggleFavorite, isOffline } = useMasjidData();
   const [activeTab, setActiveTab] = useState('MASJIDS');
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -104,6 +103,7 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlo
               onToggleFavorite={toggleFavorite}
               onSwitchToMasjids={() => setActiveTab('MASJIDS')}
               onTimeBlockSelect={handleTimeBlockSelect}
+              isOffline={isOffline}
             />
           </div>
         </div>
