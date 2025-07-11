@@ -19,8 +19,7 @@ export const BackgroundManager = ({
     '/lovable-uploads/f61032b9-dfe3-422a-a226-ed9086a8f72e.png',
     '/lovable-uploads/2818c1f9-e0ff-409b-9d71-fd32e78b0a51.png',
     '/lovable-uploads/30e5484e-0aaf-406f-8aa4-76e8c3994bcd.png',
-    '/lovable-uploads/a859de5e-52e3-44f0-b3ef-fe7cba33e734.png',
-    '/lovable-uploads/3d4d201f-ecac-40f8-b831-369e01ed1511.png'
+    '/lovable-uploads/a859de5e-52e3-44f0-b3ef-fe7cba33e734.png'
   ];
 
   const allAvailableImages = [...defaultImages, ...customImages];
