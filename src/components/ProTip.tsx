@@ -22,11 +22,11 @@ export const ProTip = () => {
       {/* Pro Tip Popup */}
       {showTip && (
         <div className="fixed inset-0 z-30 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-white/20">
-            <div className="flex justify-between items-center mb-6">
+          <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 md:p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-white/20">
+            <div className="flex justify-between items-center mb-4 md:mb-6">
               <div className="flex items-center space-x-2">
-                <Lightbulb className="w-6 h-6 text-amber-400" />
-                <h3 className="text-2xl font-bold text-amber-300">Zambia Times - User Guide</h3>
+                <Lightbulb className="w-5 h-5 md:w-6 md:h-6 text-amber-400" />
+                <h3 className="text-lg md:text-2xl font-bold text-amber-300">Zambia Times - User Guide</h3>
               </div>
               <Button 
                 onClick={() => setShowTip(false)}
@@ -34,17 +34,43 @@ export const ProTip = () => {
                 size="sm"
                 className="text-white hover:bg-white/20"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 md:w-5 md:h-5" />
               </Button>
             </div>
             
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="grid w-full grid-cols-5 mb-6 bg-white/20">
-                <TabsTrigger value="overview" className="text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900">Overview</TabsTrigger>
-                <TabsTrigger value="navigation" className="text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900">Navigation</TabsTrigger>
-                <TabsTrigger value="colors" className="text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900">Color Guide</TabsTrigger>
-                <TabsTrigger value="filtering" className="text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900">Filtering</TabsTrigger>
-                <TabsTrigger value="features" className="text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900">Features</TabsTrigger>
+              {/* Mobile-optimized tab layout - 2 rows on small screens */}
+              <TabsList className="grid w-full grid-cols-3 md:grid-cols-5 gap-1 mb-4 md:mb-6 bg-white/20 h-auto p-2">
+                <TabsTrigger 
+                  value="overview" 
+                  className="text-xs md:text-sm text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900 py-2 px-2 md:px-3"
+                >
+                  Overview
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="navigation" 
+                  className="text-xs md:text-sm text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900 py-2 px-2 md:px-3"
+                >
+                  Navigate
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="colors" 
+                  className="text-xs md:text-sm text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900 py-2 px-2 md:px-3"
+                >
+                  Colors
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="filtering" 
+                  className="text-xs md:text-sm text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900 py-2 px-2 md:px-3 col-span-1 md:col-span-1"
+                >
+                  Filter
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="features" 
+                  className="text-xs md:text-sm text-white data-[state=active]:bg-amber-500 data-[state=active]:text-slate-900 py-2 px-2 md:px-3 col-span-2 md:col-span-1"
+                >
+                  Features
+                </TabsTrigger>
               </TabsList>
 
               <TabsContent value="overview" className="space-y-4 text-white/90">

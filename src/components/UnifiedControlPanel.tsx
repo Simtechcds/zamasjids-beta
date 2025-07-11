@@ -1,7 +1,7 @@
-
-import { X, Image, MapPin, Check, Upload, Camera } from 'lucide-react';
+import { X, Image, MapPin, Check, Upload, Camera, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
+import { useToast } from '@/hooks/use-toast';
 
 interface UnifiedControlPanelProps {
   // Background settings
@@ -45,6 +45,15 @@ export const UnifiedControlPanel = ({
   activeTab,
   onTabChange
 }: UnifiedControlPanelProps) => {
+  const { toast } = useToast();
+
+  const handleApplyChanges = () => {
+    toast({
+      title: "Changes Applied",
+      description: "Your header settings have been updated successfully.",
+    });
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-8 max-w-4xl w-full max-h-[85vh] overflow-y-auto border border-white/20 shadow-2xl">
@@ -211,6 +220,26 @@ export const UnifiedControlPanel = ({
             </div>
           </div>
         )}
+
+        {/* Apply Changes Button */}
+        <div className="mt-8 pt-6 border-t border-white/20">
+          <div className="flex gap-4 justify-end">
+            <Button
+              onClick={onClose}
+              variant="ghost"
+              className="text-white/70 hover:text-white hover:bg-white/10"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleApplyChanges}
+              className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-medium px-6"
+            >
+              <Save className="w-4 h-4 mr-2" />
+              Apply Changes
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );

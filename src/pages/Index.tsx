@@ -1,9 +1,9 @@
-
 import { useState } from 'react';
 import { SalaahHeader } from '@/components/SalaahHeader';
 import { LocationButtons } from '@/components/LocationButtons';
 import { UnifiedControlPanel } from '@/components/UnifiedControlPanel';
 import { ProTip } from '@/components/ProTip';
+import { AddMasjidTrigger } from '@/components/AddMasjidTrigger';
 import { MasjidSection } from '@/components/MasjidSection';
 import { Footer } from '@/components/Footer';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
@@ -111,6 +111,7 @@ const Index = () => {
       />
 
       <ProTip />
+      <AddMasjidTrigger />
 
         <div data-masjid-section>
           <MasjidSection 
