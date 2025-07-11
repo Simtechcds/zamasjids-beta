@@ -69,26 +69,21 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
     
     const data = await response.json();
     
-    // DETAILED LOGGING - Let's see exactly what we're getting
-    console.log('📊 RAW API RESPONSE RECEIVED:');
-    console.log('📊 Response type:', typeof data);
-    console.log('📊 Is array:', Array.isArray(data));
-    console.log('📊 Total entries from API:', Array.isArray(data) ? data.length : 'Not an array');
-    console.log('📊 FULL RAW DATA DUMP:', JSON.stringify(data, null, 2));
+    // SUPER DETAILED LOGGING
+    console.log('🔍 RAW API RESPONSE ANALYSIS:');
+    console.log('🔍 Response type:', typeof data);
+    console.log('🔍 Is array:', Array.isArray(data));
+    console.log('🔍 Total entries from API:', Array.isArray(data) ? data.length : 'Not an array');
     
-    // Log each entry individually to see what's causing issues
     if (Array.isArray(data)) {
-      console.log('📋 INDIVIDUAL ENTRY ANALYSIS:');
+      console.log('🔍 PRAYER TIMES ANALYSIS FOR EACH MASJID:');
       data.forEach((entry, index) => {
-        console.log(`📋 Entry ${index + 1}:`, {
-          'Masjid Name': entry['Masjid Name'],
-          'Has Name': !!(entry['Masjid Name'] && entry['Masjid Name'].toString().trim()),
-          'Name Length': entry['Masjid Name'] ? entry['Masjid Name'].toString().length : 0,
-          'Area/Region': entry['Area / Region'],
-          'City': entry['City '] || entry.City,
-          'Province': entry.Province,
-          'All Keys': Object.keys(entry)
-        });
+        const masjidName = entry['Masjid Name'];
+        console.log(`🔍 Entry ${index + 1}: ${masjidName}`);
+        console.log(`🔍 Prayer Times - Fajr: "${entry.Fajr}", Dhuhr: "${entry.Dhuhr}", Asr: "${entry.Asr}", Esha: "${entry.Esha}"`);
+        console.log(`🔍 All available keys:`, Object.keys(entry));
+        console.log(`🔍 Complete entry:`, entry);
+        console.log('---');
       });
     }
     
@@ -101,7 +96,7 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       throw new Error('API returned empty array');
     }
     
-    // Let's be more permissive with filtering and see what we get
+    // Filter out invalid entries
     const processedMasjids = data.filter((masjid: any, index: number) => {
       const masjidName = masjid["Masjid Name"];
       const hasValidName = masjidName && 
@@ -114,8 +109,6 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
         console.log(`🚫 FILTERING OUT Entry ${index + 1}:`, {
           'Raw Entry': masjid,
           'Masjid Name Value': masjidName,
-          'Name Type': typeof masjidName,
-          'Name String': String(masjidName),
           'Reason': 'Invalid or empty masjid name'
         });
       } else {
@@ -126,7 +119,6 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
     });
     
     console.log(`🎯 FILTERING RESULT: ${processedMasjids.length} valid masjids from ${data.length} total API entries`);
-    console.log('📊 Final processed entries:', processedMasjids.map(m => m['Masjid Name']));
     
     // Cache the processed data
     setCachedData(processedMasjids);
@@ -140,9 +132,9 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
 
 export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   console.log('🚀 Starting masjid data fetch...');
+  console.log('🔄 FORCING FRESH API CALL - NO CACHE USED');
   
   try {
-    console.log('🔄 Attempting fresh API call...');
     const freshData = await fetchMasjidDataFromAPI();
     console.log(`✅ SUCCESS: Fetched ${freshData.length} masjids from API`);
     return freshData;

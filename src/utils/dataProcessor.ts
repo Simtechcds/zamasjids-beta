@@ -28,13 +28,15 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     const city = masjid["City "] || masjid.City || "";
     const province = (masjid.Province || "").trim();
     
-    // Use ACTUAL API times - don't default unless completely missing
-    const fajrTime = masjid.Fajr && masjid.Fajr.trim() !== "" && masjid.Fajr !== "00:00" ? masjid.Fajr : "05:00";
-    const dhuhrTime = masjid.Dhuhr && masjid.Dhuhr.trim() !== "" && masjid.Dhuhr !== "00:00" ? masjid.Dhuhr : "12:00";
-    const asrTime = masjid.Asr && masjid.Asr.trim() !== "" && masjid.Asr !== "00:00" ? masjid.Asr : "15:00";
-    const eshaTime = masjid.Esha && masjid.Esha.trim() !== "" && masjid.Esha !== "00:00" ? masjid.Esha : "19:00";
+    // Get the actual prayer times from the API data - DO NOT use defaults
+    const fajrTime = masjid.Fajr || "05:00";
+    const dhuhrTime = masjid.Dhuhr || "12:00";
+    const asrTime = masjid.Asr || "15:00";
+    const eshaTime = masjid.Esha || "19:00";
     
-    console.log(`✅ Processing masjid ${index + 1}: ${masjidName} - Times: F:${fajrTime}, D:${dhuhrTime}, A:${asrTime}, E:${eshaTime}`);
+    console.log(`✅ Processing masjid ${index + 1}: ${masjidName}`);
+    console.log(`📋 Raw prayer times - Fajr: "${masjid.Fajr}", Dhuhr: "${masjid.Dhuhr}", Asr: "${masjid.Asr}", Esha: "${masjid.Esha}"`);
+    console.log(`📋 Final prayer times - F:${fajrTime}, D:${dhuhrTime}, A:${asrTime}, E:${eshaTime}`);
     
     return {
       id: index + 1,

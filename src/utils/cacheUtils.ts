@@ -48,6 +48,6 @@ export const clearCache = (): void => {
   }
 };
 
-// Clear cache immediately on import to force fresh data
-console.log('🔄 Forcing complete cache refresh...');
+// Force complete cache clear on every page load to ensure fresh data
+console.log('🔄 FORCE CLEARING ALL CACHE - FRESH DATA REQUIRED');
 clearCache();
