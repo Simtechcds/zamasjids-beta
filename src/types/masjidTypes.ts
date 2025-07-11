@@ -6,12 +6,15 @@ export interface MasjidData {
   Dhuhr: string;
   Asr: string;
   Esha: string;
+  Isha?: string; // Alternative field name
   "Area / Region": string;
   Name: string; // Processed field
   Area: string; // Processed field
   "City ": string; // Note: API returns "City " with trailing space
   City?: string; // Fallback for backward compatibility
   Province: string;
+  // Add any other possible field names from your API
+  [key: string]: any; // Allow for unknown fields
 }
 
 export interface MasjidJsonData {
