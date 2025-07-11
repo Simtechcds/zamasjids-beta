@@ -13,7 +13,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Area / Region": "City Center",
       Name: "City Center Masjid",
       Area: "City Center",
-      City: "Lusaka",
+      "City ": "Lusaka", // Updated to match API format
       Province: "Lusaka"
     },
     {
@@ -26,7 +26,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Area / Region": "Kabulonga",
       Name: "Kabulonga Masjid",
       Area: "Kabulonga",
-      City: "Lusaka",
+      "City ": "Lusaka", // Updated to match API format
       Province: "Lusaka"
     },
     {
@@ -39,7 +39,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Area / Region": "Ndola Central",
       Name: "Ndola Central Masjid",
       Area: "Ndola Central",
-      City: "Ndola",
+      "City ": "Ndola", // Updated to match API format
       Province: "Copperbelt"
     },
     {
@@ -52,7 +52,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Area / Region": "Victoria Falls",
       Name: "Victoria Falls Masjid",
       Area: "Victoria Falls",
-      City: "Livingstone",
+      "City ": "Livingstone", // Updated to match API format
       Province: "Southern"
     },
     {
@@ -65,7 +65,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Area / Region": "Chipata Central",
       Name: "Chipata Central Masjid",
       Area: "Chipata Central",
-      City: "Chipata",
+      "City ": "Chipata", // Updated to match API format
       Province: "Eastern"
     }
   ];
