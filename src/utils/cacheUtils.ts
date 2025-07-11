@@ -1,12 +1,14 @@
 
 import type { MasjidData } from '@/types/masjidTypes';
 
-// Disable caching for now to ensure fresh data loading
+// Temporarily disable caching to ensure fresh data loading and fix filter issues
 const CACHE_DISABLED = true;
 
 export const getCachedData = (): MasjidData[] | null => {
   if (CACHE_DISABLED) {
-    console.log('🚫 Cache disabled - fetching fresh data');
+    console.log('🚫 Cache disabled - fetching fresh data to fix filter issues');
+    // Clear any existing cache
+    clearCache();
     return null;
   }
   
@@ -24,7 +26,7 @@ export const setCachedData = (data: MasjidData[]): void => {
 
 export const clearCache = (): void => {
   try {
-    // Clear all localStorage items
+    // Clear all localStorage items related to masjid data
     const keysToRemove = Object.keys(localStorage);
     keysToRemove.forEach(key => {
       if (key.includes('masjid') || 
@@ -32,10 +34,11 @@ export const clearCache = (): void => {
           key.includes('zambia') ||
           key.includes('cache')) {
         localStorage.removeItem(key);
+        console.log(`🧹 Cleared cache key: ${key}`);
       }
     });
     
-    console.log('🧹 All cache cleared for fresh start');
+    console.log('🧹 All masjid cache cleared for fresh data load');
   } catch (error) {
     console.error('Error clearing cache:', error);
   }
