@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { X, Plus, MapPin, Clock, Phone, Send, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -125,11 +124,11 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
     const minutes = generateMinutes();
     
     return (
-      <div>
-        <Label className="text-white mb-2 block">{label}</Label>
-        <div className="flex gap-2">
+      <div className="w-full">
+        <Label className="text-white mb-2 block text-sm">{label}</Label>
+        <div className="flex gap-2 items-center">
           <Select onValueChange={(value) => handleTimeChange(prayer, 'hour', value)}>
-            <SelectTrigger className="bg-white/10 border-white/20 text-white w-20">
+            <SelectTrigger className="bg-white/10 border-white/20 text-white flex-1 min-w-0">
               <SelectValue placeholder="HH" />
             </SelectTrigger>
             <SelectContent className="bg-slate-800 border-white/20">
@@ -140,9 +139,9 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
               ))}
             </SelectContent>
           </Select>
-          <span className="text-white self-center">:</span>
+          <span className="text-white text-lg font-bold">:</span>
           <Select onValueChange={(value) => handleTimeChange(prayer, 'minute', value)}>
-            <SelectTrigger className="bg-white/10 border-white/20 text-white w-20">
+            <SelectTrigger className="bg-white/10 border-white/20 text-white flex-1 min-w-0">
               <SelectValue placeholder="MM" />
             </SelectTrigger>
             <SelectContent className="bg-slate-800 border-white/20 max-h-48">
@@ -246,13 +245,14 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
             </div>
           </div>
 
-          {/* Prayer Times */}
+          {/* Prayer Times - Mobile-optimized layout */}
           <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
             <h3 className="text-lg font-semibold text-amber-300 mb-4 flex items-center gap-2">
               <Clock className="w-5 h-5" />
               Prayer Times
             </h3>
             
+            {/* Mobile: 2x2 grid, Tablet/Desktop: 4 columns */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <TimeSelector prayer="fajr" label="Fajr" />
               <TimeSelector prayer="dhuhr" label="Dhuhr" />
