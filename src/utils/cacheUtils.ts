@@ -1,44 +1,48 @@
 
 import type { MasjidData } from '@/types/masjidTypes';
 
-// Temporarily disable caching to ensure fresh data loading and fix filter issues
-const CACHE_DISABLED = true;
+const CACHE_KEY = 'masjid_data_cache';
+const CACHE_TIMESTAMP_KEY = 'masjid_data_timestamp';
+const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 export const getCachedData = (): MasjidData[] | null => {
-  if (CACHE_DISABLED) {
-    console.log('🚫 Cache disabled - fetching fresh data to fix filter issues');
-    // Clear any existing cache
-    clearCache();
+  try {
+    const cachedData = localStorage.getItem(CACHE_KEY);
+    const timestamp = localStorage.getItem(CACHE_TIMESTAMP_KEY);
+    
+    if (!cachedData || !timestamp) {
+      return null;
+    }
+    
+    const cacheAge = Date.now() - parseInt(timestamp);
+    if (cacheAge > CACHE_DURATION) {
+      // Cache expired, clear it
+      clearCache();
+      return null;
+    }
+    
+    return JSON.parse(cachedData);
+  } catch (error) {
+    console.error('Error reading cached data:', error);
     return null;
   }
-  
-  return null;
 };
 
 export const setCachedData = (data: MasjidData[]): void => {
-  if (CACHE_DISABLED) {
-    console.log('🚫 Cache disabled - not storing data');
-    return;
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    localStorage.setItem(CACHE_TIMESTAMP_KEY, Date.now().toString());
+    console.log(`💾 Cached ${data.length} masjids for offline use`);
+  } catch (error) {
+    console.error('Error caching data:', error);
   }
-  
-  console.log(`📊 Data received but cache disabled: ${data.length} masjids`);
 };
 
 export const clearCache = (): void => {
   try {
-    // Clear all localStorage items related to masjid data
-    const keysToRemove = Object.keys(localStorage);
-    keysToRemove.forEach(key => {
-      if (key.includes('masjid') || 
-          key.includes('prayer') || 
-          key.includes('zambia') ||
-          key.includes('cache')) {
-        localStorage.removeItem(key);
-        console.log(`🧹 Cleared cache key: ${key}`);
-      }
-    });
-    
-    console.log('🧹 All masjid cache cleared for fresh data load');
+    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(CACHE_TIMESTAMP_KEY);
+    console.log('🧹 Masjid cache cleared');
   } catch (error) {
     console.error('Error clearing cache:', error);
   }

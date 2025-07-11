@@ -5,26 +5,22 @@ import { getFallbackMasjidData } from '@/utils/fallbackData';
 import { processMasjidData } from '@/utils/dataProcessor';
 
 export const fetchMasjidData = async (): Promise<MasjidData[]> => {
-  console.log('🚀 Starting masjid data fetch from API...');
+  console.log('🚀 Fetching masjid data...');
   
   try {
-    const allMasjids = await fetchAllMasjidData();
+    const masjidData = await fetchAllMasjidData();
     
-    if (allMasjids.length === 0) {
+    if (masjidData.length === 0) {
       console.log('⚠️ No data from API, using fallback');
-      const fallbackData = getFallbackMasjidData();
-      console.log(`📊 Using ${fallbackData.length} fallback masjids`);
-      return fallbackData;
+      return getFallbackMasjidData();
     }
     
-    console.log(`✅ Successfully loaded ${allMasjids.length} masjids from API/cache`);
-    return allMasjids;
+    console.log(`✅ Successfully loaded ${masjidData.length} masjids`);
+    return masjidData;
   } catch (error) {
-    console.error('❌ Error in fetchMasjidData:', error);
-    console.log('🔄 Falling back to hardcoded data');
-    const fallbackData = getFallbackMasjidData();
-    console.log(`📊 Using ${fallbackData.length} fallback masjids`);
-    return fallbackData;
+    console.error('❌ Error fetching masjid data:', error);
+    console.log('🔄 Using fallback data');
+    return getFallbackMasjidData();
   }
 };
 
