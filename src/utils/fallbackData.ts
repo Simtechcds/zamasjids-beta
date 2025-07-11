@@ -4,6 +4,7 @@ import type { MasjidData } from '@/types/masjidTypes';
 export const getFallbackMasjidData = (): MasjidData[] => {
   return [
     {
+      "Masjid Name": "City Center Masjid",
       Date: "01 Jan",
       Fajr: "05:18",
       Dhuhr: "12:12",
@@ -16,6 +17,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Lusaka"
     },
     {
+      "Masjid Name": "Kabulonga Masjid",
       Date: "01 Jan",
       Fajr: "05:20",
       Dhuhr: "12:12",
@@ -28,6 +30,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Lusaka"
     },
     {
+      "Masjid Name": "Ndola Central Masjid",
       Date: "01 Jan",
       Fajr: "05:15",
       Dhuhr: "12:11",
@@ -40,6 +43,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Copperbelt"
     },
     {
+      "Masjid Name": "Victoria Falls Masjid",
       Date: "01 Jan",
       Fajr: "05:31",
       Dhuhr: "12:22",
@@ -52,6 +56,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       Province: "Southern"
     },
     {
+      "Masjid Name": "Chipata Central Masjid",
       Date: "01 Jan",
       Fajr: "04:58",
       Dhuhr: "11:55",
