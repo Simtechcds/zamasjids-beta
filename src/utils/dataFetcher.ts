@@ -75,34 +75,46 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
+        'Cache-Control': 'no-cache'
       },
       cache: 'no-store'
     });
     
     if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`);
+      throw new Error(`API request failed with status ${response.status}: ${response.statusText}`);
     }
     
     const data = await response.json();
-    console.log('📊 Raw API response received:', data.length, 'entries');
+    console.log('📊 Raw API response received:', data);
+    console.log('📊 Total entries from API:', Array.isArray(data) ? data.length : 'Not an array');
     
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error('Invalid API response - expected non-empty array');
+    if (!Array.isArray(data)) {
+      console.error('❌ API response is not an array:', typeof data);
+      throw new Error('Invalid API response - expected array');
     }
     
-    // Filter out empty or invalid entries before processing
-    const validMasjids = data.filter((masjid: any) => {
-      const masjidName = masjid["Masjid Name"];
-      return masjidName && 
-             masjidName.toString().trim() !== '' && 
-             masjidName.toString().toLowerCase() !== 'unknown' &&
-             masjidName.toString().toLowerCase() !== 'n/a';
-    });
+    if (data.length === 0) {
+      throw new Error('API returned empty array');
+    }
     
-    console.log(`📊 Valid masjids after filtering: ${validMasjids.length}`);
+    // Process and validate all entries
+    const processedMasjids = data
+      .filter((masjid: any) => {
+        const masjidName = masjid["Masjid Name"];
+        const isValid = masjidName && 
+                       masjidName.toString().trim() !== '' && 
+                       masjidName.toString().toLowerCase() !== 'unknown' &&
+                       masjidName.toString().toLowerCase() !== 'n/a';
+        
+        if (!isValid) {
+          console.log('🚫 Filtering out invalid entry:', masjid);
+        }
+        
+        return isValid;
+      })
+      .map(correctPrayerTimes);
     
-    const processedMasjids = validMasjids.map(correctPrayerTimes);
-    console.log(`✅ Successfully processed ${processedMasjids.length} masjids from API`);
+    console.log(`✅ Successfully processed ${processedMasjids.length} valid masjids from ${data.length} total entries`);
     
     // Cache the processed data
     setCachedData(processedMasjids);
