@@ -3,7 +3,7 @@ import type { MasjidData, ProcessedMasjid } from '@/types/masjidTypes';
 
 export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
   console.log(`🔄 Processing ${rawData.length} masjids...`);
-  console.log('📊 FULL RAW DATA DUMP:', JSON.stringify(rawData, null, 2));
+  console.log('📊 SAMPLE RAW MASJID DATA:', JSON.stringify(rawData.slice(0, 2), null, 2));
   
   // Let's see what fields are actually in your API data
   if (rawData.length > 0) {
@@ -34,21 +34,19 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     const city = masjid["City "] || masjid.City || "";
     const province = (masjid.Province || "").trim();
     
-    // DEBUG: Let's see all possible time field names in your data
-    console.log(`🔍 MASJID ${index + 1} (${masjidName}) ALL FIELDS:`, Object.keys(masjid));
-    console.log(`🔍 MASJID ${index + 1} FULL DATA:`, masjid);
+    // Extract prayer times from the correct fields
+    const fajrTime = masjid.Fajr || "05:00";
+    const dhuhrTime = masjid.Dhuhr || "12:00";
+    const asrTime = masjid.Asr || "15:00";
+    const eshaTime = masjid.Esha || masjid.Isha || "19:00";
     
-    // Try different possible field names for prayer times
-    const fajrTime = masjid.Fajr || masjid["Fajr"] || masjid.fajr || "05:00";
-    const dhuhrTime = masjid.Dhuhr || masjid["Dhuhr"] || masjid.dhuhr || "12:00";
-    const asrTime = masjid.Asr || masjid["Asr"] || masjid.asr || "15:00";
-    const eshaTime = masjid.Esha || masjid["Esha"] || masjid.Isha || masjid["Isha"] || masjid.isha || "19:00";
-    
-    console.log(`📋 EXTRACTED TIMES for ${masjidName}:`);
-    console.log(`   Fajr: "${fajrTime}" (from field: ${masjid.Fajr ? 'Fajr' : 'default'})`);
-    console.log(`   Dhuhr: "${dhuhrTime}" (from field: ${masjid.Dhuhr ? 'Dhuhr' : 'default'})`);
-    console.log(`   Asr: "${asrTime}" (from field: ${masjid.Asr ? 'Asr' : 'default'})`);
-    console.log(`   Esha: "${eshaTime}" (from field: ${masjid.Esha || masjid.Isha ? 'Esha/Isha' : 'default'})`);
+    console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
+    console.log(`   🕌 Location: ${areaRegion}, ${city}, ${province}`);
+    console.log(`   🕐 Prayer Times:`);
+    console.log(`      Fajr: "${fajrTime}"`);
+    console.log(`      Dhuhr: "${dhuhrTime}"`);
+    console.log(`      Asr: "${asrTime}"`);
+    console.log(`      Esha: "${eshaTime}"`);
     
     return {
       id: index + 1,
@@ -68,7 +66,7 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
   });
   
   console.log(`🎯 FINAL RESULT: ${processedData.length} processed masjids ready for display`);
-  console.log('📊 FINAL PROCESSED DATA:', JSON.stringify(processedData, null, 2));
+  console.log('📊 FINAL PROCESSED DATA:', JSON.stringify(processedData.slice(0, 2), null, 2));
   
   return processedData;
 };

@@ -59,20 +59,26 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       throw new Error(`API request failed with status ${response.status}: ${response.statusText}`);
     }
     
-    const data = await response.json();
-    console.log('📊 Raw API response received:', data.length, 'entries');
+    const responseData = await response.json();
+    console.log('📊 Raw API response received:', responseData);
     
-    if (!Array.isArray(data)) {
-      console.error('❌ API response is not an array:', typeof data);
-      throw new Error('Invalid API response - expected array');
+    // Extract the zmJSON array from the API response
+    const masjidArray = responseData.zmJSON;
+    
+    if (!Array.isArray(masjidArray)) {
+      console.error('❌ zmJSON is not an array:', typeof masjidArray);
+      throw new Error('Invalid API response - zmJSON is not an array');
     }
     
-    if (data.length === 0) {
-      throw new Error('API returned empty array');
+    if (masjidArray.length === 0) {
+      throw new Error('API returned empty zmJSON array');
     }
+    
+    console.log(`📊 Extracted ${masjidArray.length} masjids from zmJSON array`);
+    console.log('📊 Sample masjid data:', masjidArray.slice(0, 2));
     
     // Filter out invalid entries
-    const processedMasjids = data.filter((masjid: any) => {
+    const processedMasjids = masjidArray.filter((masjid: any) => {
       const masjidName = masjid["Masjid Name"];
       const hasValidName = masjidName && 
                          masjidName.toString().trim() !== '' && 
@@ -83,7 +89,7 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       return hasValidName;
     });
     
-    console.log(`✅ Processed ${processedMasjids.length} valid masjids from ${data.length} total entries`);
+    console.log(`✅ Processed ${processedMasjids.length} valid masjids from ${masjidArray.length} total entries`);
     
     // Cache the processed data
     setCachedData(processedMasjids);
