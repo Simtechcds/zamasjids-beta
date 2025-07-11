@@ -9,7 +9,8 @@ export interface MasjidData {
   "Area / Region": string;
   Name: string; // Processed field
   Area: string; // Processed field
-  City: string;
+  "City ": string; // Note: API returns "City " with trailing space
+  City?: string; // Fallback for backward compatibility
   Province: string;
 }
 

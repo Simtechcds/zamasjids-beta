@@ -20,10 +20,10 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
       return isValid;
     })
     .map((masjid, index) => {
-      // Use the correct API field names
+      // Use the correct API field names - note "City " has a trailing space
       const masjidName = masjid["Masjid Name"] || "Unknown Masjid";
       const areaRegion = masjid["Area / Region"] || "";
-      const city = masjid.City || "";
+      const city = masjid["City "] || masjid.City || ""; // Handle both "City " and "City"
       const province = (masjid.Province || "").trim();
       
       // Ensure we have valid times, fallback to reasonable defaults if needed
