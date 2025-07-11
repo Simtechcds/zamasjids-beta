@@ -16,6 +16,50 @@ const addMinutesToTime = (timeString: string, minutes: number): string => {
   return `${newHours.toString().padStart(2, '0')}:${newMins.toString().padStart(2, '0')}`;
 };
 
+// Helper function to check if today is Friday
+const isFriday = (): boolean => {
+  const today = new Date();
+  return today.getDay() === 5; // Friday is day 5 (0 = Sunday)
+};
+
+// Helper function to get display name for prayer
+const getPrayerDisplayName = (prayer: string): string => {
+  if (prayer === 'Dhuhr' && isFriday()) {
+    return 'Jumuah';
+  }
+  return prayer;
+};
+
+// Helper function to get border class for prayer blocks
+const getBorderClass = (prayer: string, isUpcoming: boolean): string => {
+  if (isUpcoming) {
+    return 'border-2 border-amber-400 ring-2 ring-amber-400/50';
+  }
+  
+  // Green border for Asr prayers
+  if (prayer === 'Asr (S)' || prayer === 'Asr (H)') {
+    return 'border-2 border-green-500';
+  }
+  
+  // Navy border for main prayer times
+  if (['Fajr', 'Dhuhr', 'Maghrib', 'Isha'].includes(prayer)) {
+    return 'border-2 border-blue-900';
+  }
+  
+  // Red border for specific times
+  if (['Sunrise', 'Zawal', 'Sunset'].includes(prayer)) {
+    return 'border-2 border-red-500';
+  }
+  
+  // Light blue border for Ishraq
+  if (prayer === 'Ishraq') {
+    return 'border-2 border-blue-400';
+  }
+  
+  // Default border
+  return 'border border-white/20';
+};
+
 export const PrayerTimesGrid = ({ currentData, onTimeBlockClick }: PrayerTimesGridProps) => {
   // Create enhanced times array with Ishraq calculated from Sunrise
   const getEnhancedTimes = () => {
@@ -31,88 +75,70 @@ export const PrayerTimesGrid = ({ currentData, onTimeBlockClick }: PrayerTimesGr
 
   const allPrayerTimes = prayerNames.map((prayer, index) => ({
     name: prayer,
+    displayName: getPrayerDisplayName(prayer),
     time: enhancedTimes[index],
     isUpcoming: index === upcomingIndex,
-    hasRedBorder: ['Sunrise', 'Zawal', 'Sunset'].includes(prayer),
-    hasLightBlueBorder: prayer === 'Ishraq'
+    borderClass: getBorderClass(prayer, index === upcomingIndex)
   }));
 
   return (
     <>
       {/* Desktop - Show all prayer times in a single row */}
       <div className="hidden lg:grid xl:grid-cols-10 lg:grid-cols-5 gap-3 md:gap-4 mb-6">
-        {allPrayerTimes.map((prayer, index) => {
-          let borderClass = 'border border-white/20';
-          if (prayer.hasRedBorder) borderClass = 'border-2 border-red-500';
-          if (prayer.hasLightBlueBorder) borderClass = 'border-2 border-blue-400';
-          if (prayer.isUpcoming) borderClass = 'border-2 border-amber-400 ring-2 ring-amber-400/50';
-          
-          return (
-            <div 
-              key={index} 
-              className={`bg-white/10 backdrop-blur-md rounded-xl p-3 md:p-4 text-center shadow-lg cursor-pointer hover:bg-white/20 transition-all duration-200 ${borderClass}`}
-              onClick={() => onTimeBlockClick?.(prayer.name, prayer.time)}
-            >
-              <h3 className={`text-xs md:text-sm font-semibold mb-1 drop-shadow-lg ${prayer.isUpcoming ? 'text-amber-300' : 'text-amber-300'}`}>
-                {prayer.name}
-              </h3>
-              <p className="text-sm md:text-lg font-bold text-white drop-shadow-lg">
-                {prayer.time}
-              </p>
-              {prayer.isUpcoming && (
-                <div className="text-xs text-amber-200 mt-1 font-medium">
-                  NEXT
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {allPrayerTimes.map((prayer, index) => (
+          <div 
+            key={index} 
+            className={`bg-white/10 backdrop-blur-md rounded-xl p-3 md:p-4 text-center shadow-lg cursor-pointer hover:bg-white/20 transition-all duration-200 ${prayer.borderClass}`}
+            onClick={() => onTimeBlockClick?.(prayer.name, prayer.time)}
+          >
+            <h3 className={`text-xs md:text-sm font-semibold mb-1 drop-shadow-lg ${prayer.isUpcoming ? 'text-amber-300' : 'text-amber-300'}`}>
+              {prayer.displayName}
+            </h3>
+            <p className="text-sm md:text-lg font-bold text-white drop-shadow-lg">
+              {prayer.time}
+            </p>
+            {prayer.isUpcoming && (
+              <div className="text-xs text-amber-200 mt-1 font-medium">
+                NEXT
+              </div>
+            )}
+          </div>
+        ))}
       </div>
 
       {/* Mobile only - shows all blocks (excluding tablet) */}
       <div className="lg:hidden md:hidden grid grid-cols-3 gap-2 mb-6">
-        {allPrayerTimes.filter(prayer => !prayer.isUpcoming).map((prayer) => {
-          let borderClass = 'border border-white/20';
-          if (prayer.hasRedBorder) borderClass = 'border-2 border-red-500';
-          if (prayer.hasLightBlueBorder) borderClass = 'border-2 border-blue-400';
-          
-          return (
-            <div 
-              key={prayer.name}
-              className={`bg-white/10 backdrop-blur-md rounded-xl p-3 text-center shadow-lg cursor-pointer hover:bg-white/20 transition-all duration-200 ${borderClass}`}
-              onClick={() => onTimeBlockClick?.(prayer.name, prayer.time)}
-            >
-              <h3 className="text-xs font-semibold mb-1 text-amber-300 drop-shadow-lg">
-                {prayer.name}
-              </h3>
-              <p className="text-sm font-bold text-white drop-shadow-lg">
-                {prayer.time}
-              </p>
-            </div>
-          );
-        })}
+        {allPrayerTimes.filter(prayer => !prayer.isUpcoming).map((prayer) => (
+          <div 
+            key={prayer.name}
+            className={`bg-white/10 backdrop-blur-md rounded-xl p-3 text-center shadow-lg cursor-pointer hover:bg-white/20 transition-all duration-200 ${prayer.borderClass}`}
+            onClick={() => onTimeBlockClick?.(prayer.name, prayer.time)}
+          >
+            <h3 className="text-xs font-semibold mb-1 text-amber-300 drop-shadow-lg">
+              {prayer.displayName}
+            </h3>
+            <p className="text-sm font-bold text-white drop-shadow-lg">
+              {prayer.time}
+            </p>
+          </div>
+        ))}
       </div>
 
       {/* Tablet view - original without Ishraq */}
       <div className="hidden md:grid lg:hidden grid-cols-4 gap-2 md:gap-3 mb-6">
-        {allPrayerTimes.filter(prayer => prayer.name !== 'Ishraq' && !prayer.isUpcoming).map((prayer) => {
-          let borderClass = 'border border-white/20';
-          if (prayer.hasRedBorder) borderClass = 'border-2 border-red-500';
-          
-          return (
-            <div 
-              key={prayer.name}
-              className={`bg-white/10 backdrop-blur-md rounded-xl p-3 md:p-4 text-center shadow-lg ${borderClass}`}
-            >
-              <h3 className="text-xs md:text-sm font-semibold mb-1 text-amber-300 drop-shadow-lg">
-                {prayer.name}
-              </h3>
-              <p className="text-sm md:text-lg font-bold text-white drop-shadow-lg">
-                {prayer.time}
-              </p>
-            </div>
-          );
-        })}
+        {allPrayerTimes.filter(prayer => prayer.name !== 'Ishraq' && !prayer.isUpcoming).map((prayer) => (
+          <div 
+            key={prayer.name}
+            className={`bg-white/10 backdrop-blur-md rounded-xl p-3 md:p-4 text-center shadow-lg ${prayer.borderClass}`}
+          >
+            <h3 className="text-xs md:text-sm font-semibold mb-1 text-amber-300 drop-shadow-lg">
+              {prayer.displayName}
+            </h3>
+            <p className="text-sm md:text-lg font-bold text-white drop-shadow-lg">
+              {prayer.time}
+            </p>
+          </div>
+        ))}
       </div>
     </>
   );
