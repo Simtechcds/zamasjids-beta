@@ -42,12 +42,8 @@ export const clearCache = (): void => {
   try {
     localStorage.removeItem(CACHE_KEY);
     localStorage.removeItem(CACHE_TIMESTAMP_KEY);
-    console.log('🧹 Masjid cache cleared completely - forcing fresh API fetch');
+    console.log('🧹 Masjid cache cleared');
   } catch (error) {
     console.error('Error clearing cache:', error);
   }
 };
-
-// Force complete cache clear on every page load to ensure fresh data
-console.log('🔄 FORCE CLEARING ALL CACHE - FRESH DATA REQUIRED');
-clearCache();
