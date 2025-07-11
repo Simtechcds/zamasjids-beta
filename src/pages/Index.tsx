@@ -2,10 +2,8 @@
 import { useState } from 'react';
 import { SalaahHeader } from '@/components/SalaahHeader';
 import { LocationButtons } from '@/components/LocationButtons';
-import { ImagePanel } from '@/components/ImagePanel';
-import { RegionsPanel } from '@/components/RegionsPanel';
+import { UnifiedControlPanel } from '@/components/UnifiedControlPanel';
 import { ProTip } from '@/components/ProTip';
-
 import { MasjidSection } from '@/components/MasjidSection';
 import { Footer } from '@/components/Footer';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
@@ -14,8 +12,8 @@ import { BackgroundManager } from '@/components/BackgroundManager';
 const Index = () => {
   const { prayerTimes, isLoading } = usePrayerTimes();
   const [currentLocation, setCurrentLocation] = useState('lusaka');
-  const [showImagePanel, setShowImagePanel] = useState(false);
-  const [showRegionsPanel, setShowRegionsPanel] = useState(false);
+  const [showUnifiedPanel, setShowUnifiedPanel] = useState(false);
+  const [activeTab, setActiveTab] = useState<'background' | 'regions'>('background');
 
   const defaultImages = [
     '/lovable-uploads/8deb0f12-7736-449e-b0e8-f41b6c03051a.png',
@@ -23,7 +21,7 @@ const Index = () => {
     '/lovable-uploads/2818c1f9-e0ff-409b-9d71-fd32e78b0a51.png',
     '/lovable-uploads/675e05e6-86e5-4eaf-a722-21feb012b7c9.png',
     '/lovable-uploads/30e5484e-0aaf-406f-8aa4-76e8c3994bcd.png',
-    '/lovable-uploads/e73fbac1-490f-4bc0-86ec-7767e6641088.png'
+    '/lovable-uploads/452f898f-22cb-4cfc-9bd9-1c9390fb6bfc.png'
   ];
 
   const [backgroundImages, setBackgroundImages] = useState(defaultImages);
@@ -39,11 +37,13 @@ const Index = () => {
   const currentData = prayerTimes[currentLocation as keyof typeof prayerTimes];
 
   const handleDoubleClick = () => {
-    setShowImagePanel(!showImagePanel);
+    setActiveTab('background');
+    setShowUnifiedPanel(!showUnifiedPanel);
   };
 
-  const handleRegionsDoubleClick = () => {
-    setShowRegionsPanel(true);
+  const handleRegionsClick = () => {
+    setActiveTab('regions');
+    setShowUnifiedPanel(true);
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -106,7 +106,7 @@ const Index = () => {
         currentLocation={currentLocation}
         onLocationChange={setCurrentLocation}
         salaahData={prayerTimes}
-        onRegionsDoubleClick={handleRegionsDoubleClick}
+        onRegionsDoubleClick={handleRegionsClick}
         visibleRegions={visibleRegions}
       />
 
@@ -126,28 +126,24 @@ const Index = () => {
       
       <Footer />
 
-      {showImagePanel && (
-        <ImagePanel
+      {showUnifiedPanel && (
+        <UnifiedControlPanel
           backgroundImages={backgroundManager.allAvailableImages}
           currentImageIndex={backgroundManager.currentImageIndex}
           imageOpacity={backgroundManager.imageOpacity}
-          onClose={() => setShowImagePanel(false)}
           onImageSelect={backgroundManager.handleImageSelect}
           onImageUpload={backgroundManager.handleImageUpload}
           onOpacityChange={backgroundManager.handleOpacityChange}
-        />
-      )}
-
-      {showRegionsPanel && (
-        <RegionsPanel
           allRegions={allRegions}
           visibleRegions={visibleRegions}
           currentLocation={currentLocation}
           salaahData={prayerTimes}
-          onClose={() => setShowRegionsPanel(false)}
           onToggleRegion={handleToggleRegion}
           onSetDefault={handleSetDefault}
           defaultRegion={defaultRegion}
+          onClose={() => setShowUnifiedPanel(false)}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
         />
       )}
     </div>

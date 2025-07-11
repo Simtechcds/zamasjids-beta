@@ -1,3 +1,4 @@
+
 import { useState, useCallback } from 'react';
 
 interface BackgroundManagerProps {
@@ -19,7 +20,7 @@ export const BackgroundManager = ({
     '/lovable-uploads/f61032b9-dfe3-422a-a226-ed9086a8f72e.png',
     '/lovable-uploads/2818c1f9-e0ff-409b-9d71-fd32e78b0a51.png',
     '/lovable-uploads/30e5484e-0aaf-406f-8aa4-76e8c3994bcd.png',
-    '/lovable-uploads/a859de5e-52e3-44f0-b3ef-fe7cba33e734.png'
+    '/lovable-uploads/452f898f-22cb-4cfc-9bd9-1c9390fb6bfc.png'
   ];
 
   const allAvailableImages = [...defaultImages, ...customImages];

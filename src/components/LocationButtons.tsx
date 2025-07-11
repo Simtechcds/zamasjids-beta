@@ -38,7 +38,7 @@ export const LocationButtons = ({
             key={location}
             onClick={() => onLocationChange(location)}
             variant="ghost"
-            className={`px-6 py-3 rounded-full border-2 transition-all duration-300 text-lg font-medium ${
+            className={`px-6 py-3 rounded-full border-2 transition-all duration-300 text-lg font-medium hover:scale-105 ${
               location === currentLocation 
                 ? 'bg-amber-500/20 text-amber-300 border-amber-400' 
                 : 'bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50'
@@ -49,7 +49,7 @@ export const LocationButtons = ({
         ))}
       </div>
 
-      {/* Mobile/Tablet - Hide current location, show 3 per row */}
+      {/* Mobile/Tablet - Hide current location, show 3 per row with consistent hover effects */}
       <div 
         className="lg:hidden grid grid-cols-3 gap-4 justify-center"
         onDoubleClick={onRegionsDoubleClick}
@@ -59,7 +59,7 @@ export const LocationButtons = ({
             key={location}
             onClick={() => onLocationChange(location)}
             variant="ghost"
-            className={`px-4 py-3 rounded-full border-2 transition-all duration-300 font-medium bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50 ${
+            className={`px-4 py-3 rounded-full border-2 transition-all duration-300 font-medium hover:scale-105 bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50 ${
               salaahData[location].name === 'Livingstone' 
                 ? 'text-sm md:text-base' // Smaller text for mobile, normal for tablet
                 : 'text-base'
