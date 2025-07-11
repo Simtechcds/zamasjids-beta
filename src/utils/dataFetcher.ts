@@ -7,7 +7,7 @@ const CACHE_TIMESTAMP_KEY = 'masjid_data_timestamp';
 const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
 
 const validatePrayerTime = (time: string): string => {
-  if (!time || time === '00:00' || time === '') {
+  if (!time || time === '00:00' || time === '' || time === 'undefined') {
     return '06:00';
   }
   
@@ -26,14 +26,8 @@ const correctPrayerTimes = (masjid: MasjidData): MasjidData => {
   const asr = validatePrayerTime(masjid.Asr);
   const esha = validatePrayerTime(masjid.Esha);
   
-  // Use the proper field names from the new API
-  const name = masjid["Masjid Name"] || "Unknown Masjid";
-  const areaRegion = masjid["Area / Region"] || "Unknown Area";
-  
   return {
     ...masjid,
-    Name: name,
-    Area: areaRegion,
     Fajr: fajr,
     Dhuhr: dhuhr,
     Asr: asr,
@@ -95,7 +89,7 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
     }
     
     const data = await response.json();
-    console.log('📊 Raw API response structure:', Object.keys(data));
+    console.log('📊 Raw API response:', data);
     
     if (!data.zmJSON || !Array.isArray(data.zmJSON)) {
       throw new Error('Invalid API response structure - missing zmJSON array');
@@ -108,7 +102,24 @@ export const fetchMasjidDataFromAPI = async (): Promise<MasjidData[]> => {
       throw new Error('No masjid data received from API');
     }
     
-    const processedMasjids = rawMasjids.map(correctPrayerTimes);
+    // Filter out empty or invalid entries before processing
+    const validMasjids = rawMasjids.filter((masjid: any) => {
+      const masjidName = masjid["Masjid Name"];
+      const isValid = masjidName && 
+                     masjidName.toString().trim() !== '' && 
+                     masjidName.toString().toLowerCase() !== 'unknown' &&
+                     masjidName.toString().toLowerCase() !== 'n/a';
+      
+      if (!isValid) {
+        console.log('Filtering out invalid masjid from API:', masjid);
+      }
+      
+      return isValid;
+    });
+    
+    console.log(`📊 Valid masjids after filtering: ${validMasjids.length}`);
+    
+    const processedMasjids = validMasjids.map(correctPrayerTimes);
     console.log(`✅ Successfully processed ${processedMasjids.length} masjids from API`);
     
     // Cache the processed data
@@ -154,7 +165,7 @@ export const fetchAllMasjidData = async (): Promise<MasjidData[]> => {
   }
 };
 
-// Legacy function for backward compatibility - now just calls the new API
+// Legacy function for backward compatibility
 export const fetchJsonData = async (url: string): Promise<MasjidData[]> => {
   console.log(`⚠️ Legacy fetchJsonData called with ${url} - redirecting to API`);
   return fetchAllMasjidData();

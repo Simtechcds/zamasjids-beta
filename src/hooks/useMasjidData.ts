@@ -33,6 +33,7 @@ export const useMasjidData = () => {
         
         const rawData = await fetchMasjidData();
         console.log('📊 Raw masjid data received:', rawData.length, 'entries');
+        console.log('📊 Sample raw data:', rawData.slice(0, 2));
         
         if (rawData.length === 0) {
           throw new Error('No masjid data received');
@@ -40,6 +41,7 @@ export const useMasjidData = () => {
         
         const processedData = processMasjidData(rawData);
         console.log('✅ Processed masjid data:', processedData.length, 'masjids');
+        console.log('📊 Sample processed data:', processedData.slice(0, 2));
         
         if (processedData.length === 0) {
           throw new Error('No processed masjid data');
