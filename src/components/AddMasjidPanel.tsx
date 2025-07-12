@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { AddMasjidHeader } from './AddMasjid/AddMasjidHeader';
 import { BasicInfoForm } from './AddMasjid/BasicInfoForm';
-import { PrayerTimesForm } from './AddMasjid/PrayerTimesForm';
+import { TabbedPrayerTimesForm } from './AddMasjid/TabbedPrayerTimesForm';
 import { AddMasjidFooter } from './AddMasjid/AddMasjidFooter';
 
 interface AddMasjidPanelProps {
@@ -44,13 +44,19 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
     isha: { hour: '', minute: '' }
   });
 
+  const [additionalData, setAdditionalData] = useState({
+    expiryDates: {},
+    yearlyTimes: [],
+    useYearlySchedule: false
+  });
+
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
     
     if (field === 'province') {
       const cities = PROVINCES_CITIES[value as keyof typeof PROVINCES_CITIES] || [];
       setAvailableCities(cities);
-      setFormData(prev => ({ ...prev, city: '' })); // Reset city when province changes
+      setFormData(prev => ({ ...prev, city: '' }));
     }
   };
 
@@ -60,7 +66,6 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       [prayer]: { ...prev[prayer as keyof typeof prev], [type]: value }
     }));
     
-    // Update the formatted time in formData
     const currentTime = timeInputs[prayer as keyof typeof timeInputs];
     const hour = type === 'hour' ? value : currentTime.hour;
     const minute = type === 'minute' ? value : currentTime.minute;
@@ -70,10 +75,18 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
     }
   };
 
+  const handleAdditionalDataChange = (data: any) => {
+    setAdditionalData(prev => ({
+      ...prev,
+      [data.type]: data.type === 'expiry' ? 
+        { ...prev.expiryDates, [data.prayer]: data.date } : 
+        data.data
+    }));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Basic validation
     if (!formData.name || !formData.province || !formData.city) {
       toast({
         title: "Missing Information",
@@ -83,13 +96,20 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       return;
     }
 
-    // Show success message
+    // Log the complete submission data structure
+    const submissionData = {
+      basicInfo: formData,
+      additionalFeatures: additionalData
+    };
+    
+    console.log('Masjid Submission Data:', JSON.stringify(submissionData, null, 2));
+
     toast({
       title: "Masjid Submitted Successfully! 🕌",
       description: `${formData.name} has been submitted for review and will be added to our directory soon.`,
     });
 
-    // Reset form and close
+    // Reset form
     setFormData({
       name: '', province: '', city: '', whatsapp: '',
       fajr: '', dhuhr: '', asr: '', isha: ''
@@ -100,13 +120,18 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       asr: { hour: '', minute: '' },
       isha: { hour: '', minute: '' }
     });
+    setAdditionalData({
+      expiryDates: {},
+      yearlyTimes: [],
+      useYearlySchedule: false
+    });
     setAvailableCities([]);
     onClose();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
+      <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 md:p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
         <AddMasjidHeader onClose={onClose} />
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -116,7 +141,10 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
             onInputChange={handleInputChange}
           />
 
-          <PrayerTimesForm onTimeChange={handleTimeChange} />
+          <TabbedPrayerTimesForm 
+            onTimeChange={handleTimeChange}
+            onDataChange={handleAdditionalDataChange}
+          />
 
           <AddMasjidFooter onCancel={onClose} onSubmit={handleSubmit} />
         </form>
