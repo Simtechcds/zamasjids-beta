@@ -1,4 +1,5 @@
 
+
 # Masjid Submission API Structure
 
 ## API Endpoint
@@ -10,11 +11,14 @@ POST /api/masjids
 ```json
 {
   "Content-Type": "application/json",
-  "Authorization": "Bearer YOUR_API_TOKEN"
+  "Authorization": "Bearer YOUR_API_TOKEN",
+  "Accept": "application/json",
+  "X-API-Version": "v1",
+  "X-Client-Type": "web"
 }
 ```
 
-## Request Body Structure
+## Complete JSON Structure for API Call
 
 ### Basic Submission (Simple Times)
 ```json
@@ -38,6 +42,11 @@ POST /api/masjids
     },
     "yearlyTimes": [],
     "useYearlySchedule": false
+  },
+  "metadata": {
+    "submittedBy": "user@example.com",
+    "submissionSource": "web_form",
+    "timestamp": "2024-01-15T10:30:00Z"
   }
 }
 ```
@@ -83,9 +92,28 @@ POST /api/masjids
       }
     ],
     "useYearlySchedule": true
+  },
+  "metadata": {
+    "submittedBy": "user@example.com",
+    "submissionSource": "web_form",
+    "timestamp": "2024-01-15T10:30:00Z"
   }
 }
 ```
+
+## Sample Text Copy for User Input Format
+
+### Date Range Examples:
+- "1 January - 24 February"
+- "25 Feb - 15 May"
+- "16 May - 31 August"
+- "1 Sep - 31 December"
+
+### Time Format Examples:
+- "05:30" (for Fajr)
+- "12:45" (for Dhuhr)
+- "16:30" (for Asr)
+- "19:15" (for Isha)
 
 ## Response Structure
 
@@ -121,6 +149,33 @@ POST /api/masjids
 }
 ```
 
+## All Available JSON Headers
+
+### Request Headers
+```json
+{
+  "Content-Type": "application/json",
+  "Accept": "application/json",
+  "Authorization": "Bearer YOUR_API_TOKEN",
+  "X-API-Version": "v1",
+  "X-Client-Type": "web",
+  "X-Request-ID": "unique-request-id-123",
+  "X-User-Agent": "MasjidApp/1.0",
+  "Cache-Control": "no-cache"
+}
+```
+
+### Response Headers (Expected)
+```json
+{
+  "Content-Type": "application/json",
+  "X-Rate-Limit-Remaining": "99",
+  "X-Rate-Limit-Reset": "1640995200",
+  "X-Response-Time": "150ms",
+  "Location": "/api/masjids/12345"
+}
+```
+
 ## Field Validations
 
 ### Required Fields
@@ -142,7 +197,7 @@ POST /api/masjids
 
 ## Fetch Examples
 
-### JavaScript Fetch
+### JavaScript Fetch with All Headers
 ```javascript
 const submitMasjid = async (masjidData) => {
   try {
@@ -150,7 +205,12 @@ const submitMasjid = async (masjidData) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer YOUR_API_TOKEN'
+        'Accept': 'application/json',
+        'Authorization': 'Bearer YOUR_API_TOKEN',
+        'X-API-Version': 'v1',
+        'X-Client-Type': 'web',
+        'X-Request-ID': `req_${Date.now()}`,
+        'Cache-Control': 'no-cache'
       },
       body: JSON.stringify(masjidData)
     });
@@ -171,7 +231,7 @@ const submitMasjid = async (masjidData) => {
 };
 ```
 
-### React Query Hook
+### React Query Hook with Headers
 ```javascript
 import { useMutation } from '@tanstack/react-query';
 
@@ -182,13 +242,17 @@ const useSubmitMasjid = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer YOUR_API_TOKEN'
+          'Accept': 'application/json',
+          'Authorization': 'Bearer YOUR_API_TOKEN',
+          'X-API-Version': 'v1',
+          'X-Client-Type': 'web'
         },
         body: JSON.stringify(masjidData)
       });
       
       if (!response.ok) {
-        throw new Error('Failed to submit masjid');
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit masjid');
       }
       
       return response.json();
@@ -202,3 +266,36 @@ const useSubmitMasjid = () => {
   });
 };
 ```
+
+## Sample cURL Command
+```bash
+curl -X POST "https://your-api-domain.com/api/masjids" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "X-API-Version: v1" \
+  -H "X-Client-Type: web" \
+  -d '{
+    "basicInfo": {
+      "name": "Test Masjid",
+      "province": "Lusaka Province",
+      "city": "Lusaka",
+      "whatsapp": "+260971234567",
+      "fajr": "05:30",
+      "dhuhr": "12:45",
+      "asr": "16:30",
+      "isha": "19:15"
+    },
+    "additionalFeatures": {
+      "expiryDates": {
+        "fajr": "2024-12-31",
+        "dhuhr": "2024-12-31", 
+        "asr": "2024-12-31",
+        "isha": "2024-12-31"
+      },
+      "yearlyTimes": [],
+      "useYearlySchedule": false
+    }
+  }'
+```
+

@@ -58,6 +58,10 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
     setYearlyTimes(prev => prev.filter(entry => entry.id !== id));
   };
 
+  const getThemeForPrayer = (prayer: string) => {
+    return PRAYER_THEMES[prayer as keyof typeof PRAYER_THEMES] || PRAYER_THEMES.fajr;
+  };
+
   return (
     <div className="bg-white/5 rounded-2xl p-4 md:p-6 border border-white/10">
       <h3 className="text-lg font-semibold text-amber-300 mb-4 md:mb-6 flex items-center gap-2">
@@ -134,7 +138,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
         </div>
 
         {useYearlyTimes && (
-          <div className="space-y-3 bg-white/10 p-4 rounded-lg border border-white/20">
+          <div className="space-y-3 bg-white/5 p-4 rounded-lg border border-white/10">
             <div className="hidden md:grid grid-cols-12 gap-2 text-xs font-medium text-white/70 mb-2">
               <div className="col-span-4">Date Range</div>
               <div className="col-span-2">Prayer</div>
@@ -142,60 +146,66 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
               <div className="col-span-1">Actions</div>
             </div>
 
-            {yearlyTimes.map((entry) => (
-              <div key={entry.id} className="space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-2 md:items-end p-3 md:p-0 bg-white/5 md:bg-transparent rounded-lg md:rounded-none border border-white/10 md:border-none">
-                <div className="md:col-span-4">
-                  <Label className="text-white/70 text-xs mb-1 block md:hidden">Date Range</Label>
-                  <Input
-                    placeholder="1 Jan - 24 Feb"
-                    value={entry.dateRange}
-                    onChange={(e) => updateYearlyTime(entry.id, 'dateRange', e.target.value)}
-                    className="bg-white/10 border-white/20 text-white text-sm"
-                  />
+            {yearlyTimes.map((entry) => {
+              const entryTheme = getThemeForPrayer(entry.prayer);
+              return (
+                <div key={entry.id} className={`space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-2 md:items-end p-3 md:p-2 rounded-lg border ${entryTheme.bg} ${entryTheme.border}`}>
+                  <div className="md:col-span-4">
+                    <Label className="text-white/70 text-xs mb-1 block md:hidden">Date Range</Label>
+                    <Input
+                      placeholder="e.g. 1 January - 24 February"
+                      value={entry.dateRange}
+                      onChange={(e) => updateYearlyTime(entry.id, 'dateRange', e.target.value)}
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50 text-sm"
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <Label className="text-white/70 text-xs mb-1 block md:hidden">Prayer</Label>
+                    <Select 
+                      value={entry.prayer} 
+                      onValueChange={(value) => updateYearlyTime(entry.id, 'prayer', value)}
+                    >
+                      <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-slate-800 border-white/20 z-50">
+                        <SelectItem value="fajr" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Fajr</SelectItem>
+                        <SelectItem value="dhuhr" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Dhuhr</SelectItem>
+                        <SelectItem value="asr" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Asr</SelectItem>
+                        <SelectItem value="isha" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Isha</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="md:col-span-2">
+                    <Label className="text-white/70 text-xs mb-1 block md:hidden">Time</Label>
+                    <Input
+                      placeholder="e.g. 17:20"
+                      value={entry.time}
+                      onChange={(e) => updateYearlyTime(entry.id, 'time', e.target.value)}
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50 text-sm"
+                    />
+                  </div>
+                  <div className="md:col-span-1 flex justify-end md:justify-center">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeYearlyTime(entry.id)}
+                      className="text-red-400 hover:text-red-300 hover:bg-red-500/10 p-2 h-8 w-8"
+                    >
+                      ×
+                    </Button>
+                  </div>
                 </div>
-                <div className="md:col-span-2">
-                  <Label className="text-white/70 text-xs mb-1 block md:hidden">Prayer</Label>
-                  <Select value={entry.prayer} onValueChange={(value) => updateYearlyTime(entry.id, 'prayer', value)}>
-                    <SelectTrigger className="bg-white/10 border-white/20 text-white">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-slate-800 border-white/20">
-                      <SelectItem value="fajr" className="text-white hover:bg-white/10">Fajr</SelectItem>
-                      <SelectItem value="dhuhr" className="text-white hover:bg-white/10">Dhuhr</SelectItem>
-                      <SelectItem value="asr" className="text-white hover:bg-white/10">Asr</SelectItem>
-                      <SelectItem value="isha" className="text-white hover:bg-white/10">Isha</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="md:col-span-2">
-                  <Label className="text-white/70 text-xs mb-1 block md:hidden">Time</Label>
-                  <Input
-                    placeholder="17:20"
-                    value={entry.time}
-                    onChange={(e) => updateYearlyTime(entry.id, 'time', e.target.value)}
-                    className="bg-white/10 border-white/20 text-white text-sm"
-                  />
-                </div>
-                <div className="md:col-span-1 flex justify-end md:justify-center">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeYearlyTime(entry.id)}
-                    className="text-red-400 hover:text-red-300 hover:bg-red-500/10 p-2 h-8 w-8"
-                  >
-                    ×
-                  </Button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
 
             <Button
               type="button"
               onClick={addYearlyTimeEntry}
               variant="outline"
               size="sm"
-              className="w-full mt-3 border-white/20 text-white hover:bg-white/10"
+              className="w-full mt-3 border-white/20 text-white hover:bg-white/10 bg-white/5"
             >
               + Add Entry
             </Button>
