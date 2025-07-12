@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { TimeSelector } from './TimeSelector';
 
 interface TabbedPrayerTimesFormProps {
@@ -115,8 +116,8 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
         ))}
       </Tabs>
 
-      {/* Yearly Times Toggle - Fixed visibility */}
-      <div className="mt-6 md:mt-8 p-4 bg-white/10 rounded-xl border border-white/20">
+      {/* Yearly Times Toggle */}
+      <div className="mt-6 md:mt-8 p-4 bg-white/5 rounded-xl border border-white/10">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <CalendarDays className="w-5 h-5 text-green-400" />
@@ -133,7 +134,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
         </div>
 
         {useYearlyTimes && (
-          <div className="space-y-3 bg-white/5 p-4 rounded-lg">
+          <div className="space-y-3 bg-white/10 p-4 rounded-lg border border-white/20">
             <div className="hidden md:grid grid-cols-12 gap-2 text-xs font-medium text-white/70 mb-2">
               <div className="col-span-4">Date Range</div>
               <div className="col-span-2">Prayer</div>
@@ -142,7 +143,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
             </div>
 
             {yearlyTimes.map((entry) => (
-              <div key={entry.id} className="space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-2 md:items-end p-3 md:p-0 bg-white/5 md:bg-transparent rounded-lg md:rounded-none">
+              <div key={entry.id} className="space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-2 md:items-end p-3 md:p-0 bg-white/5 md:bg-transparent rounded-lg md:rounded-none border border-white/10 md:border-none">
                 <div className="md:col-span-4">
                   <Label className="text-white/70 text-xs mb-1 block md:hidden">Date Range</Label>
                   <Input
@@ -154,16 +155,17 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
                 </div>
                 <div className="md:col-span-2">
                   <Label className="text-white/70 text-xs mb-1 block md:hidden">Prayer</Label>
-                  <select
-                    value={entry.prayer}
-                    onChange={(e) => updateYearlyTime(entry.id, 'prayer', e.target.value)}
-                    className="w-full h-10 bg-white/10 border border-white/20 rounded-md text-white text-sm px-2"
-                  >
-                    <option value="fajr">Fajr</option>
-                    <option value="dhuhr">Dhuhr</option>
-                    <option value="asr">Asr</option>
-                    <option value="isha">Isha</option>
-                  </select>
+                  <Select value={entry.prayer} onValueChange={(value) => updateYearlyTime(entry.id, 'prayer', value)}>
+                    <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-slate-800 border-white/20">
+                      <SelectItem value="fajr" className="text-white hover:bg-white/10">Fajr</SelectItem>
+                      <SelectItem value="dhuhr" className="text-white hover:bg-white/10">Dhuhr</SelectItem>
+                      <SelectItem value="asr" className="text-white hover:bg-white/10">Asr</SelectItem>
+                      <SelectItem value="isha" className="text-white hover:bg-white/10">Isha</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="md:col-span-2">
                   <Label className="text-white/70 text-xs mb-1 block md:hidden">Time</Label>

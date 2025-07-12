@@ -1,4 +1,3 @@
-
 import { X, Image, MapPin, Check, Upload, Camera, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -77,8 +76,8 @@ export const UnifiedControlPanel = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-4 md:p-8 max-w-4xl w-full max-h-[85vh] overflow-y-auto border border-white/20 shadow-2xl">
         {/* Header - Mobile optimized */}
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-4 md:mb-6">
-          <div className="flex justify-between items-center mb-4 md:mb-0">
+        <div className="flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-between md:items-center mb-6">
+          <div className="flex justify-between items-center">
             <h2 className="text-xl md:text-2xl font-bold text-white">Header Settings</h2>
             <Button 
               onClick={onClose}
@@ -88,17 +87,6 @@ export const UnifiedControlPanel = ({
               <X className="w-6 h-6" />
             </Button>
           </div>
-          
-          {/* Apply Changes Button - Mobile positioned */}
-          {isMobile && (
-            <Button
-              onClick={handleApplyChanges}
-              className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-medium px-4 py-2 w-full mb-4"
-            >
-              <Save className="w-4 h-4 mr-2" />
-              Apply Changes
-            </Button>
-          )}
           
           {/* Close button for desktop */}
           <Button 
@@ -110,35 +98,46 @@ export const UnifiedControlPanel = ({
           </Button>
         </div>
         
-        {/* Tab Navigation - Mobile optimized */}
-        <div className="flex mb-6 md:mb-8 bg-white/5 rounded-2xl p-1">
+        {/* Tab Navigation - Mobile optimized with better spacing */}
+        <div className="flex mb-6 bg-white/5 rounded-2xl p-1 gap-1">
           <button
             onClick={() => onTabChange('background')}
-            className={`flex-1 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 py-2 md:py-3 px-3 md:px-6 rounded-xl font-medium transition-all duration-300 ${
+            className={`flex-1 flex flex-col md:flex-row items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium transition-all duration-300 ${
               activeTab === 'background' 
                 ? 'bg-amber-500/20 text-amber-300 shadow-lg' 
                 : 'text-white/70 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Image className="w-4 h-4 md:w-5 md:h-5" />
-            <span className="text-xs md:text-sm">Background</span>
+            <Image className="w-5 h-5" />
+            <span className="text-sm">Background</span>
           </button>
           <button
             onClick={() => onTabChange('regions')}
-            className={`flex-1 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 py-2 md:py-3 px-3 md:px-6 rounded-xl font-medium transition-all duration-300 ${
+            className={`flex-1 flex flex-col md:flex-row items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium transition-all duration-300 ${
               activeTab === 'regions' 
                 ? 'bg-amber-500/20 text-amber-300 shadow-lg' 
                 : 'text-white/70 hover:text-white hover:bg-white/10'
             }`}
           >
-            <MapPin className="w-4 h-4 md:w-5 md:h-5" />
-            <span className="text-xs md:text-sm">Regions</span>
+            <MapPin className="w-5 h-5" />
+            <span className="text-sm">Regions</span>
           </button>
         </div>
 
         {/* Background Tab Content */}
         {activeTab === 'background' && (
           <div className="space-y-6">
+            {/* Mobile Apply Button positioned after header */}
+            {isMobile && (
+              <Button
+                onClick={handleApplyChanges}
+                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-medium px-4 py-2 w-full"
+              >
+                <Save className="w-4 h-4 mr-2" />
+                Apply Changes
+              </Button>
+            )}
+
             {/* Image Grid */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
               {backgroundImages.map((image, index) => (
