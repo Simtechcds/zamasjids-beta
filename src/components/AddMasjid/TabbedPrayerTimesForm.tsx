@@ -58,19 +58,19 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
   };
 
   return (
-    <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-      <h3 className="text-lg font-semibold text-amber-300 mb-6 flex items-center gap-2">
+    <div className="bg-white/5 rounded-2xl p-4 md:p-6 border border-white/10">
+      <h3 className="text-lg font-semibold text-amber-300 mb-4 md:mb-6 flex items-center gap-2">
         <Clock className="w-5 h-5" />
         Prayer Times Configuration
       </h3>
       
       <Tabs defaultValue="fajr" className="w-full">
-        <TabsList className="grid w-full grid-cols-4 bg-white/5 p-1 rounded-lg mb-6">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-white/5 p-1 rounded-lg mb-4 md:mb-6 gap-1 md:gap-0 h-auto md:h-10">
           {Object.entries(PRAYER_THEMES).map(([prayer, theme]) => (
             <TabsTrigger 
               key={prayer}
               value={prayer}
-              className={`${theme.text} data-[state=active]:${theme.bg} data-[state=active]:${theme.border} data-[state=active]:border capitalize font-medium`}
+              className={`${theme.text} data-[state=active]:${theme.bg} data-[state=active]:${theme.border} data-[state=active]:border capitalize font-medium text-xs md:text-sm py-2 md:py-1.5`}
             >
               {prayer}
             </TabsTrigger>
@@ -80,7 +80,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
         {Object.entries(PRAYER_THEMES).map(([prayer, theme]) => (
           <TabsContent key={prayer} value={prayer} className="space-y-4">
             <div className={`${theme.bg} ${theme.border} border rounded-xl p-4`}>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Time Selector */}
                 <div>
                   <Label className={`${theme.text} mb-2 block font-medium`}>
@@ -115,14 +115,14 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
         ))}
       </Tabs>
 
-      {/* Yearly Times Toggle */}
-      <div className="mt-8 p-4 bg-white/5 rounded-xl border border-white/10">
+      {/* Yearly Times Toggle - Fixed visibility */}
+      <div className="mt-6 md:mt-8 p-4 bg-white/10 rounded-xl border border-white/20">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <CalendarDays className="w-5 h-5 text-green-400" />
             <div>
               <Label className="text-green-300 font-medium">Yearly Prayer Schedule</Label>
-              <p className="text-xs text-white/60">Configure different times for different periods of the year</p>
+              <p className="text-xs text-white/60 mt-1">Configure different times for different periods of the year</p>
             </div>
           </div>
           <Switch 
@@ -133,29 +133,31 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
         </div>
 
         {useYearlyTimes && (
-          <div className="space-y-3">
-            <div className="grid grid-cols-12 gap-2 text-xs font-medium text-white/70 mb-2">
-              <div className="col-span-5 md:col-span-4">Date Range</div>
-              <div className="col-span-3 md:col-span-2">Prayer</div>
-              <div className="col-span-3 md:col-span-2">Time</div>
-              <div className="col-span-1 md:col-span-1">Actions</div>
+          <div className="space-y-3 bg-white/5 p-4 rounded-lg">
+            <div className="hidden md:grid grid-cols-12 gap-2 text-xs font-medium text-white/70 mb-2">
+              <div className="col-span-4">Date Range</div>
+              <div className="col-span-2">Prayer</div>
+              <div className="col-span-2">Time</div>
+              <div className="col-span-1">Actions</div>
             </div>
 
             {yearlyTimes.map((entry) => (
-              <div key={entry.id} className="grid grid-cols-12 gap-2 items-end">
-                <div className="col-span-5 md:col-span-4">
+              <div key={entry.id} className="space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-2 md:items-end p-3 md:p-0 bg-white/5 md:bg-transparent rounded-lg md:rounded-none">
+                <div className="md:col-span-4">
+                  <Label className="text-white/70 text-xs mb-1 block md:hidden">Date Range</Label>
                   <Input
                     placeholder="1 Jan - 24 Feb"
                     value={entry.dateRange}
                     onChange={(e) => updateYearlyTime(entry.id, 'dateRange', e.target.value)}
-                    className="bg-white/10 border-white/20 text-white text-xs"
+                    className="bg-white/10 border-white/20 text-white text-sm"
                   />
                 </div>
-                <div className="col-span-3 md:col-span-2">
+                <div className="md:col-span-2">
+                  <Label className="text-white/70 text-xs mb-1 block md:hidden">Prayer</Label>
                   <select
                     value={entry.prayer}
                     onChange={(e) => updateYearlyTime(entry.id, 'prayer', e.target.value)}
-                    className="w-full h-10 bg-white/10 border border-white/20 rounded-md text-white text-xs px-2"
+                    className="w-full h-10 bg-white/10 border border-white/20 rounded-md text-white text-sm px-2"
                   >
                     <option value="fajr">Fajr</option>
                     <option value="dhuhr">Dhuhr</option>
@@ -163,21 +165,22 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
                     <option value="isha">Isha</option>
                   </select>
                 </div>
-                <div className="col-span-3 md:col-span-2">
+                <div className="md:col-span-2">
+                  <Label className="text-white/70 text-xs mb-1 block md:hidden">Time</Label>
                   <Input
                     placeholder="17:20"
                     value={entry.time}
                     onChange={(e) => updateYearlyTime(entry.id, 'time', e.target.value)}
-                    className="bg-white/10 border-white/20 text-white text-xs"
+                    className="bg-white/10 border-white/20 text-white text-sm"
                   />
                 </div>
-                <div className="col-span-1">
+                <div className="md:col-span-1 flex justify-end md:justify-center">
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
                     onClick={() => removeYearlyTime(entry.id)}
-                    className="text-red-400 hover:text-red-300 hover:bg-red-500/10 p-1 h-8 w-8"
+                    className="text-red-400 hover:text-red-300 hover:bg-red-500/10 p-2 h-8 w-8"
                   >
                     ×
                   </Button>

@@ -13,7 +13,11 @@ const Index = () => {
   const { prayerTimes, isLoading } = usePrayerTimes();
   const [currentLocation, setCurrentLocation] = useState('lusaka');
   const [showUnifiedPanel, setShowUnifiedPanel] = useState(false);
-  const [activeTab, setActiveTab] = useState<'background' | 'regions'>('background');
+  
+  // Default to regions tab on mobile, background on desktop
+  const [activeTab, setActiveTab] = useState<'background' | 'regions'>(() => {
+    return window.innerWidth < 768 ? 'regions' : 'background';
+  });
 
   const defaultImages = [
     '/lovable-uploads/8deb0f12-7736-449e-b0e8-f41b6c03051a.png',
@@ -37,7 +41,7 @@ const Index = () => {
   const currentData = prayerTimes[currentLocation as keyof typeof prayerTimes];
 
   const handleDoubleClick = () => {
-    setActiveTab('background');
+    setActiveTab(window.innerWidth < 768 ? 'regions' : 'background');
     setShowUnifiedPanel(!showUnifiedPanel);
   };
 
