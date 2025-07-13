@@ -66,7 +66,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
     <div className="bg-white/5 rounded-2xl p-4 md:p-6 border border-white/10">
       <h3 className="text-lg font-semibold text-amber-300 mb-4 md:mb-6 flex items-center gap-2">
         <Clock className="w-5 h-5" />
-        Prayer Times Configuration
+        Salaah Times Configuration
       </h3>
       
       <Tabs defaultValue="fajr" className="w-full">
@@ -75,7 +75,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
             <TabsTrigger 
               key={prayer}
               value={prayer}
-              className={`${theme.text} data-[state=active]:${theme.bg} data-[state=active]:${theme.border} data-[state=active]:border capitalize font-medium text-xs md:text-sm py-2 md:py-1.5`}
+              className={`${theme.text} data-[state=active]:${theme.bg} data-[state=active]:${theme.border} data-[state=active]:border data-[state=active]:text-white capitalize font-medium text-xs md:text-sm py-2 md:py-1.5`}
             >
               {prayer}
             </TabsTrigger>
@@ -126,14 +126,14 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
           <div className="flex items-center gap-3">
             <CalendarDays className="w-5 h-5 text-green-400" />
             <div>
-              <Label className="text-green-300 font-medium">Yearly Prayer Schedule</Label>
+              <Label className="text-green-300 font-medium">Yearly Salaah Schedule</Label>
               <p className="text-xs text-white/60 mt-1">Configure different times for different periods of the year</p>
             </div>
           </div>
           <Switch 
             checked={useYearlyTimes}
             onCheckedChange={setUseYearlyTimes}
-            className="data-[state=checked]:bg-green-500"
+            className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-green-800"
           />
         </div>
 
