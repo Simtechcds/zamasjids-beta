@@ -66,7 +66,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
     <div className="bg-white/5 rounded-2xl p-4 md:p-6 border border-white/10">
       <h3 className="text-lg font-semibold text-amber-300 mb-4 md:mb-6 flex items-center gap-2">
         <Clock className="w-5 h-5" />
-        Prayer Times Configuration
+        Salaah Times Configuration
       </h3>
       
       <Tabs defaultValue="fajr" className="w-full">
@@ -75,7 +75,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
             <TabsTrigger 
               key={prayer}
               value={prayer}
-              className={`${theme.text} data-[state=active]:${theme.bg} data-[state=active]:${theme.border} data-[state=active]:border capitalize font-medium text-xs md:text-sm py-2 md:py-1.5`}
+              className={`${theme.text} data-[state=active]:${theme.bg} data-[state=active]:${theme.border} data-[state=active]:border data-[state=active]:text-white capitalize font-medium text-xs md:text-sm py-2 md:py-1.5`}
             >
               {prayer}
             </TabsTrigger>
@@ -126,14 +126,14 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
           <div className="flex items-center gap-3">
             <CalendarDays className="w-5 h-5 text-green-400" />
             <div>
-              <Label className="text-green-300 font-medium">Yearly Prayer Schedule</Label>
+              <Label className="text-green-300 font-medium">Yearly Salaah Schedule</Label>
               <p className="text-xs text-white/60 mt-1">Configure different times for different periods of the year</p>
             </div>
           </div>
           <Switch 
             checked={useYearlyTimes}
             onCheckedChange={setUseYearlyTimes}
-            className="data-[state=checked]:bg-green-500"
+            className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-green-800"
           />
         </div>
 
@@ -153,7 +153,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
                   <div className="md:col-span-4">
                     <Label className="text-white/70 text-xs mb-1 block md:hidden">Date Range</Label>
                     <Input
-                      placeholder="e.g. 1 January - 24 February"
+                      placeholder="e.g., 1 January - 24 February"
                       value={entry.dateRange}
                       onChange={(e) => updateYearlyTime(entry.id, 'dateRange', e.target.value)}
                       className="bg-white/10 border-white/20 text-white placeholder:text-white/50 text-sm"
@@ -179,7 +179,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
                   <div className="md:col-span-2">
                     <Label className="text-white/70 text-xs mb-1 block md:hidden">Time</Label>
                     <Input
-                      placeholder="e.g. 17:20"
+                      placeholder="e.g., 17:20"
                       value={entry.time}
                       onChange={(e) => updateYearlyTime(entry.id, 'time', e.target.value)}
                       className="bg-white/10 border-white/20 text-white placeholder:text-white/50 text-sm"
