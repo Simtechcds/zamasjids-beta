@@ -9,7 +9,7 @@ interface SalaahHeaderProps {
   onDoubleClick: () => void;
   onDragOver: (e: React.DragEvent) => void;
   onDrop: (e: React.DragEvent) => void;
-  onOpacityChange: (opacity: number) => void;
+  onOpacityChange: (value: number[]) => void;
   onTimeBlockClick?: (prayer: string, time: string) => void;
 }
 
