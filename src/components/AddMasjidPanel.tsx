@@ -1,9 +1,11 @@
+
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { AddMasjidHeader } from './AddMasjid/AddMasjidHeader';
 import { BasicInfoForm } from './AddMasjid/BasicInfoForm';
 import { TabbedPrayerTimesForm } from './AddMasjid/TabbedPrayerTimesForm';
 import { AddMasjidFooter } from './AddMasjid/AddMasjidFooter';
+import { Badge } from '@/components/ui/badge';
 import { submitMasjidData } from '@/services/masjidSubmissionService';
 
 interface AddMasjidPanelProps {
@@ -132,10 +134,17 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       console.log('✅ API submission completed');
       console.log('📨 API Result:', result);
 
-      // Show success message
+      // Show professional success message with badge
       toast({
-        title: "Masjid Submitted Successfully! 🕌",
-        description: `${formData.name} has been sent to the Google Apps Script. Please check your Google Sheets to confirm the data was received.`,
+        title: (
+          <div className="flex items-center gap-2">
+            <span>🕌 Submission Successful</span>
+            <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600">
+              Under Review
+            </Badge>
+          </div>
+        ),
+        description: `${formData.name} has been submitted for review. After verification, it will be added to the site. We'll reach out if we need any additional information.`,
       });
 
       // Reset form
