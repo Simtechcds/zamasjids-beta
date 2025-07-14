@@ -38,6 +38,11 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
     onDataChange({ type: 'expiry', prayer, date });
   };
 
+  const handleYearlyToggle = (checked: boolean) => {
+    setUseYearlyTimes(checked);
+    onDataChange({ type: 'useYearlySchedule', value: checked });
+  };
+
   const addYearlyTimeEntry = () => {
     setYearlyTimes(prev => [...prev, { 
       id: Date.now(), 
@@ -48,14 +53,17 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
   };
 
   const updateYearlyTime = (id: number, field: string, value: string) => {
-    setYearlyTimes(prev => prev.map(entry => 
+    const updatedTimes = yearlyTimes.map(entry => 
       entry.id === id ? { ...entry, [field]: value } : entry
-    ));
-    onDataChange({ type: 'yearly', data: yearlyTimes });
+    );
+    setYearlyTimes(updatedTimes);
+    onDataChange({ type: 'yearly', data: updatedTimes });
   };
 
   const removeYearlyTime = (id: number) => {
-    setYearlyTimes(prev => prev.filter(entry => entry.id !== id));
+    const updatedTimes = yearlyTimes.filter(entry => entry.id !== id);
+    setYearlyTimes(updatedTimes);
+    onDataChange({ type: 'yearly', data: updatedTimes });
   };
 
   const getThemeForPrayer = (prayer: string) => {
@@ -132,7 +140,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
           </div>
           <Switch 
             checked={useYearlyTimes}
-            onCheckedChange={setUseYearlyTimes}
+            onCheckedChange={handleYearlyToggle}
             className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-green-900"
           />
         </div>

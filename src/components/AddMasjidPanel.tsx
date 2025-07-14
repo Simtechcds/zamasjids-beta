@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { AddMasjidHeader } from './AddMasjid/AddMasjidHeader';
@@ -46,8 +47,8 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
   });
 
   const [additionalData, setAdditionalData] = useState({
-    expiryDates: {},
-    yearlyTimes: [],
+    expiryDates: {} as Record<string, string>,
+    yearlyTimes: [] as Array<{id: number, dateRange: string, prayer: string, time: string}>,
     useYearlySchedule: false
   });
 
@@ -77,12 +78,24 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
   };
 
   const handleAdditionalDataChange = (data: any) => {
-    setAdditionalData(prev => ({
-      ...prev,
-      [data.type]: data.type === 'expiry' ? 
-        { ...prev.expiryDates, [data.prayer]: data.date } : 
-        data.data
-    }));
+    console.log('Additional data change:', data);
+    
+    if (data.type === 'expiry') {
+      setAdditionalData(prev => ({
+        ...prev,
+        expiryDates: { ...prev.expiryDates, [data.prayer]: data.date }
+      }));
+    } else if (data.type === 'yearly') {
+      setAdditionalData(prev => ({
+        ...prev,
+        yearlyTimes: data.data || []
+      }));
+    } else if (data.type === 'useYearlySchedule') {
+      setAdditionalData(prev => ({
+        ...prev,
+        useYearlySchedule: data.value
+      }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
