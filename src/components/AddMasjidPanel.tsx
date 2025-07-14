@@ -119,15 +119,26 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
         additionalFeatures: additionalData
       };
       
-      console.log('Masjid Submission Data:', JSON.stringify(submissionData, null, 2));
+      console.log('📋 Masjid Submission Data:', JSON.stringify(submissionData, null, 2));
+      console.log('🔄 Submitting to Google Apps Script API...');
 
       // Submit to API
       const result = await submitMasjidData(submissionData);
 
-      toast({
-        title: "Masjid Submitted Successfully! 🕌",
-        description: `${formData.name} has been submitted and processed via API.`,
-      });
+      console.log('📨 API Result:', result);
+
+      // Handle different response types
+      if (result?.status === 'likely_success' || result?.status === 'sent') {
+        toast({
+          title: "Masjid Submitted Successfully! 🕌",
+          description: `${formData.name} has been submitted to the system. ${result.note || ''}`,
+        });
+      } else {
+        toast({
+          title: "Masjid Submitted Successfully! 🕌",
+          description: `${formData.name} has been submitted and processed.`,
+        });
+      }
 
       // Reset form
       setFormData({
@@ -148,13 +159,25 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       setAvailableCities([]);
       onClose();
 
-    } catch (error) {
-      console.error('Submission error:', error);
-      toast({
-        title: "Submission Failed",
-        description: "There was an error submitting your masjid. Please try again.",
-        variant: "destructive"
-      });
+    } catch (error: any) {
+      console.error('💥 Submission error:', error);
+      
+      // More detailed error handling
+      const errorMessage = error.message || 'Unknown error occurred';
+      
+      if (errorMessage.includes('CORS') || errorMessage.includes('likely successful')) {
+        toast({
+          title: "Submission Status Uncertain",
+          description: "Your masjid data was sent to the API, but we couldn't confirm receipt due to browser security. Please check if it was added successfully.",
+          variant: "default"
+        });
+      } else {
+        toast({
+          title: "Submission Failed",
+          description: `Error: ${errorMessage}`,
+          variant: "destructive"
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }
