@@ -136,15 +136,17 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
 
       // Show professional success message with badge
       toast({
-        title: (
-          <div className="flex items-center gap-2">
-            <span>🕌 Submission Successful</span>
-            <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600">
-              Under Review
-            </Badge>
+        title: "🕌 Submission Successful",
+        description: (
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600">
+                Under Review
+              </Badge>
+            </div>
+            <span>{formData.name} has been submitted for review. After verification, it will be added to the site. We'll reach out if we need any additional information.</span>
           </div>
         ),
-        description: `${formData.name} has been submitted for review. After verification, it will be added to the site. We'll reach out if we need any additional information.`,
       });
 
       // Reset form
