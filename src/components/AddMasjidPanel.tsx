@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { AddMasjidHeader } from './AddMasjid/AddMasjidHeader';
@@ -101,7 +100,12 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    console.log('🚀 Form submission started');
+    console.log('📋 Form data:', formData);
+    console.log('📅 Additional data:', additionalData);
+    
     if (!formData.name || !formData.province || !formData.city) {
+      console.warn('⚠️ Missing required fields');
       toast({
         title: "Missing Information",
         description: "Please fill in at least the masjid name, province, and city.",
@@ -119,26 +123,20 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
         additionalFeatures: additionalData
       };
       
-      console.log('📋 Masjid Submission Data:', JSON.stringify(submissionData, null, 2));
-      console.log('🔄 Submitting to Google Apps Script API...');
+      console.log('📋 Complete submission data:', JSON.stringify(submissionData, null, 2));
+      console.log('🔄 Starting API submission...');
 
       // Submit to API
       const result = await submitMasjidData(submissionData);
 
+      console.log('✅ API submission completed');
       console.log('📨 API Result:', result);
 
-      // Handle different response types
-      if (result?.status === 'likely_success' || result?.status === 'sent') {
-        toast({
-          title: "Masjid Submitted Successfully! 🕌",
-          description: `${formData.name} has been submitted to the system. ${result.note || ''}`,
-        });
-      } else {
-        toast({
-          title: "Masjid Submitted Successfully! 🕌",
-          description: `${formData.name} has been submitted and processed.`,
-        });
-      }
+      // Show success message
+      toast({
+        title: "Masjid Submitted Successfully! 🕌",
+        description: `${formData.name} has been sent to the Google Apps Script. Please check your Google Sheets to confirm the data was received.`,
+      });
 
       // Reset form
       setFormData({
@@ -160,26 +158,16 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       onClose();
 
     } catch (error: any) {
-      console.error('💥 Submission error:', error);
+      console.error('💥 Submission failed with error:', error);
       
-      // More detailed error handling
-      const errorMessage = error.message || 'Unknown error occurred';
-      
-      if (errorMessage.includes('CORS') || errorMessage.includes('likely successful')) {
-        toast({
-          title: "Submission Status Uncertain",
-          description: "Your masjid data was sent to the API, but we couldn't confirm receipt due to browser security. Please check if it was added successfully.",
-          variant: "default"
-        });
-      } else {
-        toast({
-          title: "Submission Failed",
-          description: `Error: ${errorMessage}`,
-          variant: "destructive"
-        });
-      }
+      toast({
+        title: "Submission Error",
+        description: `Failed to submit: ${error.message}. Check the browser console for detailed logs.`,
+        variant: "destructive"
+      });
     } finally {
       setIsSubmitting(false);
+      console.log('🏁 Submission process completed');
     }
   };
 

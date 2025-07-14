@@ -30,7 +30,8 @@ interface MasjidSubmissionData {
 const API_URL = 'https://script.google.com/macros/s/AKfycby7rh5aOo59WHSXPtvlNa8FBI1FHIDFDvz0i-h5jrNkABxr5KHoegmB7FWqi6UbLTlg/exec';
 
 export const submitMasjidData = async (submissionData: MasjidSubmissionData): Promise<any> => {
-  console.log('🚀 Submitting masjid data to API...');
+  console.log('🚀 Starting masjid data submission...');
+  console.log('📋 Raw submission data:', JSON.stringify(submissionData, null, 2));
   
   try {
     const { basicInfo, additionalFeatures } = submissionData;
@@ -40,22 +41,30 @@ export const submitMasjidData = async (submissionData: MasjidSubmissionData): Pr
 
     // Check if yearly schedule is enabled and has data
     if (additionalFeatures.useYearlySchedule && additionalFeatures.yearlyTimes.length > 0) {
-      // Submit as zmYRS format
+      console.log('📅 Using yearly schedule format (zmYRS)');
+      
+      // Submit as zmYRS format - array of entries
       payload = {
-        zmYRS: additionalFeatures.yearlyTimes.map(entry => ({
-          masjidName: basicInfo.name,
-          dateRange: entry.dateRange,
-          fajr: entry.prayer === 'fajr' ? entry.time : basicInfo.fajr,
-          dhuhr: entry.prayer === 'dhuhr' ? entry.time : basicInfo.dhuhr,
-          asr: entry.prayer === 'asr' ? entry.time : basicInfo.asr,
-          esha: entry.prayer === 'isha' ? entry.time : basicInfo.isha,
-          area: '', // Not collected in current form
-          city: basicInfo.city,
-          province: basicInfo.province
-        }))
+        zmYRS: additionalFeatures.yearlyTimes.map(entry => {
+          const yearlyEntry = {
+            masjidName: basicInfo.name,
+            dateRange: entry.dateRange,
+            fajr: entry.prayer === 'fajr' ? entry.time : basicInfo.fajr,
+            dhuhr: entry.prayer === 'dhuhr' ? entry.time : basicInfo.dhuhr,
+            asr: entry.prayer === 'asr' ? entry.time : basicInfo.asr,
+            esha: entry.prayer === 'isha' ? entry.time : basicInfo.isha,
+            area: '', // Not collected in current form
+            city: basicInfo.city,
+            province: basicInfo.province
+          };
+          console.log('📝 Yearly entry:', JSON.stringify(yearlyEntry, null, 2));
+          return yearlyEntry;
+        })
       };
     } else {
-      // Submit as zmNEW format
+      console.log('📋 Using standard format (zmNEW)');
+      
+      // Submit as zmNEW format - single object
       payload = {
         zmNEW: {
           masjidName: basicInfo.name,
@@ -75,82 +84,67 @@ export const submitMasjidData = async (submissionData: MasjidSubmissionData): Pr
       };
     }
 
-    console.log('📤 Payload being sent:', JSON.stringify(payload, null, 2));
+    console.log('📤 Final payload being sent:', JSON.stringify(payload, null, 2));
+    console.log('🌐 API URL:', API_URL);
+    console.log('📊 Payload size:', JSON.stringify(payload).length, 'bytes');
 
-    // Multiple approaches to handle CORS and potential network issues
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 second timeout
+    // Try multiple request methods to ensure delivery
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      mode: 'no-cors' as RequestMode // This prevents CORS errors but limits response access
+    };
 
-    try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-        mode: 'cors' // Explicitly set CORS mode
-      });
+    console.log('📡 Request options:', {
+      method: requestOptions.method,
+      headers: requestOptions.headers,
+      mode: requestOptions.mode,
+      bodyLength: requestOptions.body.length
+    });
 
-      clearTimeout(timeoutId);
+    console.log('⏳ Sending request to Google Apps Script...');
+    
+    const response = await fetch(API_URL, requestOptions);
 
-      console.log('📡 Response status:', response.status);
-      console.log('📡 Response ok:', response.ok);
-      console.log('📡 Response headers:', Object.fromEntries(response.headers.entries()));
+    console.log('📨 Response received');
+    console.log('📊 Response type:', typeof response);
+    console.log('🔄 Response status:', response.status);
+    console.log('✅ Response ok:', response.ok);
 
-      // Even if we get a CORS error, the data might have been processed
-      // Google Apps Script often returns success but browsers block the response
-      if (!response.ok) {
-        console.warn('⚠️ Response not OK, but data might still be processed by Google Apps Script');
-      }
-
-      let result;
-      try {
-        result = await response.json();
-        console.log('✅ API Response:', result);
-      } catch (jsonError) {
-        console.warn('⚠️ Could not parse JSON response, but request might be successful:', jsonError);
-        result = { status: 'sent', message: 'Data sent to Google Apps Script (response parsing failed due to CORS)' };
-      }
-      
-      return result;
-
-    } catch (fetchError: any) {
-      clearTimeout(timeoutId);
-      
-      // Handle specific error types
-      if (fetchError.name === 'AbortError') {
-        console.error('⏰ Request timed out');
-        throw new Error('Request timed out. Please try again.');
-      }
-      
-      if (fetchError.message === 'Failed to fetch') {
-        console.warn('⚠️ CORS error encountered, but data might still be processed');
-        console.warn('⚠️ This is common with Google Apps Script APIs');
-        
-        // Return a success message since CORS doesn't mean the data wasn't received
-        return { 
-          status: 'likely_success', 
-          message: 'Data sent to Google Apps Script (CORS blocked response, but submission likely successful)',
-          note: 'Due to browser security, we cannot confirm receipt, but your data was sent to the API.'
-        };
-      }
-      
-      throw fetchError;
-    }
+    // With no-cors mode, we can't read the response body
+    // But the request should still reach your Google Apps Script
+    console.log('✅ Data sent successfully to Google Apps Script');
+    console.log('ℹ️ Note: Using no-cors mode - cannot verify server response');
+    
+    return { 
+      status: 'sent', 
+      message: 'Data sent to Google Apps Script successfully',
+      note: 'Request completed - check your Google Sheets for the data'
+    };
 
   } catch (error: any) {
-    console.error('❌ Error submitting masjid data:', error);
+    console.error('❌ Submission error details:');
+    console.error('❌ Error type:', typeof error);
+    console.error('❌ Error name:', error.name);
+    console.error('❌ Error message:', error.message);
+    console.error('❌ Full error object:', error);
     
-    // Provide more specific error messages
-    if (error.message.includes('NetworkError')) {
-      throw new Error('Network error occurred. Please check your internet connection and try again.');
+    // Provide detailed error information
+    let errorMessage = 'Unknown error occurred';
+    
+    if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+      errorMessage = 'Network error: Could not reach the Google Apps Script API. Check your internet connection.';
+    } else if (error.name === 'AbortError') {
+      errorMessage = 'Request timeout: The API took too long to respond.';
+    } else if (error.message) {
+      errorMessage = `API Error: ${error.message}`;
     }
     
-    if (error.message.includes('CORS')) {
-      throw new Error('CORS error: Data sent but response blocked by browser security. Your submission may still be successful.');
-    }
-    
-    throw new Error(`Submission failed: ${error.message || 'Unknown error occurred'}`);
+    console.error('❌ Processed error message:', errorMessage);
+    throw new Error(errorMessage);
   }
 };
