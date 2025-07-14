@@ -1,10 +1,10 @@
-
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { AddMasjidHeader } from './AddMasjid/AddMasjidHeader';
 import { BasicInfoForm } from './AddMasjid/BasicInfoForm';
 import { TabbedPrayerTimesForm } from './AddMasjid/TabbedPrayerTimesForm';
 import { AddMasjidFooter } from './AddMasjid/AddMasjidFooter';
+import { submitMasjidData } from '@/services/masjidSubmissionService';
 
 interface AddMasjidPanelProps {
   onClose: () => void;
@@ -25,6 +25,7 @@ const PROVINCES_CITIES = {
 
 export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     province: '',
@@ -84,7 +85,7 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.name || !formData.province || !formData.city) {
@@ -96,37 +97,54 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
       return;
     }
 
-    // Log the complete submission data structure
-    const submissionData = {
-      basicInfo: formData,
-      additionalFeatures: additionalData
-    };
-    
-    console.log('Masjid Submission Data:', JSON.stringify(submissionData, null, 2));
+    setIsSubmitting(true);
 
-    toast({
-      title: "Masjid Submitted Successfully! 🕌",
-      description: `${formData.name} has been submitted for review and will be added to our directory soon.`,
-    });
+    try {
+      // Prepare submission data structure
+      const submissionData = {
+        basicInfo: formData,
+        additionalFeatures: additionalData
+      };
+      
+      console.log('Masjid Submission Data:', JSON.stringify(submissionData, null, 2));
 
-    // Reset form
-    setFormData({
-      name: '', province: '', city: '', whatsapp: '',
-      fajr: '', dhuhr: '', asr: '', isha: ''
-    });
-    setTimeInputs({
-      fajr: { hour: '', minute: '' },
-      dhuhr: { hour: '', minute: '' },
-      asr: { hour: '', minute: '' },
-      isha: { hour: '', minute: '' }
-    });
-    setAdditionalData({
-      expiryDates: {},
-      yearlyTimes: [],
-      useYearlySchedule: false
-    });
-    setAvailableCities([]);
-    onClose();
+      // Submit to API
+      const result = await submitMasjidData(submissionData);
+
+      toast({
+        title: "Masjid Submitted Successfully! 🕌",
+        description: `${formData.name} has been submitted and processed via API.`,
+      });
+
+      // Reset form
+      setFormData({
+        name: '', province: '', city: '', whatsapp: '',
+        fajr: '', dhuhr: '', asr: '', isha: ''
+      });
+      setTimeInputs({
+        fajr: { hour: '', minute: '' },
+        dhuhr: { hour: '', minute: '' },
+        asr: { hour: '', minute: '' },
+        isha: { hour: '', minute: '' }
+      });
+      setAdditionalData({
+        expiryDates: {},
+        yearlyTimes: [],
+        useYearlySchedule: false
+      });
+      setAvailableCities([]);
+      onClose();
+
+    } catch (error) {
+      console.error('Submission error:', error);
+      toast({
+        title: "Submission Failed",
+        description: "There was an error submitting your masjid. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -146,7 +164,11 @@ export const AddMasjidPanel = ({ onClose }: AddMasjidPanelProps) => {
             onDataChange={handleAdditionalDataChange}
           />
 
-          <AddMasjidFooter onCancel={onClose} onSubmit={handleSubmit} />
+          <AddMasjidFooter 
+            onCancel={onClose} 
+            onSubmit={handleSubmit}
+            isSubmitting={isSubmitting}
+          />
         </form>
       </div>
     </div>
