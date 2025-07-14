@@ -141,7 +141,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
           <Switch 
             checked={useYearlyTimes}
             onCheckedChange={handleYearlyToggle}
-            className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-green-900"
+            className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-slate-700"
           />
         </div>
 

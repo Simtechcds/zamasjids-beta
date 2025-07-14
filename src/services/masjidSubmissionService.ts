@@ -77,6 +77,7 @@ export const submitMasjidData = async (submissionData: MasjidSubmissionData): Pr
 
     console.log('📤 Payload being sent:', JSON.stringify(payload, null, 2));
 
+    // Try different approaches to handle CORS
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
