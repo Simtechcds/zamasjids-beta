@@ -1,8 +1,10 @@
 
-import { Heart, ArrowRight } from 'lucide-react';
+import { Heart, ArrowRight, Calendar, Trash2 } from 'lucide-react';
 import { MasjidCard } from './MasjidCard';
 import { Button } from './ui/button';
 import { Masjid } from '@/hooks/useMasjidData';
+import { clearAllFavorites } from '@/utils/favoritesStorage';
+import { toast } from '@/hooks/use-toast';
 
 interface PreferredTabProps {
   masjids: Masjid[];
@@ -11,6 +13,22 @@ interface PreferredTabProps {
 }
 
 export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: PreferredTabProps) => {
+  const handleClearAllFavorites = () => {
+    clearAllFavorites();
+    
+    // Update all masjids to unfavorite them
+    masjids.forEach(masjid => {
+      if (masjid.isFavorite) {
+        onToggleFavorite(masjid.id);
+      }
+    });
+    
+    toast({
+      title: "🧹 Favorites Cleared",
+      description: "All your favorite masjids have been removed.",
+    });
+  };
+
   if (masjids.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -26,9 +44,19 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
           Start building your personal masjid collection by favoriting the ones you visit regularly
         </p>
         
-        <p className="text-slate-500 mb-8 max-w-md">
+        <p className="text-slate-500 mb-4 max-w-md">
           Click the star icon on any masjid card to add it to your favorites
         </p>
+
+        <div className="bg-emerald-50/80 backdrop-blur-md border border-emerald-200 rounded-xl p-4 mb-6 max-w-md">
+          <div className="flex items-center gap-2 text-emerald-700 text-sm">
+            <Calendar className="w-4 h-4" />
+            <span className="font-medium">Your favorites are automatically saved</span>
+          </div>
+          <p className="text-emerald-600 text-xs mt-1">
+            They'll be here when you return, even after closing your browser
+          </p>
+        </div>
         
         <Button
           onClick={onSwitchToMasjids}
@@ -45,12 +73,39 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
     <div>
       <div className="mb-6">
         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
-          <h3 className="text-lg font-semibold text-slate-800">
-            Your Preferred Masjids
-          </h3>
-          <p className="text-slate-600">
-            {masjids.length} masjid{masjids.length !== 1 ? 's' : ''} in your collection
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                <Heart className="w-5 h-5 text-red-500 fill-current" />
+                Your Preferred Masjids
+              </h3>
+              <p className="text-slate-600">
+                {masjids.length} masjid{masjids.length !== 1 ? 's' : ''} saved in your collection
+              </p>
+            </div>
+            
+            {masjids.length > 0 && (
+              <Button
+                onClick={handleClearAllFavorites}
+                variant="outline"
+                size="sm"
+                className="text-slate-600 hover:text-red-600 hover:border-red-300 border-white/20"
+              >
+                <Trash2 className="w-4 h-4 mr-2" />
+                Clear All
+              </Button>
+            )}
+          </div>
+
+          <div className="mt-3 p-3 bg-emerald-50/60 backdrop-blur-md border border-emerald-200/50 rounded-lg">
+            <div className="flex items-center gap-2 text-emerald-700 text-sm">
+              <Calendar className="w-4 h-4" />
+              <span className="font-medium">Auto-saved to your device</span>
+            </div>
+            <p className="text-emerald-600 text-xs mt-1">
+              Your favorites persist across browser sessions and page refreshes
+            </p>
+          </div>
         </div>
       </div>
 

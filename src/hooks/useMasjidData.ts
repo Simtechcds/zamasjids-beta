@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { fetchMasjidData, processMasjidData } from '@/services/masjidDataService';
+import { getFavorites, saveFavorites, addToFavorites, removeFromFavorites } from '@/utils/favoritesStorage';
 
 export interface Masjid {
   id: number;
@@ -46,10 +47,17 @@ export const useMasjidData = () => {
         if (processedData.length === 0) {
           throw new Error('No processed masjid data');
         }
+
+        // Load saved favorites and apply them to the data
+        const savedFavoriteIds = getFavorites();
+        const dataWithFavorites = processedData.map(masjid => ({
+          ...masjid,
+          isFavorite: savedFavoriteIds.includes(masjid.id)
+        }));
         
-        setMasjids(processedData);
+        setMasjids(dataWithFavorites);
         setIsOffline(false);
-        console.log('✅ Masjid data loaded successfully');
+        console.log('✅ Masjid data loaded successfully with saved favorites applied');
       } catch (err) {
         console.error('❌ Failed to load masjid data:', err);
         setError(`Failed to load masjid data: ${err}`);
@@ -85,14 +93,31 @@ export const useMasjidData = () => {
   }, []);
 
   const toggleFavorite = (id: number) => {
-    setMasjids(prev => 
-      prev.map(masjid => 
-        masjid.id === id 
-          ? { ...masjid, isFavorite: !masjid.isFavorite }
-          : masjid
-      )
-    );
-    console.log(`Toggled favorite for masjid ID: ${id}`);
+    setMasjids(prev => {
+      const updated = prev.map(masjid => {
+        if (masjid.id === id) {
+          const newFavoriteStatus = !masjid.isFavorite;
+          
+          // Update localStorage
+          if (newFavoriteStatus) {
+            addToFavorites(id, masjid.name);
+          } else {
+            removeFromFavorites(id);
+          }
+          
+          return { ...masjid, isFavorite: newFavoriteStatus };
+        }
+        return masjid;
+      });
+      
+      // Save all current favorites
+      const currentFavoriteIds = updated.filter(m => m.isFavorite).map(m => m.id);
+      saveFavorites(currentFavoriteIds, updated);
+      
+      return updated;
+    });
+    
+    console.log(`⭐ Toggled favorite for masjid ID: ${id}`);
   };
 
   return {
