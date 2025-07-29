@@ -1,11 +1,14 @@
+
 import { useState, useRef } from 'react';
 import { WelcomeHeader } from './WelcomeHeader';
+import { SearchBar } from './SearchBar';
 import { MasjidTabs } from './MasjidTabs';
 import { MasjidContent } from './MasjidContent';
 import { ImagePanel } from './ImagePanel';
 import { BackgroundImageDisplay } from './BackgroundImageDisplay';
 import { BackgroundManager } from './BackgroundManager';
 import { useMasjidData } from '@/hooks/useMasjidData';
+import { useSearch } from '@/hooks/useSearch';
 import { ChevronUp } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -17,6 +20,8 @@ interface MasjidSectionProps {
 
 export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlockClick }: MasjidSectionProps) => {
   const { masjids, isLoading, error, toggleFavorite, isOffline } = useMasjidData();
+  const { filteredMasjids, handleSearch, isSearching, resultCount } = useSearch(masjids);
+  
   const [activeTab, setActiveTab] = useState('MASJIDS');
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -81,6 +86,11 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlo
       <div className="container mx-auto px-4 py-16 relative z-20">
         <WelcomeHeader />
         
+        {/* Search Bar */}
+        <div className="mt-8 mb-8">
+          <SearchBar onSearch={handleSearch} />
+        </div>
+        
         <div className="mt-12" ref={tabsRef}>
           <MasjidTabs 
             activeTab={activeTab} 
@@ -95,7 +105,8 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlo
               activeTab={activeTab}
               isLoading={isLoading}
               error={error}
-              masjids={masjids}
+              masjids={filteredMasjids}
+              allMasjids={masjids}
               selectedPrayer={selectedPrayer}
               selectedTime={selectedTime}
               onFilterChange={handleFilterChange}
@@ -104,6 +115,8 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlo
               onSwitchToMasjids={() => setActiveTab('MASJIDS')}
               onTimeBlockSelect={handleTimeBlockSelect}
               isOffline={isOffline}
+              isSearching={isSearching}
+              searchResultCount={resultCount}
             />
           </div>
         </div>

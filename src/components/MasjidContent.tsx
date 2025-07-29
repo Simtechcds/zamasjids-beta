@@ -9,6 +9,7 @@ interface MasjidContentProps {
   isLoading: boolean;
   error: string | null;
   masjids: Masjid[];
+  allMasjids: Masjid[]; // Add this to maintain reference to all masjids
   selectedPrayer: string | null;
   selectedTime: string | null;
   onFilterChange: (prayer: string, time: string) => void;
@@ -17,6 +18,8 @@ interface MasjidContentProps {
   onSwitchToMasjids: () => void;
   onTimeBlockSelect?: (prayer: string, time: string) => void;
   isOffline?: boolean;
+  isSearching?: boolean;
+  searchResultCount?: number;
 }
 
 export const MasjidContent = ({ 
@@ -24,6 +27,7 @@ export const MasjidContent = ({
   isLoading, 
   error, 
   masjids, 
+  allMasjids,
   selectedPrayer, 
   selectedTime, 
   onFilterChange, 
@@ -31,7 +35,9 @@ export const MasjidContent = ({
   onToggleFavorite, 
   onSwitchToMasjids,
   onTimeBlockSelect,
-  isOffline = false
+  isOffline = false,
+  isSearching = false,
+  searchResultCount = 0
 }: MasjidContentProps) => {
   if (isLoading) {
     return (
@@ -71,6 +77,20 @@ export const MasjidContent = ({
     );
   }
 
+  // Show search results indicator
+  if (isSearching) {
+    return (
+      <div className="space-y-4">
+        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 text-center">
+          <p className="text-slate-800 font-medium">
+            🔍 Search Results: {searchResultCount} masjid{searchResultCount !== 1 ? 's' : ''} found
+          </p>
+        </div>
+        {renderTabContent()}
+      </div>
+    );
+  }
+
   function renderTabContent() {
     const filteredMasjids = selectedPrayer && selectedTime 
       ? masjids.filter(masjid => masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes] === selectedTime)
@@ -85,7 +105,7 @@ export const MasjidContent = ({
         return (
           <FilterTab 
             masjids={filteredMasjids}
-            allMasjids={masjids}
+            allMasjids={allMasjids}
             selectedPrayer={selectedPrayer}
             selectedTime={selectedTime}
             onFilterChange={onFilterChange}
