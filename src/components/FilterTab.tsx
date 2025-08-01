@@ -34,7 +34,10 @@ export const FilterTab = ({
     ? masjids.filter(masjid => {
         if (selectedPrayer === 'jumuah') {
           // For Jumuah, match the specific time
-          return masjid.hasJumuah && masjid.jumuahTime === selectedTime;
+          console.log(`🔍 Filtering Jumuah: ${masjid.name} | hasJumuah: ${masjid.hasJumuah} | jumuahTime: "${masjid.jumuahTime}" | selectedTime: "${selectedTime}"`);
+          const matches = masjid.hasJumuah && masjid.jumuahTime === selectedTime;
+          console.log(`   ${matches ? '✅' : '❌'} Match result: ${matches}`);
+          return matches;
         } else {
           // For regular prayers, match the prayer time
           const masjidTime = masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes];
