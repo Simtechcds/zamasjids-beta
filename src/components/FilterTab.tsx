@@ -29,9 +29,18 @@ export const FilterTab = ({
 }: FilterTabProps) => {
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  // For Jumuah filter, show only masjids with Jumuah times
-  const filteredMasjids = selectedPrayer === 'jumuah' 
-    ? masjids.filter(masjid => masjid.hasJumuah)
+  // Filter masjids based on selected prayer and time
+  const filteredMasjids = selectedPrayer && selectedTime
+    ? masjids.filter(masjid => {
+        if (selectedPrayer === 'jumuah') {
+          // For Jumuah, match the specific time
+          return masjid.hasJumuah && masjid.jumuahTime === selectedTime;
+        } else {
+          // For regular prayers, match the prayer time
+          const masjidTime = masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes];
+          return masjidTime === selectedTime;
+        }
+      })
     : masjids;
 
   // Mobile slide-down effect when time block is selected
