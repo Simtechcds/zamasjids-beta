@@ -184,6 +184,19 @@ const correctPrayerTimes: { [key: string]: ApiPrayerData } = {
     Sunset: '17:43',
     'Maghrib / Iftaar': '17:45',
     'Isha ': '18:59'
+  },
+  'Katete': {
+    Region: 'Katete',
+    'Suhoor Ends': '04:55',
+    Fajr: '04:55',
+    Sunrise: '06:11',
+    Zawaal: '11:50',
+    Dhuhr: '11:53',
+    'Asr (S)': '15:08',
+    'Asr (H)': '15:57',
+    Sunset: '17:33',
+    'Maghrib / Iftaar': '17:35',
+    'Isha ': '18:49'
   }
 };
 
@@ -207,7 +220,8 @@ const regionMapping: { [key: string]: string } = {
   'Kasama': 'kasama',
   'Mongu': 'mongu',
   'Mansa': 'mansa',
-  'Mpika': 'mpika'
+  'Mpika': 'mpika',
+  'Katete': 'katete'
 };
 
 const getCurrentDate = (): string => {
