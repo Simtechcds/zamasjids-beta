@@ -9,6 +9,7 @@ export const JUMUAH_TIMES_DATA = {
   "MASJID TAWHEED": "12:50",
   "MASJID BARAKAH": "12:50",
   "MASJID-E-DA'WAH": "12:55",
+  "MASJID-E-DAWAH": "12:55",
   "MASJID-E-LUQMAN": "13:00",
   "JAAME MASJID": "13:00",
   "KHADEEJATUL KUBRA": "13:00",
@@ -27,7 +28,14 @@ export const JUMUAH_TIMES_DATA = {
 export const getJumuahTime = (masjidName: string): string | undefined => {
   // Normalize masjid name for matching
   const normalizedName = masjidName.toUpperCase().trim();
-  return JUMUAH_TIMES_DATA[normalizedName as keyof typeof JUMUAH_TIMES_DATA];
+  console.log(`🕌 Checking Jumuah time for: "${normalizedName}"`);
+  const time = JUMUAH_TIMES_DATA[normalizedName as keyof typeof JUMUAH_TIMES_DATA];
+  if (time) {
+    console.log(`✅ Found Jumuah time for ${normalizedName}: ${time}`);
+  } else {
+    console.log(`❌ No Jumuah time found for ${normalizedName}`);
+  }
+  return time;
 };
 
 export const hasJumuahData = (masjidName: string): boolean => {
