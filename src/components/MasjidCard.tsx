@@ -58,18 +58,19 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
 
   return (
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
-      {/* Corner Ribbon for Jumuah - positioned under star icon */}
+      {/* Right Edge Ribbon for Jumuah */}
       {masjid.hasJumuah && (
-        <div className="absolute top-8 right-2 z-10">
+        <div className="absolute top-4 -right-2 z-10">
           <div className="relative">
-            <div className="bg-[#415A77] text-white px-4 py-1.5 text-xs font-bold shadow-lg transform -rotate-12 origin-right">
+            <div className="bg-[#415A77] text-white px-3 py-6 text-xs font-bold shadow-lg transform rotate-90 origin-center">
               <div className="flex items-center gap-1 whitespace-nowrap">
                 <Calendar className="w-3 h-3" />
                 <span>Jumuah {masjid.jumuahTime}</span>
               </div>
             </div>
-            {/* Ribbon fold effect */}
-            <div className="absolute top-0 -right-1 w-0 h-0 border-l-[8px] border-l-[#2d4356] border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent"></div>
+            {/* Ribbon edges */}
+            <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[8px] border-b-[#2d4356]"></div>
+            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-[#2d4356]"></div>
           </div>
         </div>
       )}
