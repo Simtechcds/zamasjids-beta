@@ -1,5 +1,5 @@
 
-import { Heart, ArrowRight, Calendar, Trash2 } from 'lucide-react';
+import { Star, ArrowRight, Calendar, Trash2 } from 'lucide-react';
 import { MasjidCard } from './MasjidCard';
 import { Button } from './ui/button';
 import { Masjid } from '@/hooks/useMasjidData';
@@ -33,7 +33,7 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-full p-8 mb-6">
-          <Heart className="w-16 h-16 text-slate-400" />
+          <Star className="w-16 h-16 text-slate-400" />
         </div>
         
         <h3 className="text-2xl font-bold text-slate-800 mb-3">
@@ -76,7 +76,7 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-                <Heart className="w-5 h-5 text-red-500 fill-current" />
+                <Star className="w-5 h-5 text-blue-900 fill-current" />
                 Your Preferred Masjids
               </h3>
               <p className="text-slate-600">

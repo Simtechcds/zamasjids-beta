@@ -18,7 +18,8 @@ const PRAYER_THEMES = {
   fajr: { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-300', accent: 'bg-blue-500' },
   dhuhr: { bg: 'bg-amber-500/10', border: 'border-amber-500/30', text: 'text-amber-300', accent: 'bg-amber-500' },
   asr: { bg: 'bg-orange-500/10', border: 'border-orange-500/30', text: 'text-orange-300', accent: 'bg-orange-500' },
-  isha: { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-300', accent: 'bg-purple-500' }
+  isha: { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-300', accent: 'bg-purple-500' },
+  jumuah: { bg: 'bg-teal-500/10', border: 'border-teal-500/30', text: 'text-teal-300', accent: 'bg-teal-500' }
 };
 
 export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPrayerTimesFormProps) => {
@@ -29,6 +30,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
     asr: '',
     isha: ''
   });
+  const [jumuahTime, setJumuahTime] = useState('');
   const [yearlyTimes, setYearlyTimes] = useState([
     { id: 1, dateRange: '', prayer: 'fajr', time: '' }
   ]);
@@ -78,8 +80,8 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
       </h3>
       
       <Tabs defaultValue="fajr" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-white/5 p-1 rounded-lg mb-4 md:mb-6 gap-1 md:gap-0 h-auto md:h-10">
-          {Object.entries(PRAYER_THEMES).map(([prayer, theme]) => (
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 bg-white/5 p-1 rounded-lg mb-4 md:mb-6 gap-1 md:gap-0 h-auto md:h-10">
+          {Object.entries(PRAYER_THEMES).filter(([prayer]) => prayer !== 'jumuah').map(([prayer, theme]) => (
             <TabsTrigger 
               key={prayer}
               value={prayer}
@@ -88,9 +90,15 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
               {prayer}
             </TabsTrigger>
           ))}
+          <TabsTrigger 
+            value="jumuah"
+            className="text-teal-300 data-[state=active]:bg-teal-500/10 data-[state=active]:border-teal-500/30 data-[state=active]:border data-[state=active]:text-white capitalize font-medium text-xs md:text-sm py-2 md:py-1.5"
+          >
+            Jumuah
+          </TabsTrigger>
         </TabsList>
 
-        {Object.entries(PRAYER_THEMES).map(([prayer, theme]) => (
+        {Object.entries(PRAYER_THEMES).filter(([prayer]) => prayer !== 'jumuah').map(([prayer, theme]) => (
           <TabsContent key={prayer} value={prayer} className="space-y-4">
             <div className={`${theme.bg} ${theme.border} border rounded-xl p-4`}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -126,6 +134,33 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
             </div>
           </TabsContent>
         ))}
+
+        {/* Jumuah Tab */}
+        <TabsContent value="jumuah" className="space-y-4">
+          <div className="bg-teal-500/10 border-teal-500/30 border rounded-xl p-4">
+            <div className="grid grid-cols-1 gap-4">
+              {/* Time Selector */}
+              <div>
+                <Label className="text-teal-300 mb-2 block font-medium">
+                  Jumuah Time
+                </Label>
+                <TimeSelector 
+                  prayer="jumuah" 
+                  label="" 
+                  onTimeChange={onTimeChange}
+                />
+              </div>
+
+              {/* Info about no expiry */}
+              <div className="bg-teal-500/10 rounded-lg p-3 border border-teal-500/20">
+                <p className="text-teal-200 text-sm flex items-center gap-2">
+                  <Calendar className="w-4 h-4" />
+                  Jumuah prayer time is fixed for the entire year and does not require an expiry date.
+                </p>
+              </div>
+            </div>
+          </div>
+        </TabsContent>
       </Tabs>
 
       {/* Yearly Times Toggle */}
@@ -181,6 +216,7 @@ export const TabbedPrayerTimesForm = ({ onTimeChange, onDataChange }: TabbedPray
                         <SelectItem value="dhuhr" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Dhuhr</SelectItem>
                         <SelectItem value="asr" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Asr</SelectItem>
                         <SelectItem value="isha" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Isha</SelectItem>
+                        <SelectItem value="jumuah" className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-white">Jumuah</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
