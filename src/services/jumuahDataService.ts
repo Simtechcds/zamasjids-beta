@@ -25,15 +25,24 @@ export const JUMUAH_TIMES_DATA = {
   "CHIPATA JAME MASJID": "12:45"
 };
 
+console.log('🕌 Jumuah Data Initialized:', JUMUAH_TIMES_DATA);
+
 export const getJumuahTime = (masjidName: string): string | undefined => {
   // Normalize masjid name for matching
   const normalizedName = masjidName.toUpperCase().trim();
   console.log(`🕌 Checking Jumuah time for: "${normalizedName}"`);
+  console.log(`🔍 Available keys:`, Object.keys(JUMUAH_TIMES_DATA));
   const time = JUMUAH_TIMES_DATA[normalizedName as keyof typeof JUMUAH_TIMES_DATA];
   if (time) {
     console.log(`✅ Found Jumuah time for ${normalizedName}: ${time}`);
   } else {
     console.log(`❌ No Jumuah time found for ${normalizedName}`);
+    console.log(`🔍 Exact match failed. Checking all keys for partial matches...`);
+    Object.keys(JUMUAH_TIMES_DATA).forEach(key => {
+      if (key.includes(normalizedName) || normalizedName.includes(key)) {
+        console.log(`🔍 Potential match: "${key}" vs "${normalizedName}"`);
+      }
+    });
   }
   return time;
 };
