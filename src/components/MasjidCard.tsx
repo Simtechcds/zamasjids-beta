@@ -58,9 +58,9 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
 
   return (
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
-      {/* Horizontal Right Edge Ribbon for Jumuah */}
+      {/* Horizontal Right Edge Ribbon for Jumuah - above prayer blocks */}
       {masjid.hasJumuah && (
-        <div className="absolute top-1/2 -right-2 transform -translate-y-1/2 z-10">
+        <div className="absolute top-16 -right-2 z-10">
           <div className="relative">
             <div className="bg-[#415A77] text-white px-4 py-2 text-xs font-bold shadow-lg">
               <div className="flex items-center gap-1 whitespace-nowrap">
@@ -102,9 +102,9 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
           className="p-2 hover:bg-white/20 rounded-full transition-colors duration-200 flex-shrink-0"
         >
           <Star 
-            className={`w-5 h-5 ${masjid.isFavorite 
+            className={`w-5 h-5 transition-colors duration-200 ${masjid.isFavorite 
               ? 'fill-yellow-400 text-yellow-400' 
-              : 'text-slate-400 hover:text-yellow-400'
+              : 'text-slate-400 hover:text-yellow-400 stroke-yellow-400 stroke-2'
             }`}
           />
         </button>
