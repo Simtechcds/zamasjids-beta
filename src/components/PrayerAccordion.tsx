@@ -63,11 +63,14 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
     const times = new Set<string>();
     if (prayerName === 'jumuah') {
       // For Jumuah, get times from jumuahTime field
-      masjids.forEach(masjid => {
-        if (masjid.jumuahTime) {
-          times.add(masjid.jumuahTime);
-        }
+      console.log(`🕌 Getting Jumuah times from ${masjids.length} masjids...`);
+      const jumuahMasjids = masjids.filter(m => m.jumuahTime);
+      console.log(`🕌 Found ${jumuahMasjids.length} masjids with Jumuah times:`);
+      jumuahMasjids.forEach(masjid => {
+        console.log(`   - ${masjid.name}: ${masjid.jumuahTime}`);
+        times.add(masjid.jumuahTime);
       });
+      console.log(`🕌 Unique Jumuah times: [${Array.from(times).join(', ')}]`);
     } else {
       // For regular prayers, get times from prayerTimes object
       masjids.forEach(masjid => {

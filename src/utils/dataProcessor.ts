@@ -6,6 +6,14 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
   console.log(`🔄 Processing ${rawData.length} masjids...`);
   console.log('📊 SAMPLE RAW MASJID DATA:', JSON.stringify(rawData.slice(0, 2), null, 2));
   
+  // Check for MASJID-E-DA'WAH specifically
+  const dawahMasjid = rawData.find(m => m["Masjid Name"]?.toUpperCase().includes("DA'WAH"));
+  if (dawahMasjid) {
+    console.log(`🕌 FOUND MASJID-E-DA'WAH in data:`, dawahMasjid);
+  } else {
+    console.log(`❌ MASJID-E-DA'WAH NOT FOUND in raw data`);
+  }
+  
   // Let's see what fields are actually in your API data
   if (rawData.length > 0) {
     console.log('🔍 AVAILABLE FIELDS IN FIRST RECORD:', Object.keys(rawData[0]));
