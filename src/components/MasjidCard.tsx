@@ -1,5 +1,4 @@
-
-import { MapPin, Star, Mosque } from 'lucide-react';
+import { MapPin, Star, Calendar } from 'lucide-react';
 import { Badge } from './ui/badge';
 import { Masjid } from '@/hooks/useMasjidData';
 
@@ -78,7 +77,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
                   variant="outline" 
                   className="text-xs border-2 bg-amber-100 text-amber-900 border-amber-300 font-semibold"
                 >
-                  <Mosque className="w-3 h-3 mr-1" />
+                  <Calendar className="w-3 h-3 mr-1" />
                   Jumuah {masjid.jumuahTime}
                 </Badge>
               )}

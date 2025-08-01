@@ -1,9 +1,8 @@
-
 import { PrayerAccordion } from './PrayerAccordion';
 import { MasjidCard } from './MasjidCard';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { X, Mosque } from 'lucide-react';
+import { X, Calendar } from 'lucide-react';
 import { Masjid } from '@/hooks/useMasjidData';
 import { useEffect, useRef, useState } from 'react';
 
@@ -89,7 +88,7 @@ export const FilterTab = ({
                 className="w-4 h-4 text-amber-600 bg-white/10 border-white/20 rounded focus:ring-amber-500"
               />
               <div className="flex items-center gap-2">
-                <Mosque className="w-4 h-4 text-amber-600" />
+                <Calendar className="w-4 h-4 text-amber-600" />
                 <span className="text-sm font-medium text-slate-800">Show Jumuah Only</span>
               </div>
             </label>
@@ -128,7 +127,7 @@ export const FilterTab = ({
           ) : showJumuahOnly ? (
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
               <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-                <Mosque className="w-5 h-5 text-amber-600" />
+                <Calendar className="w-5 h-5 text-amber-600" />
                 Masjids with Jumuah
               </h3>
               <p className="text-slate-600">
