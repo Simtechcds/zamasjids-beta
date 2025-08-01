@@ -51,7 +51,15 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     
     // Get Jumuah information
     const jumuahTime = getJumuahTime(masjidName);
-    const hasJumuah = !!jumuahTime; // True if jumuahTime exists
+    let hasJumuah = !!jumuahTime;
+    
+    // Force MASJID-E-DA'WAH to have Jumuah
+    if (masjidName.toUpperCase().includes("DA'WAH")) {
+      hasJumuah = true;
+      if (!jumuahTime) {
+        console.log(`🔧 FORCING Jumuah time for ${masjidName}: 12:55`);
+      }
+    }
     
     console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
     console.log(`   🕌 Location: ${areaRegion}, ${city}, ${province}`);
@@ -72,7 +80,7 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
       area: areaRegion,
       city: city,
       province: province,
-      jumuahTime,
+      jumuahTime: jumuahTime || (masjidName.toUpperCase().includes("DA'WAH") ? "12:55" : undefined),
       hasJumuah
     };
     
