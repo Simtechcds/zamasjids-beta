@@ -12,7 +12,8 @@ const TIME_RESTRICTIONS = {
   fajr: { hours: ['04', '05', '06'] },
   dhuhr: { hours: ['12', '13'] },
   asr: { hours: ['16', '17'] },
-  isha: { hours: ['18', '19', '20'] }
+  isha: { hours: ['18', '19', '20'] },
+  jumuah: { hours: ['12', '13', '14'] }
 };
 
 const generateMinutes = () => {
