@@ -51,7 +51,7 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     
     // Get Jumuah information
     const jumuahTime = getJumuahTime(masjidName);
-    const hasJumuah = hasJumuahData(masjidName);
+    const hasJumuah = !!jumuahTime; // True if jumuahTime exists
     
     console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
     console.log(`   🕌 Location: ${areaRegion}, ${city}, ${province}`);
