@@ -57,7 +57,22 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
   };
 
   return (
-    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg">
+    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
+      {/* Corner Ribbon for Jumuah */}
+      {masjid.hasJumuah && (
+        <div className="absolute -top-1 -right-1 z-10">
+          <div 
+            className="bg-[#415A77] text-white px-8 py-1.5 text-xs font-bold transform rotate-45 translate-x-6 translate-y-3 shadow-md"
+            style={{ transformOrigin: 'center' }}
+          >
+            <div className="flex items-center gap-1 transform -rotate-45">
+              <Calendar className="w-3 h-3" />
+              <span>Jumuah {masjid.jumuahTime}</span>
+            </div>
+          </div>
+        </div>
+      )}
+      
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-start gap-2 flex-1">
@@ -76,16 +91,6 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
               >
                 {masjid.province} Province
               </Badge>
-              {/* Jumuah Badge */}
-              {masjid.hasJumuah && (
-                <Badge 
-                  variant="outline" 
-                  className="text-xs border-2 bg-[#415A77]/10 text-[#415A77] border-[#415A77]/30 font-semibold"
-                >
-                  <Calendar className="w-3 h-3 mr-1" />
-                  Jumuah {masjid.jumuahTime}
-                </Badge>
-              )}
             </div>
           </div>
         </div>
