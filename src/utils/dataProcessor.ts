@@ -55,14 +55,10 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     
     console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
     console.log(`   🕌 Location: ${areaRegion}, ${city}, ${province}`);
-    console.log(`   🕐 Prayer Times:`);
-    console.log(`      Fajr: "${fajrTime}"`);
-    console.log(`      Dhuhr: "${dhuhrTime}"`);
-    console.log(`      Asr: "${asrTime}"`);
-    console.log(`      Esha: "${eshaTime}"`);
-    console.log(`   🕌 Jumuah: ${hasJumuah ? jumuahTime : 'Not available'}`);
+    console.log(`   🕐 Prayer Times: Fajr: "${fajrTime}", Dhuhr: "${dhuhrTime}", Asr: "${asrTime}", Esha: "${eshaTime}"`);
+    console.log(`   🕌 Jumuah: ${hasJumuah ? `YES - ${jumuahTime}` : 'NO'}`);
     
-    return {
+    const processedMasjid = {
       id: index + 1,
       name: masjidName,
       location: `${areaRegion}${areaRegion && city ? ', ' : ''}${city}${(areaRegion || city) && province ? ', ' : ''}${province}`,
@@ -79,6 +75,9 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
       jumuahTime,
       hasJumuah
     };
+    
+    console.log(`   ✅ FINAL PROCESSED:`, processedMasjid);
+    return processedMasjid;
   });
   
   console.log(`🎯 FINAL RESULT: ${processedData.length} processed masjids ready for display`);
