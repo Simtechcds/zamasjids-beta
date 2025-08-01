@@ -89,6 +89,33 @@ export const salaahData = {
     upcoming: { name: "Dhuhr", time: "12:20 PM", countdown: "02:12:15" },
     sehri: { time: "04:38 AM", countdown: "18:30:20" },
     iftar: { time: "06:18 PM", countdown: "06:10:35" }
+  },
+  katete: {
+    name: "Katete",
+    date: "Sunday, July 6, 2025",
+    hijri: "12 Dhul Qadah, 1446",
+    times: ["04:48 AM", "06:03 AM", "11:58 AM", "03:03 PM", "03:33 PM", "05:53 PM", "07:08 PM"],
+    upcoming: { name: "Fajr", time: "04:48 AM", countdown: "18:40:15" },
+    sehri: { time: "04:18 AM", countdown: "18:10:30" },
+    iftar: { time: "05:53 PM", countdown: "05:45:20" }
+  },
+  mansa: {
+    name: "Mansa",
+    date: "Sunday, July 6, 2025",
+    hijri: "12 Dhul Qadah, 1446",
+    times: ["04:52 AM", "06:07 AM", "12:02 PM", "03:07 PM", "03:37 PM", "05:57 PM", "07:12 PM"],
+    upcoming: { name: "Sunrise", time: "06:07 AM", countdown: "20:00:30" },
+    sehri: { time: "04:22 AM", countdown: "18:14:45" },
+    iftar: { time: "05:57 PM", countdown: "05:49:35" }
+  },
+  mpika: {
+    name: "Mpika",
+    date: "Sunday, July 6, 2025",
+    hijri: "12 Dhul Qadah, 1446",
+    times: ["04:54 AM", "06:09 AM", "12:04 PM", "03:09 PM", "03:39 PM", "05:59 PM", "07:14 PM"],
+    upcoming: { name: "Asr (S)", time: "03:09 PM", countdown: "03:01:25" },
+    sehri: { time: "04:24 AM", countdown: "18:16:50" },
+    iftar: { time: "05:59 PM", countdown: "05:51:40" }
   }
 };
 

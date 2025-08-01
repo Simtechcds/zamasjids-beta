@@ -27,9 +27,9 @@ export const LocationButtons = ({
 
   return (
     <div className="container mx-auto px-4 py-8">
-      {/* Desktop - Show all visible locations */}
+      {/* Desktop - Show all visible locations in two rows */}
       <div 
-        className="hidden lg:grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 justify-center"
+        className="hidden lg:grid grid-cols-6 xl:grid-cols-7 gap-4 justify-center max-w-6xl mx-auto"
         onDoubleClick={onRegionsDoubleClick}
       >
         {allVisibleLocations.map((location) => (
@@ -48,9 +48,9 @@ export const LocationButtons = ({
         ))}
       </div>
 
-      {/* Mobile/Tablet - Updated with amber hover and active effects */}
+      {/* Mobile/Tablet - Show in rows of 3 */}
       <div 
-        className="lg:hidden grid grid-cols-3 gap-4 justify-center"
+        className="lg:hidden grid grid-cols-3 gap-3 justify-center max-w-lg mx-auto"
         onDoubleClick={onRegionsDoubleClick}
       >
         {otherLocations.map((location) => (
