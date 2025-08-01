@@ -60,15 +60,16 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
       {/* Corner Ribbon for Jumuah */}
       {masjid.hasJumuah && (
-        <div className="absolute -top-1 -right-1 z-10">
-          <div 
-            className="bg-[#415A77] text-white px-8 py-1.5 text-xs font-bold transform rotate-45 translate-x-6 translate-y-3 shadow-md"
-            style={{ transformOrigin: 'center' }}
-          >
-            <div className="flex items-center gap-1 transform -rotate-45">
-              <Calendar className="w-3 h-3" />
-              <span>Jumuah {masjid.jumuahTime}</span>
+        <div className="absolute top-0 right-0 z-10">
+          <div className="relative">
+            <div className="bg-[#415A77] text-white px-6 py-2 text-xs font-bold shadow-lg transform rotate-45 translate-x-4 -translate-y-1">
+              <div className="flex items-center gap-1 transform -rotate-45 whitespace-nowrap">
+                <Calendar className="w-3 h-3" />
+                <span>Jumuah {masjid.jumuahTime}</span>
+              </div>
             </div>
+            {/* Ribbon fold effect */}
+            <div className="absolute top-0 right-0 w-0 h-0 border-l-[20px] border-l-[#2d4356] border-t-[20px] border-t-transparent transform rotate-45 translate-x-4 -translate-y-1"></div>
           </div>
         </div>
       )}
