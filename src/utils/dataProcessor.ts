@@ -1,5 +1,6 @@
 
 import type { MasjidData, ProcessedMasjid } from '@/types/masjidTypes';
+import { getJumuahTime, hasJumuahData } from '@/services/jumuahDataService';
 
 export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
   console.log(`🔄 Processing ${rawData.length} masjids...`);
@@ -40,6 +41,10 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     const asrTime = masjid.Asr || "15:00";
     const eshaTime = masjid.Esha || masjid.Isha || "19:00";
     
+    // Get Jumuah information
+    const jumuahTime = getJumuahTime(masjidName);
+    const hasJumuah = hasJumuahData(masjidName);
+    
     console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
     console.log(`   🕌 Location: ${areaRegion}, ${city}, ${province}`);
     console.log(`   🕐 Prayer Times:`);
@@ -47,6 +52,7 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     console.log(`      Dhuhr: "${dhuhrTime}"`);
     console.log(`      Asr: "${asrTime}"`);
     console.log(`      Esha: "${eshaTime}"`);
+    console.log(`   🕌 Jumuah: ${hasJumuah ? jumuahTime : 'Not available'}`);
     
     return {
       id: index + 1,
@@ -61,7 +67,9 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
       isFavorite: false,
       area: areaRegion,
       city: city,
-      province: province
+      province: province,
+      jumuahTime,
+      hasJumuah
     };
   });
   

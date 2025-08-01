@@ -9,6 +9,7 @@ export interface MasjidData {
   "Area / Region": string;
   "City ": string; // Note: API returns "City " with trailing space
   Province: string;
+  Jumuah?: string; // Optional Jumuah time
   // Allow for any additional fields from API
   [key: string]: any;
 }
@@ -37,4 +38,6 @@ export interface ProcessedMasjid {
   area: string;
   city: string;
   province: string;
+  jumuahTime?: string;
+  hasJumuah: boolean;
 }

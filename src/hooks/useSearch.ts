@@ -18,12 +18,13 @@ export const useSearch = (masjids: Masjid[]) => {
         masjid.area,
         masjid.city,
         masjid.province,
-        masjid.location
+        masjid.location,
+        masjid.jumuahTime // Include Jumuah time in search
       ];
 
       return searchableFields.some(field => 
         field && field.toLowerCase().includes(query)
-      );
+      ) || (query.includes('jumuah') && masjid.hasJumuah); // Search for "jumuah" keyword
     });
   }, [masjids, searchQuery]);
 

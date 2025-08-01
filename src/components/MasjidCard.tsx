@@ -1,5 +1,5 @@
 
-import { MapPin, Star } from 'lucide-react';
+import { MapPin, Star, Mosque } from 'lucide-react';
 import { Badge } from './ui/badge';
 import { Masjid } from '@/hooks/useMasjidData';
 
@@ -65,12 +65,24 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
             <p className="text-sm text-slate-600 leading-tight mb-2">
               {masjid.area && `${masjid.area}, `}{masjid.city}
             </p>
-            <Badge 
-              variant="outline" 
-              className={`text-xs border-2 ${getProvinceBadgeStyle(masjid.province)}`}
-            >
-              {masjid.province} Province
-            </Badge>
+            <div className="flex items-center gap-2 mb-2">
+              <Badge 
+                variant="outline" 
+                className={`text-xs border-2 ${getProvinceBadgeStyle(masjid.province)}`}
+              >
+                {masjid.province} Province
+              </Badge>
+              {/* Jumuah Badge */}
+              {masjid.hasJumuah && (
+                <Badge 
+                  variant="outline" 
+                  className="text-xs border-2 bg-amber-100 text-amber-900 border-amber-300 font-semibold"
+                >
+                  <Mosque className="w-3 h-3 mr-1" />
+                  Jumuah {masjid.jumuahTime}
+                </Badge>
+              )}
+            </div>
           </div>
         </div>
         <button
