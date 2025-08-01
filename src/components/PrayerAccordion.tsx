@@ -47,18 +47,36 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
       bgColor: 'bg-[#4B4155]/10', 
       borderColor: 'border-[#6A5C74]/30',
       hoverColor: 'hover:bg-[#4B4155]/20'
+    },
+    { 
+      name: 'jumuah', 
+      label: 'Jumuah', 
+      color: 'from-[#415A77] to-[#5A7A9B]', 
+      bgColor: 'bg-[#415A77]/10', 
+      borderColor: 'border-[#5A7A9B]/30',
+      hoverColor: 'hover:bg-[#415A77]/20'
     }
   ];
 
   // Generate unique times for each prayer from actual masjid data
   const getAvailableTimes = (prayerName: string) => {
     const times = new Set<string>();
-    masjids.forEach(masjid => {
-      const time = masjid.prayerTimes[prayerName as keyof typeof masjid.prayerTimes];
-      if (time) {
-        times.add(time);
-      }
-    });
+    if (prayerName === 'jumuah') {
+      // For Jumuah, get times from jumuahTime field
+      masjids.forEach(masjid => {
+        if (masjid.jumuahTime) {
+          times.add(masjid.jumuahTime);
+        }
+      });
+    } else {
+      // For regular prayers, get times from prayerTimes object
+      masjids.forEach(masjid => {
+        const time = masjid.prayerTimes[prayerName as keyof typeof masjid.prayerTimes];
+        if (time) {
+          times.add(time);
+        }
+      });
+    }
     return Array.from(times).sort();
   };
 
@@ -136,13 +154,15 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
                             : prayer.name === 'fajr' ? '#566E52'
                             : prayer.name === 'dhuhr' ? '#B2A377'
                             : prayer.name === 'asr' ? '#A77A6C'
-                            : '#6A5C74',
+                            : prayer.name === 'isha' ? '#6A5C74'
+                            : '#5A7A9B',
                           backgroundColor: selectedPrayer === prayer.name && selectedTime === time
                             ? undefined
                             : prayer.name === 'fajr' ? '#566E52' + '20'
                             : prayer.name === 'dhuhr' ? '#B2A377' + '20'
                             : prayer.name === 'asr' ? '#A77A6C' + '20'
-                            : '#6A5C74' + '20'
+                            : prayer.name === 'isha' ? '#6A5C74' + '20'
+                            : '#5A7A9B' + '20'
                         }}
                       >
                         {time}

@@ -30,6 +30,11 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
       gradient: 'from-[#3A2F3F]/80 to-[#4B4155]/80', 
       muted: 'from-[#3A2F3F]/80 to-[#4B4155]/80',
       text: 'text-white'
+    },
+    jumuah: { 
+      gradient: 'from-[#415A77]/80 to-[#5A7A9B]/80', 
+      muted: 'from-[#415A77]/80 to-[#5A7A9B]/80',
+      text: 'text-white'
     }
   };
 
@@ -75,7 +80,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
               {masjid.hasJumuah && (
                 <Badge 
                   variant="outline" 
-                  className="text-xs border-2 bg-amber-100 text-amber-900 border-amber-300 font-semibold"
+                  className="text-xs border-2 bg-[#415A77]/10 text-[#415A77] border-[#415A77]/30 font-semibold"
                 >
                   <Calendar className="w-3 h-3 mr-1" />
                   Jumuah {masjid.jumuahTime}

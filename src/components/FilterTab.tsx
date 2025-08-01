@@ -28,10 +28,9 @@ export const FilterTab = ({
   onTimeBlockSelect
 }: FilterTabProps) => {
   const resultsRef = useRef<HTMLDivElement>(null);
-  const [showJumuahOnly, setShowJumuahOnly] = useState(false);
 
-  // Apply Jumuah filter
-  const filteredMasjids = showJumuahOnly 
+  // For Jumuah filter, show only masjids with Jumuah times
+  const filteredMasjids = selectedPrayer === 'jumuah' 
     ? masjids.filter(masjid => masjid.hasJumuah)
     : masjids;
 
@@ -52,11 +51,10 @@ export const FilterTab = ({
     }
   }, [selectedPrayer, selectedTime]);
 
-  const hasAnyFilters = selectedPrayer || selectedTime || showJumuahOnly;
+  const hasAnyFilters = selectedPrayer || selectedTime;
 
   const handleClearAllFilters = () => {
     onClearFilter();
-    setShowJumuahOnly(false);
   };
 
   return (
@@ -78,26 +76,6 @@ export const FilterTab = ({
             )}
           </div>
 
-          {/* Jumuah Filter Toggle */}
-          <div className="mb-4 p-3 bg-white/5 rounded-lg border border-white/10">
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={showJumuahOnly}
-                onChange={(e) => setShowJumuahOnly(e.target.checked)}
-                className="w-4 h-4 text-amber-600 bg-white/10 border-white/20 rounded focus:ring-amber-500"
-              />
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-amber-600" />
-                <span className="text-sm font-medium text-slate-800">Show Jumuah Only</span>
-              </div>
-            </label>
-            {showJumuahOnly && (
-              <Badge variant="outline" className="mt-2 text-xs bg-amber-100 text-amber-900 border-amber-300">
-                {allMasjids.filter(m => m.hasJumuah).length} masjids have Jumuah
-              </Badge>
-            )}
-          </div>
           
           <PrayerAccordion 
             masjids={allMasjids}
@@ -116,37 +94,28 @@ export const FilterTab = ({
         <div className="mb-4 md:mb-6">
           {selectedPrayer && selectedTime ? (
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
-              <h3 className="text-lg font-semibold text-slate-800 capitalize">
+              <h3 className="text-lg font-semibold text-slate-800 capitalize flex items-center gap-2">
+                {selectedPrayer === 'jumuah' && <Calendar className="w-5 h-5 text-[#415A77]" />}
                 {selectedPrayer} Prayer at {selectedTime}
               </h3>
               <p className="text-slate-600">
                 Showing {filteredMasjids.length} masjid{filteredMasjids.length !== 1 ? 's' : ''}
-                {showJumuahOnly && ' with Jumuah'}
-              </p>
-            </div>
-          ) : showJumuahOnly ? (
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
-              <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-amber-600" />
-                Masjids with Jumuah
-              </h3>
-              <p className="text-slate-600">
-                Showing {filteredMasjids.length} masjid{filteredMasjids.length !== 1 ? 's' : ''} that have Jumuah prayers
+                {selectedPrayer === 'jumuah' && ' with Jumuah'}
               </p>
             </div>
           ) : (
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
               <h3 className="text-lg font-semibold text-slate-800">
-                Select a prayer time or filter option
+                Select a prayer time
               </h3>
               <p className="text-slate-600">
-                Choose from the prayer options on the left or filter by Jumuah
+                Choose from the prayer options on the left
               </p>
             </div>
           )}
         </div>
 
-        {(selectedPrayer && selectedTime) || showJumuahOnly ? (
+        {selectedPrayer && selectedTime ? (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 md:gap-6">
             {filteredMasjids.map((masjid) => (
               <MasjidCard 
@@ -161,7 +130,7 @@ export const FilterTab = ({
         ) : (
           <div className="text-center py-8 md:py-12">
             <p className="text-slate-500 text-lg">
-              Select a prayer and time to see matching masjids, or filter by Jumuah
+              Select a prayer and time to see matching masjids
             </p>
           </div>
         )}
