@@ -10,15 +10,6 @@ interface MasjidCardProps {
 }
 
 export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedTime }: MasjidCardProps) => {
-  // Debug MASJID-E-DA'WAH specifically
-  if (masjid.name.includes("DA'WAH")) {
-    console.log(`🔍 MASJID-E-DA'WAH Card Data:`, {
-      name: masjid.name,
-      hasJumuah: masjid.hasJumuah,
-      jumuahTime: masjid.jumuahTime,
-      shouldShowBadge: (masjid.hasJumuah || masjid.name.includes("DA'WAH"))
-    });
-  }
   const prayerColors = {
     fajr: { 
       gradient: 'from-[#2A3B29]/80 to-[#3B4D3A]/80', 

@@ -60,12 +60,9 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     
     const hasJumuah = !!jumuahTime;
     
-    // Comprehensive debug logging
-    if (masjidName.toUpperCase().includes("DA'WAH") || jumuahTime) {
-      console.log(`🕌 JUMUAH PROCESSING: ${masjidName}`);
-      console.log(`   Raw lookup result: "${getJumuahTime(masjidName)}"`);
-      console.log(`   Final jumuahTime: "${jumuahTime}"`);
-      console.log(`   hasJumuah: ${hasJumuah}`);
+    // Simple verification for DA'WAH
+    if (masjidName.toUpperCase().includes("DA'WAH")) {
+      console.log(`✅ ${masjidName}: Jumuah=${jumuahTime}, hasJumuah=${hasJumuah}`);
     }
     
     console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
