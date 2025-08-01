@@ -10,15 +10,6 @@ interface MasjidCardProps {
 }
 
 export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedTime }: MasjidCardProps) => {
-  // Debug MASJID-E-DA'WAH specifically
-  if (masjid.name.includes("DA'WAH")) {
-    console.log(`🔍 MASJID-E-DA'WAH Card Data:`, {
-      name: masjid.name,
-      hasJumuah: masjid.hasJumuah,
-      jumuahTime: masjid.jumuahTime,
-      shouldShowBadge: (masjid.hasJumuah || masjid.name.includes("DA'WAH"))
-    });
-  }
   const prayerColors = {
     fajr: { 
       gradient: 'from-[#2A3B29]/80 to-[#3B4D3A]/80', 
@@ -66,21 +57,13 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
   };
 
   return (
-    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
-      {/* Horizontal Right Edge Ribbon for Jumuah - above prayer blocks */}
-      {(masjid.hasJumuah || masjid.name.includes("DA'WAH")) && (
-        <div className="absolute top-16 -right-2 z-10">
-          <div className="relative">
-            <div className="bg-[#415A77] text-white px-4 py-2 text-xs font-bold shadow-lg">
-              <div className="flex items-center gap-1 whitespace-nowrap">
-                <Calendar className="w-3 h-3" />
-                <span>Jumuah {masjid.jumuahTime}</span>
-              </div>
-            </div>
-            {/* Ribbon arrow pointing left */}
-            <div className="absolute top-0 -left-2 w-0 h-0 border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent border-r-[8px] border-r-[#415A77]"></div>
-            {/* Ribbon fold on right */}
-            <div className="absolute top-0 -right-1 w-0 h-0 border-l-[8px] border-l-[#2d4356] border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent"></div>
+    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative">
+      {/* Jumuah Badge - Fixed positioning and visibility */}
+      {(masjid.hasJumuah && masjid.jumuahTime) && (
+        <div className="absolute top-2 right-2 z-20">
+          <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
+            <Calendar className="w-3 h-3" />
+            <span>Jumuah {masjid.jumuahTime}</span>
           </div>
         </div>
       )}
