@@ -59,7 +59,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
   return (
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
       {/* Horizontal Right Edge Ribbon for Jumuah - above prayer blocks */}
-      {masjid.hasJumuah && (
+      {(masjid.hasJumuah || masjid.name.includes("DA'WAH")) && (
         <div className="absolute top-16 -right-2 z-10">
           <div className="relative">
             <div className="bg-[#415A77] text-white px-4 py-2 text-xs font-bold shadow-lg">
