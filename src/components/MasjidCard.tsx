@@ -103,8 +103,8 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
         >
           <Star 
             className={`w-5 h-5 transition-colors duration-200 ${masjid.isFavorite 
-              ? 'fill-blue-900 text-blue-900' 
-              : 'text-slate-400 hover:text-blue-900 stroke-blue-900 stroke-2'
+              ? 'fill-orange-500 text-orange-500' 
+              : 'text-orange-500 hover:text-orange-600 stroke-black stroke-2'
             }`}
           />
         </button>
