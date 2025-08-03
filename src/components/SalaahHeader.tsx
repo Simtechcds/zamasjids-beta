@@ -2,6 +2,8 @@
 import { PrayerTimesGrid } from './PrayerTimesGrid';
 import { CountdownBlocks } from './CountdownBlocks';
 import { useIslamicDate } from '@/hooks/useIslamicDate';
+import { useNavigate } from 'react-router-dom';
+import { Button } from './ui/button';
 
 interface SalaahHeaderProps {
   currentData: any;
@@ -25,6 +27,7 @@ export const SalaahHeader = ({
   onTimeBlockClick
 }: SalaahHeaderProps) => {
   const { islamicDate } = useIslamicDate();
+  const navigate = useNavigate();
 
   return (
     <header 
@@ -68,6 +71,16 @@ export const SalaahHeader = ({
           backgroundImage={backgroundImage} 
           imageOpacity={imageOpacity} 
         />
+        
+        {/* Masjid Times Button */}
+        <div className="mt-8 text-center">
+          <Button 
+            onClick={() => navigate('/welcome')}
+            className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-4 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+          >
+            MASJID TIMES
+          </Button>
+        </div>
       </div>
     </header>
   );

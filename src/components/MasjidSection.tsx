@@ -1,6 +1,5 @@
 
 import { useState, useRef } from 'react';
-import { WelcomeHeader } from './WelcomeHeader';
 import { SearchBar } from './SearchBar';
 import { MasjidTabs } from './MasjidTabs';
 import { MasjidContent } from './MasjidContent';
@@ -84,10 +83,8 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlo
       />
 
       <div className="container mx-auto px-4 py-16 relative z-20">
-        <WelcomeHeader />
-        
         {/* Search Bar */}
-        <div className="mt-8 mb-8">
+        <div className="mb-8">
           <SearchBar onSearch={handleSearch} />
         </div>
         
