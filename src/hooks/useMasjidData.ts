@@ -19,6 +19,8 @@ export interface Masjid {
   province: string;
   jumuahTime?: string;
   hasJumuah: boolean;
+  mapsUrl?: string;
+  isLiveJumuah?: boolean;
 }
 
 export const useMasjidData = () => {

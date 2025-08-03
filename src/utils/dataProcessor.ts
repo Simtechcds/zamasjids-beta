@@ -1,6 +1,6 @@
 
 import type { MasjidData, ProcessedMasjid } from '@/types/masjidTypes';
-import { getJumuahTime, hasJumuahData } from '@/services/jumuahDataService';
+import { getLiveJumuahTime } from '@/services/livePrayerService';
 
 export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
   console.log(`🔄 Processing ${rawData.length} masjids...`);
@@ -49,24 +49,20 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     const asrTime = masjid.Asr || "15:00";
     const eshaTime = masjid.Esha || masjid.Isha || "19:00";
     
-    // Get Jumuah information - ensure data consistency
-    let jumuahTime = getJumuahTime(masjidName);
-    
-    // Enhanced fallback logic for MASJID-E-DA'WAH and similar cases
-    if (!jumuahTime && masjidName.toUpperCase().includes("DA'WAH")) {
-      jumuahTime = "13:10"; // Direct fallback
-      console.log(`🔧 Applied fallback Jumuah time for ${masjidName}: ${jumuahTime}`);
-    }
-    
+    // Get Jumuah information using live data service
+    const { time: jumuahTime, isLive: isLiveJumuah } = getLiveJumuahTime(masjid);
     const hasJumuah = !!jumuahTime;
+    
+    // Get Google Maps URL from API data
+    const mapsUrl = masjid["Google Maps URL"] || "";
     
     // Enhanced verification for DA'WAH - detailed logging
     if (masjidName.toUpperCase().includes("DA'WAH")) {
       console.log(`🔍 DETAILED DA'WAH DEBUG for ${masjidName}:`);
-      console.log(`   jumuahTime from service: ${getJumuahTime(masjidName)}`);
-      console.log(`   final jumuahTime: ${jumuahTime}`);
+      console.log(`   jumuahTime: ${jumuahTime}`);
+      console.log(`   isLiveJumuah: ${isLiveJumuah}`);
       console.log(`   hasJumuah: ${hasJumuah}`);
-      console.log(`   will show badge: ${hasJumuah && jumuahTime}`);
+      console.log(`   mapsUrl: ${mapsUrl}`);
     }
     
     console.log(`📋 PROCESSING MASJID ${index + 1}: ${masjidName}`);
@@ -88,8 +84,10 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
       area: areaRegion,
       city: city,
       province: province,
-      jumuahTime: jumuahTime, // Now guaranteed to be set correctly above
-      hasJumuah
+      jumuahTime: jumuahTime,
+      hasJumuah,
+      mapsUrl: mapsUrl,
+      isLiveJumuah
     };
     
     console.log(`   ✅ FINAL PROCESSED:`, processedMasjid);

@@ -1,7 +1,7 @@
 
 import type { MasjidData } from '@/types/masjidTypes';
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbzHADXziTP-IILpzOjLotFIUGO2ItZBdK2GMgmLylfIfwXmLxOtpaXvd3gwuKCS_vkC/exec';
+const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AehSKLjMnIuYtFEndO5vZAq7fG7VgQVHB-1QoLTIAVtknOin52Ymtap-dNUq9hU54rbZsIJwaWjAEshmTn_ItM4Z9WyRjeSbKmGB7Zow2jQTVhxgro_91ZRioXNC7KJqbl9Xf3GEfRvzxoA1qlSnsNU8dzP9RjUF3Z-NEFwgF7PhHUrTS9d_savXciQlOfKUjHDI7hcfhYNQv7qsL6c1SWrrqbMayC6jd8UgLT0nexawkiPXxkv921izOn1NqFoldC_PAUE6ZZIkuXkEiV8AkZv-pWeS1GKPqA&lib=MDmvRHwMQ6DaHSnYOzm5osSneZtqWYxrW';
 const CACHE_KEY = 'masjid_data_cache';
 const CACHE_TIMESTAMP_KEY = 'masjid_data_timestamp';
 const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds

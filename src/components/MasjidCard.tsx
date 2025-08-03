@@ -1,6 +1,8 @@
-import { MapPin, Star, Calendar } from 'lucide-react';
+import { MapPin, Star, Calendar, Navigation } from 'lucide-react';
 import { Badge } from './ui/badge';
+import { Button } from './ui/button';
 import { Masjid } from '@/hooks/useMasjidData';
+import { openDirections, hasLocationData } from '@/services/locationService';
 
 interface MasjidCardProps {
   masjid: Masjid;
@@ -58,20 +60,29 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
 
   return (
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
-      {/* Horizontal Right Edge Ribbon for Jumuah - simplified logic */}
+      {/* Horizontal Right Edge Ribbon for Jumuah with LIVE indicator */}
       {masjid.hasJumuah && masjid.jumuahTime && (
         <div className="absolute top-16 -right-2 z-10">
           <div className="relative">
-            <div className="bg-[#415A77] text-white px-4 py-2 text-xs font-bold shadow-lg">
+            <div className={`text-white px-4 py-2 text-xs font-bold shadow-lg ${
+              masjid.isLiveJumuah ? 'bg-green-600' : 'bg-[#415A77]'
+            }`}>
               <div className="flex items-center gap-1 whitespace-nowrap">
                 <Calendar className="w-3 h-3" />
-                <span>Jumuah {masjid.jumuahTime}</span>
+                <span>
+                  {masjid.isLiveJumuah && <span className="text-green-200 mr-1">LIVE</span>}
+                  Jumuah {masjid.jumuahTime}
+                </span>
               </div>
             </div>
             {/* Ribbon arrow pointing left */}
-            <div className="absolute top-0 -left-2 w-0 h-0 border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent border-r-[8px] border-r-[#415A77]"></div>
+            <div className={`absolute top-0 -left-2 w-0 h-0 border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent border-r-[8px] ${
+              masjid.isLiveJumuah ? 'border-r-green-600' : 'border-r-[#415A77]'
+            }`}></div>
             {/* Ribbon fold on right */}
-            <div className="absolute top-0 -right-1 w-0 h-0 border-l-[8px] border-l-[#2d4356] border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent"></div>
+            <div className={`absolute top-0 -right-1 w-0 h-0 border-l-[8px] border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent ${
+              masjid.isLiveJumuah ? 'border-l-green-800' : 'border-l-[#2d4356]'
+            }`}></div>
           </div>
         </div>
       )}
@@ -111,7 +122,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
       </div>
 
       {/* Prayer Times Grid */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 mb-4">
         {Object.entries(masjid.prayerTimes).map(([prayer, time]) => {
           const isSelected = selectedPrayer === prayer && selectedTime === time;
           const colors = prayerColors[prayer as keyof typeof prayerColors];
@@ -137,6 +148,19 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
           );
         })}
       </div>
+
+      {/* Get Directions Button */}
+      {hasLocationData(masjid.mapsUrl, masjid.name) && (
+        <Button
+          onClick={() => openDirections(masjid.mapsUrl, masjid.name, masjid.area, masjid.city, masjid.province)}
+          variant="outline"
+          size="sm"
+          className="w-full bg-white/10 border-white/20 text-slate-700 hover:bg-white/20 hover:text-slate-800 transition-all duration-200"
+        >
+          <Navigation className="w-4 h-4 mr-2" />
+          Get Directions
+        </Button>
+      )}
     </div>
   );
 };
