@@ -31,20 +31,20 @@ export const SearchBar = ({
     <div className={`w-full max-w-2xl mx-auto ${className}`}>
       <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-2 shadow-lg">
         <div className="relative flex items-center">
-          <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-600 w-5 h-5" />
+          <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white w-5 h-5" />
           <Input
             type="text"
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder={placeholder}
-            className="pl-12 pr-12 py-3 bg-transparent border-none text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-0 text-base"
+            className="pl-12 pr-12 py-3 bg-transparent border-none text-white placeholder:text-white/70 focus:outline-none focus:ring-0 text-base"
           />
           {query && (
             <Button
               onClick={handleClear}
               variant="ghost"
               size="sm"
-              className="absolute right-2 p-2 hover:bg-white/20 text-slate-600 hover:text-slate-800"
+              className="absolute right-2 p-2 hover:bg-white/20 text-white hover:text-white"
             >
               <X className="w-4 h-4" />
             </Button>
@@ -54,8 +54,8 @@ export const SearchBar = ({
       
       {query && (
         <div className="mt-2 text-center">
-          <span className="text-sm text-slate-600 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-1">
-            Searching for: <span className="font-medium text-slate-800">"{query}"</span>
+          <span className="text-sm text-white bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-1">
+            Searching for: <span className="font-medium text-white">"{query}"</span>
           </span>
         </div>
       )}

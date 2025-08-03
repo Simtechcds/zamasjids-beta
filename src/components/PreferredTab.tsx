@@ -36,15 +36,15 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
           <Star className="w-16 h-16 text-red-700 stroke-black stroke-2" />
         </div>
         
-        <h3 className="text-2xl font-bold text-slate-800 mb-3">
+        <h3 className="text-2xl font-bold text-white mb-3">
           No Preferred Masjids Yet
         </h3>
         
-        <p className="text-slate-600 mb-2 max-w-md">
+        <p className="text-white/80 mb-2 max-w-md">
           Start building your personal masjid collection by favoriting the ones you visit regularly
         </p>
         
-        <p className="text-slate-500 mb-4 max-w-md">
+        <p className="text-white/70 mb-4 max-w-md">
           Click the star icon on any masjid card to add it to your favorites
         </p>
 
@@ -75,11 +75,11 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                 <Star className="w-5 h-5 text-red-700 fill-current" />
                 Your Preferred Masjids
               </h3>
-              <p className="text-slate-600">
+              <p className="text-white/80">
                 {masjids.length} masjid{masjids.length !== 1 ? 's' : ''} saved in your collection
               </p>
             </div>
@@ -89,7 +89,7 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
                 onClick={handleClearAllFavorites}
                 variant="outline"
                 size="sm"
-                className="text-slate-600 hover:text-red-600 hover:border-red-300 border-white/20"
+                className="text-white hover:text-red-300 hover:border-red-300 border-white/20"
               >
                 <Trash2 className="w-4 h-4 mr-2" />
                 Clear All
