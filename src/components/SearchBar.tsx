@@ -28,23 +28,23 @@ export const SearchBar = ({
   };
 
   return (
-    <div className={`w-full max-w-2xl mx-auto ${className}`}>
-      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-2 shadow-lg">
+    <div className={`w-full max-w-4xl mx-auto ${className}`}>
+      <div className="bg-slate-800/90 backdrop-blur-md border border-slate-700/50 rounded-2xl p-3 shadow-xl">
         <div className="relative flex items-center">
-          <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white w-5 h-5" />
+          <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
           <Input
             type="text"
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder={placeholder}
-            className="pl-12 pr-12 py-3 bg-transparent border-none text-white placeholder:text-white/70 focus:outline-none focus:ring-0 text-base"
+            className="pl-12 pr-12 py-4 bg-transparent border-none text-white placeholder:text-slate-400 focus:outline-none focus:ring-0 text-base"
           />
           {query && (
             <Button
               onClick={handleClear}
               variant="ghost"
               size="sm"
-              className="absolute right-2 p-2 hover:bg-white/20 text-white hover:text-white"
+              className="absolute right-2 p-2 hover:bg-slate-700/50 text-slate-400 hover:text-white rounded-lg"
             >
               <X className="w-4 h-4" />
             </Button>

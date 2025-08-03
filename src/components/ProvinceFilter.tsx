@@ -1,6 +1,7 @@
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Masjid } from '@/hooks/useMasjidData';
+import { Filter } from 'lucide-react';
 
 interface ProvinceFilterProps {
   masjids: Masjid[];
@@ -35,21 +36,29 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
 
   return (
     <div className="w-full max-w-4xl mx-auto mb-6">
-      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-lg">
-        <div className="flex flex-wrap gap-3 items-center justify-center">
-          <span className="text-white/80 text-sm font-medium">Filter by Province:</span>
-          
+      <div className="flex items-center gap-4">
+        {/* Filters Button */}
+        <Button
+          variant="outline"
+          className="bg-slate-700/80 border-slate-600/50 text-slate-300 hover:bg-slate-600/80 hover:text-white px-6 py-3 rounded-2xl font-medium"
+        >
+          <Filter className="w-4 h-4 mr-2" />
+          Filters
+        </Button>
+        
+        {/* Province Filter Pills */}
+        <div className="flex flex-wrap gap-2 flex-1">
           <Button
             onClick={() => onProvinceSelect(null)}
             variant="ghost"
-            className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+            className={`px-4 py-2 rounded-2xl transition-all duration-200 ${
               selectedProvince === null
-                ? 'bg-white/20 text-white border border-white/30'
-                : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10'
+                ? 'bg-slate-600/80 text-white border border-slate-500/50'
+                : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700/60'
             }`}
           >
-            All Provinces
-            <Badge variant="secondary" className="ml-2 bg-white/20 text-white text-xs">
+            All
+            <Badge variant="secondary" className="ml-2 bg-slate-600/50 text-slate-200 text-xs">
               {masjids.length}
             </Badge>
           </Button>
@@ -59,20 +68,16 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
               key={province}
               onClick={() => onProvinceSelect(province)}
               variant="ghost"
-              className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+              className={`px-4 py-2 rounded-2xl transition-all duration-200 ${
                 selectedProvince === province
-                  ? getProvinceColor(province)
-                  : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10'
+                  ? 'bg-slate-600/80 text-white border border-slate-500/50'
+                  : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700/60'
               }`}
             >
               {province}
               <Badge 
                 variant="secondary" 
-                className={`ml-2 text-xs ${
-                  selectedProvince === province 
-                    ? 'bg-white/30 text-white' 
-                    : 'bg-white/20 text-white/80'
-                }`}
+                className="ml-2 bg-slate-600/50 text-slate-200 text-xs"
               >
                 {provinceStats[province]}
               </Badge>
