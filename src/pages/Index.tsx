@@ -4,8 +4,6 @@ import { LocationButtons } from '@/components/LocationButtons';
 import { UnifiedControlPanel } from '@/components/UnifiedControlPanel';
 import { ProTip } from '@/components/ProTip';
 import { AddMasjidTrigger } from '@/components/AddMasjidTrigger';
-import { MasjidSection } from '@/components/MasjidSection';
-import { Footer } from '@/components/Footer';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
 import { BackgroundManager } from '@/components/BackgroundManager';
 
@@ -116,20 +114,6 @@ const Index = () => {
 
       <ProTip />
       <AddMasjidTrigger />
-
-        <div data-masjid-section>
-          <MasjidSection 
-            backgroundImages={backgroundImages} 
-            setBackgroundImages={setBackgroundImages}
-            onTimeBlockClick={(prayer, time) => {
-              // Handle time block selection from masjid section
-              console.log('Time block selected:', prayer, time);
-            }}
-          />
-        </div>
-
-      
-      <Footer />
 
       {showUnifiedPanel && (
         <UnifiedControlPanel
