@@ -37,10 +37,10 @@ export const LocationButtons = ({
             key={location}
             onClick={() => onLocationChange(location)}
             variant="ghost"
-            className={`px-6 py-3 rounded-xl border transition-all duration-300 text-lg font-medium hover:scale-105 backdrop-blur-md hover:shadow-lg ${
+            className={`px-6 py-3 rounded-full border-2 transition-all duration-300 text-lg font-medium hover:scale-105 ${
               location === currentLocation 
-                ? 'bg-white/8 text-slate-800 border-white/20 shadow-lg' 
-                : 'bg-white/5 text-slate-800 border-white/15 hover:bg-white/8 hover:border-white/25'
+                ? 'bg-amber-500/20 text-amber-300 border-amber-400' 
+                : 'bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50'
             }`}
           >
             {salaahData[location].name}
@@ -58,7 +58,7 @@ export const LocationButtons = ({
             key={location}
             onClick={() => onLocationChange(location)}
             variant="ghost"
-            className={`px-4 py-3 rounded-xl border transition-all duration-300 font-medium hover:scale-105 backdrop-blur-md hover:shadow-lg bg-white/5 text-slate-800 border-white/15 hover:bg-white/8 hover:border-white/25 ${
+            className={`px-4 py-3 rounded-full border-2 transition-all duration-300 font-medium hover:scale-105 bg-white/10 text-white border-white/30 hover:bg-amber-500/20 hover:text-amber-300 hover:border-amber-400 active:bg-amber-500/30 active:text-amber-200 active:border-amber-500 ${
               salaahData[location].name === 'Livingstone' 
                 ? 'text-sm md:text-base' // Smaller text for mobile, normal for tablet
                 : 'text-base'
