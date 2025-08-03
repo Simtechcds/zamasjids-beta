@@ -60,29 +60,20 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
 
   return (
     <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
-      {/* Horizontal Right Edge Ribbon for Jumuah with LIVE indicator - positioned lower */}
+      {/* Horizontal Right Edge Ribbon for Jumuah - positioned lower */}
       {masjid.hasJumuah && masjid.jumuahTime && (
         <div className="absolute top-20 -right-2 z-10">
           <div className="relative">
-            <div className={`text-white px-4 py-2 text-xs font-bold shadow-lg ${
-              masjid.isLiveJumuah ? 'bg-green-600' : 'bg-[#415A77]'
-            }`}>
+            <div className="bg-[#415A77] text-white px-4 py-2 text-xs font-bold shadow-lg">
               <div className="flex items-center gap-1 whitespace-nowrap">
                 <Calendar className="w-3 h-3" />
-                <span>
-                  {masjid.isLiveJumuah && <span className="text-green-200 mr-1">LIVE</span>}
-                  Jumuah {masjid.jumuahTime}
-                </span>
+                <span>Jumuah {masjid.jumuahTime}</span>
               </div>
             </div>
             {/* Ribbon arrow pointing left */}
-            <div className={`absolute top-0 -left-2 w-0 h-0 border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent border-r-[8px] ${
-              masjid.isLiveJumuah ? 'border-r-green-600' : 'border-r-[#415A77]'
-            }`}></div>
+            <div className="absolute top-0 -left-2 w-0 h-0 border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent border-r-[8px] border-r-[#415A77]"></div>
             {/* Ribbon fold on right */}
-            <div className={`absolute top-0 -right-1 w-0 h-0 border-l-[8px] border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent ${
-              masjid.isLiveJumuah ? 'border-l-green-800' : 'border-l-[#2d4356]'
-            }`}></div>
+            <div className="absolute top-0 -right-1 w-0 h-0 border-l-[8px] border-t-[16px] border-t-transparent border-b-[16px] border-b-transparent border-l-[#2d4356]"></div>
           </div>
         </div>
       )}
@@ -107,6 +98,14 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
               >
                 {masjid.province} Province
               </Badge>
+              {masjid.isLiveJumuah && (
+                <Badge 
+                  variant="outline" 
+                  className="text-xs border-2 bg-green-100 text-green-900 border-green-200 font-semibold"
+                >
+                  LIVE
+                </Badge>
+              )}
             </div>
           </div>
         </div>
