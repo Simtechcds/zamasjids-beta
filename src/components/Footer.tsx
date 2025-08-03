@@ -10,7 +10,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="bg-gradient-to-r from-slate-900 to-slate-800 border-t border-amber-400/30 py-8 mt-16">
+    <footer className="bg-gradient-to-r from-slate-900 to-slate-800 border-t border-amber-400/30 py-8 mt-16 relative z-30">
       <div className="container mx-auto px-4 text-center space-y-3">
         <Badge 
           variant="outline" 
