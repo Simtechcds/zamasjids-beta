@@ -105,13 +105,6 @@ const Welcome = () => {
           />
         </div>
         
-        {/* Click for Masjid Times Button */}
-        <div className="mt-12 mb-8 text-center">
-          <button className="bg-slate-800/90 hover:bg-slate-700 text-white font-semibold py-3 px-8 rounded-lg border border-white/20 transition-all duration-200 hover:scale-105 shadow-lg">
-            CLICK FOR MASJID TIMES
-          </button>
-        </div>
-        
         {/* Footer */}
         <Footer />
       </div>
