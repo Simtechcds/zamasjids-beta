@@ -13,7 +13,7 @@ export const MasjidTabs = ({ activeTab, onTabChange }: MasjidTabsProps) => {
 
   return (
     <div className="flex justify-center">
-      <div className="bg-slate-800/90 backdrop-blur-md rounded-2xl p-2 border border-white shadow-xl w-full max-w-md sm:max-w-none sm:w-auto overflow-hidden">
+      <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-2 border border-white/20 shadow-xl w-full max-w-md sm:max-w-none sm:w-auto overflow-hidden">
         <div className="flex space-x-2">
           {tabs.map((tab) => (
             <button

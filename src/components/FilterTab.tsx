@@ -79,7 +79,7 @@ export const FilterTab = ({
     <div className="flex flex-col md:flex-row gap-6">
       {/* Left Sidebar - Prayer Accordion */}
       <div className="w-full md:w-80 md:flex-shrink-0">
-        <div className="bg-slate-700/90 backdrop-blur-md border border-white rounded-xl p-4 md:p-6">
+        <div className="bg-white/5 backdrop-blur-xl border border-white/20 rounded-xl p-4 md:p-6">
           <div className="flex items-center justify-between mb-4 md:mb-6">
             <h3 className="text-lg md:text-xl font-bold text-white">Filter by Prayer</h3>
             {hasAnyFilters && (
@@ -111,7 +111,7 @@ export const FilterTab = ({
       <div className="flex-1 min-w-0" ref={resultsRef}>
         <div className="mb-4 md:mb-6">
           {selectedPrayer && selectedTime ? (
-            <div className="bg-slate-700/90 backdrop-blur-md border border-white rounded-xl p-4">
+            <div className="bg-white/5 backdrop-blur-xl border border-white/20 rounded-xl p-4">
               <h3 className="text-lg font-semibold text-white capitalize flex items-center gap-2">
                 {selectedPrayer === 'jumuah' && <Calendar className="w-5 h-5 text-white" />}
                 {selectedPrayer} Prayer at {selectedTime}
@@ -122,7 +122,7 @@ export const FilterTab = ({
               </p>
             </div>
           ) : (
-            <div className="bg-slate-700/90 backdrop-blur-md border border-white rounded-xl p-4">
+            <div className="bg-white/5 backdrop-blur-xl border border-white/20 rounded-xl p-4">
               <h3 className="text-lg font-semibold text-white">
                 Select a prayer time
               </h3>

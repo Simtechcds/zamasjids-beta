@@ -95,7 +95,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
             <h3 className="text-lg font-bold text-slate-800 leading-tight mb-1">
               {masjid.name}
             </h3>
-            <p className="text-sm text-slate-600 leading-tight mb-2">
+            <p className="text-sm text-white leading-tight mb-2">
               {masjid.area && `${masjid.area}, `}{masjid.city}
             </p>
             <div className="flex items-center gap-2 mb-2">

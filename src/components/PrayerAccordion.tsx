@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, ArrowUp } from 'lucide-react';
 import { Button } from './ui/button';
@@ -147,25 +146,18 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
                         className={`
                           px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-100
                           ${selectedPrayer === prayer.name && selectedTime === time
-                            ? `bg-gradient-to-r ${prayer.color} text-white border-current shadow-md`
-                            : `text-slate-700 border-current ${prayer.hoverColor} hover:shadow-sm`
+                            ? `bg-gradient-to-r ${prayer.color} text-white border-white shadow-md`
+                            : `text-white border-white/30 ${prayer.hoverColor} hover:shadow-sm hover:border-white/50`
                           }
                         `}
                         style={{
-                          borderColor: selectedPrayer === prayer.name && selectedTime === time 
-                            ? 'currentColor'
-                            : prayer.name === 'fajr' ? '#566E52'
-                            : prayer.name === 'dhuhr' ? '#B2A377'
-                            : prayer.name === 'asr' ? '#A77A6C'
-                            : prayer.name === 'isha' ? '#6A5C74'
-                            : '#5A7A9B',
                           backgroundColor: selectedPrayer === prayer.name && selectedTime === time
                             ? undefined
-                            : prayer.name === 'fajr' ? '#566E52' + '20'
-                            : prayer.name === 'dhuhr' ? '#B2A377' + '20'
-                            : prayer.name === 'asr' ? '#A77A6C' + '20'
-                            : prayer.name === 'isha' ? '#6A5C74' + '20'
-                            : '#5A7A9B' + '20'
+                            : prayer.name === 'fajr' ? '#566E5280'
+                            : prayer.name === 'dhuhr' ? '#B2A37780'
+                            : prayer.name === 'asr' ? '#A77A6C80'
+                            : prayer.name === 'isha' ? '#6A5C7480'
+                            : '#5A7A9B80'
                         }}
                       >
                         {time}
