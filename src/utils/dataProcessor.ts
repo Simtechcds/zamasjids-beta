@@ -54,7 +54,7 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     
     // Enhanced fallback logic for MASJID-E-DA'WAH and similar cases
     if (!jumuahTime && masjidName.toUpperCase().includes("DA'WAH")) {
-      jumuahTime = "12:55"; // Direct fallback
+      jumuahTime = "13:10"; // Direct fallback
       console.log(`🔧 Applied fallback Jumuah time for ${masjidName}: ${jumuahTime}`);
     }
     
