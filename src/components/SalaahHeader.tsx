@@ -76,9 +76,9 @@ export const SalaahHeader = ({
         <div className="mt-8 text-center">
           <Button 
             onClick={() => navigate('/welcome')}
-            className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-4 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+            className="bg-orange-700 hover:bg-orange-800 text-white font-bold px-8 py-4 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
           >
-            MASJID TIMES
+            CLICK FOR MASJID TIMES
           </Button>
         </div>
       </div>
