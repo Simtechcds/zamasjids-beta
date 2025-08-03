@@ -147,21 +147,12 @@ export const PrayerAccordion = ({ selectedPrayer, selectedTime, onFilterChange, 
                         key={time}
                         onClick={() => handleTimeClick(prayer.name, time)}
                         className={`
-                          px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all duration-100
+                          px-4 py-3 rounded-lg border transition-all duration-200 text-sm font-medium backdrop-blur-md hover:shadow-lg
                           ${selectedPrayer === prayer.name && selectedTime === time
-                            ? `bg-gradient-to-r ${prayer.color} text-white border-white shadow-md`
-                            : `text-white border-white/30 ${prayer.hoverColor} hover:shadow-sm hover:border-white/50`
+                            ? `bg-gradient-to-r ${prayer.color} text-white border-white/30 shadow-md`
+                            : `bg-black/10 text-white border-white/20 hover:bg-black/15 hover:border-white/30`
                           }
                         `}
-                        style={{
-                          backgroundColor: selectedPrayer === prayer.name && selectedTime === time
-                            ? undefined
-                            : prayer.name === 'fajr' ? '#566E5280'
-                            : prayer.name === 'dhuhr' ? '#B2A37780'
-                            : prayer.name === 'asr' ? '#A77A6C80'
-                            : prayer.name === 'isha' ? '#6A5C7480'
-                            : '#5A7A9B80'
-                        }}
                       >
                         {time}
                       </button>
