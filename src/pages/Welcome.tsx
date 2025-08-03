@@ -77,13 +77,20 @@ const Welcome = () => {
         </div>
       </section>
 
-      {/* Masjid Section - moved from Index.tsx */}
+      {/* Masjid Section with search results */}
       <div data-masjid-section>
         <MasjidSection 
           backgroundImages={backgroundImages} 
           setBackgroundImages={setBackgroundImages}
+          masjids={filteredMasjids}
+          allMasjids={masjids}
+          isLoading={isLoading}
+          error={error}
+          toggleFavorite={toggleFavorite as any}
+          isOffline={isOffline}
+          isSearching={isSearching}
+          searchResultCount={resultCount}
           onTimeBlockClick={(prayer, time) => {
-            // Handle time block selection from masjid section
             console.log('Time block selected:', prayer, time);
           }}
         />

@@ -15,11 +15,42 @@ interface MasjidSectionProps {
   backgroundImages: string[];
   setBackgroundImages: (images: string[]) => void;
   onTimeBlockClick?: (prayerName: string, time: string) => void;
+  // Optional props for when search is handled externally
+  masjids?: any[];
+  allMasjids?: any[];
+  isLoading?: boolean;
+  error?: any;
+  toggleFavorite?: (id: string | number) => void;
+  isOffline?: boolean;
+  isSearching?: boolean;
+  searchResultCount?: number;
 }
 
-export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlockClick }: MasjidSectionProps) => {
-  const { masjids, isLoading, error, toggleFavorite, isOffline } = useMasjidData();
-  const { filteredMasjids, handleSearch, isSearching, resultCount } = useSearch(masjids);
+export const MasjidSection = ({ 
+  backgroundImages, 
+  setBackgroundImages, 
+  onTimeBlockClick,
+  masjids: externalMasjids,
+  allMasjids: externalAllMasjids,
+  isLoading: externalIsLoading,
+  error: externalError,
+  toggleFavorite: externalToggleFavorite,
+  isOffline: externalIsOffline,
+  isSearching: externalIsSearching,
+  searchResultCount: externalSearchResultCount
+}: MasjidSectionProps) => {
+  // Use external data if provided, otherwise fetch internally
+  const { masjids: internalMasjids, isLoading: internalIsLoading, error: internalError, toggleFavorite: internalToggleFavorite, isOffline: internalIsOffline } = useMasjidData();
+  const { filteredMasjids: internalFilteredMasjids, handleSearch, isSearching: internalIsSearching, resultCount: internalResultCount } = useSearch(internalMasjids);
+  
+  const masjids = externalAllMasjids || internalMasjids;
+  const filteredMasjids = externalMasjids || internalFilteredMasjids;
+  const isLoading = externalIsLoading !== undefined ? externalIsLoading : internalIsLoading;
+  const error = externalError !== undefined ? externalError : internalError;
+  const toggleFavorite = externalToggleFavorite || internalToggleFavorite;
+  const isOffline = externalIsOffline !== undefined ? externalIsOffline : internalIsOffline;
+  const isSearching = externalIsSearching !== undefined ? externalIsSearching : internalIsSearching;
+  const resultCount = externalSearchResultCount !== undefined ? externalSearchResultCount : internalResultCount;
   
   const [activeTab, setActiveTab] = useState('MASJIDS');
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
@@ -83,10 +114,6 @@ export const MasjidSection = ({ backgroundImages, setBackgroundImages, onTimeBlo
       />
 
       <div className="container mx-auto px-4 py-16 relative z-20">
-        {/* Search Bar */}
-        <div className="mb-8">
-          <SearchBar onSearch={handleSearch} />
-        </div>
         
         <div className="mt-12" ref={tabsRef}>
           <MasjidTabs 
