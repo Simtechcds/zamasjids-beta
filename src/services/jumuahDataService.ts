@@ -28,11 +28,40 @@ export const JUMUAH_TIMES_DATA = {
 console.log('🕌 Jumuah Data Initialized:', JUMUAH_TIMES_DATA);
 
 export const getJumuahTime = (masjidName: string): string | undefined => {
-  // Normalize masjid name for matching
-  const normalizedName = masjidName.toUpperCase().trim();
+  // Normalize masjid name for matching - handle various formats
+  const normalizedName = masjidName.toUpperCase().trim()
+    .replace(/'/g, "'") // Replace smart quotes with regular apostrophes
+    .replace(/'/g, "'") // Replace other smart quote variants
+    .replace(/`/g, "'"); // Replace backticks with apostrophes
+  
   console.log(`🕌 Checking Jumuah time for: "${normalizedName}"`);
+  console.log(`🔍 Original name: "${masjidName}"`);
   console.log(`🔍 Available keys:`, Object.keys(JUMUAH_TIMES_DATA));
-  const time = JUMUAH_TIMES_DATA[normalizedName as keyof typeof JUMUAH_TIMES_DATA];
+  
+  // First try exact match
+  let time = JUMUAH_TIMES_DATA[normalizedName as keyof typeof JUMUAH_TIMES_DATA];
+  
+  // If no exact match, try alternative spellings for DA'WAH
+  if (!time && normalizedName.includes("DA")) {
+    console.log(`🔍 Trying DA'WAH variants...`);
+    
+    // Try both DAWAH and DA'WAH variants
+    const variants = [
+      "MASJID-E-DA'WAH",
+      "MASJID-E-DAWAH", 
+      normalizedName.replace("DAWAH", "DA'WAH"),
+      normalizedName.replace("DA'WAH", "DAWAH")
+    ];
+    
+    for (const variant of variants) {
+      time = JUMUAH_TIMES_DATA[variant as keyof typeof JUMUAH_TIMES_DATA];
+      if (time) {
+        console.log(`✅ Found match with variant: "${variant}" -> ${time}`);
+        break;
+      }
+    }
+  }
+  
   if (time) {
     console.log(`✅ Found Jumuah time for ${normalizedName}: ${time}`);
   } else {

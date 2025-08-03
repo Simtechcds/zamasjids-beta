@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { BackgroundImageDisplay } from '@/components/BackgroundImageDisplay';
 import { BackgroundManager } from '@/components/BackgroundManager';
 import { SearchBar } from '@/components/SearchBar';
+import { ProvinceFilter } from '@/components/ProvinceFilter';
 import { MasjidTabs } from '@/components/MasjidTabs';
 import { useMasjidData } from '@/hooks/useMasjidData';
 import { useSearch } from '@/hooks/useSearch';
@@ -16,7 +17,15 @@ import { ArrowLeft } from 'lucide-react';
 const Welcome = () => {
   const navigate = useNavigate();
   const { masjids, isLoading, error, toggleFavorite, isOffline } = useMasjidData();
-  const { filteredMasjids, handleSearch, isSearching, resultCount } = useSearch(masjids);
+  const { 
+    filteredMasjids, 
+    selectedProvince,
+    handleSearch, 
+    handleProvinceSelect,
+    isSearching, 
+    isFiltering,
+    resultCount 
+  } = useSearch(masjids);
 
   // Background images state - same as in Index.tsx
   const defaultImages = [
@@ -72,9 +81,16 @@ const Welcome = () => {
         <WelcomeHeader />
         
         {/* Search Bar */}
-        <div className="mb-8">
+        <div className="mb-6">
           <SearchBar onSearch={handleSearch} />
         </div>
+        
+        {/* Province Filter */}
+        <ProvinceFilter 
+          masjids={masjids}
+          selectedProvince={selectedProvince}
+          onProvinceSelect={handleProvinceSelect}
+        />
         
         {/* Tabs Section */}
         <div className="mb-8">
@@ -101,6 +117,7 @@ const Welcome = () => {
             onTimeBlockSelect={() => {}}
             isOffline={isOffline}
             isSearching={isSearching}
+            isFiltering={isFiltering}
             searchResultCount={resultCount}
           />
         </div>

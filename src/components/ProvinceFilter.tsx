@@ -1,0 +1,85 @@
+import { Badge } from './ui/badge';
+import { Button } from './ui/button';
+import { Masjid } from '@/hooks/useMasjidData';
+
+interface ProvinceFilterProps {
+  masjids: Masjid[];
+  selectedProvince: string | null;
+  onProvinceSelect: (province: string | null) => void;
+}
+
+export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: ProvinceFilterProps) => {
+  // Get unique provinces and their counts
+  const provinceStats = masjids.reduce((acc, masjid) => {
+    const province = masjid.province.trim();
+    acc[province] = (acc[province] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const provinces = Object.keys(provinceStats).sort();
+
+  const getProvinceColor = (province: string) => {
+    switch (province) {
+      case 'Lusaka':
+        return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30 hover:bg-emerald-500/30';
+      case 'Eastern':
+        return 'bg-blue-500/20 text-blue-300 border-blue-400/30 hover:bg-blue-500/30';
+      case 'Southern':
+        return 'bg-amber-500/20 text-amber-300 border-amber-400/30 hover:bg-amber-500/30';
+      case 'Central':
+        return 'bg-purple-500/20 text-purple-300 border-purple-400/30 hover:bg-purple-500/30';
+      default:
+        return 'bg-slate-500/20 text-slate-300 border-slate-400/30 hover:bg-slate-500/30';
+    }
+  };
+
+  return (
+    <div className="w-full max-w-4xl mx-auto mb-6">
+      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-lg">
+        <div className="flex flex-wrap gap-3 items-center justify-center">
+          <span className="text-white/80 text-sm font-medium">Filter by Province:</span>
+          
+          <Button
+            onClick={() => onProvinceSelect(null)}
+            variant="ghost"
+            className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+              selectedProvince === null
+                ? 'bg-white/20 text-white border border-white/30'
+                : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10'
+            }`}
+          >
+            All Provinces
+            <Badge variant="secondary" className="ml-2 bg-white/20 text-white text-xs">
+              {masjids.length}
+            </Badge>
+          </Button>
+
+          {provinces.map((province) => (
+            <Button
+              key={province}
+              onClick={() => onProvinceSelect(province)}
+              variant="ghost"
+              className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+                selectedProvince === province
+                  ? getProvinceColor(province)
+                  : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10'
+              }`}
+            >
+              {province}
+              <Badge 
+                variant="secondary" 
+                className={`ml-2 text-xs ${
+                  selectedProvince === province 
+                    ? 'bg-white/30 text-white' 
+                    : 'bg-white/20 text-white/80'
+                }`}
+              >
+                {provinceStats[province]}
+              </Badge>
+            </Button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

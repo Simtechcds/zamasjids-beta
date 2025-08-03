@@ -19,6 +19,7 @@ interface MasjidContentProps {
   onTimeBlockSelect?: (prayer: string, time: string) => void;
   isOffline?: boolean;
   isSearching?: boolean;
+  isFiltering?: boolean;
   searchResultCount?: number;
 }
 
