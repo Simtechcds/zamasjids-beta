@@ -64,8 +64,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
               variant="ghost"
               className={`px-4 py-2 rounded-xl transition-all duration-200 ${
                 selectedProvince === null
-                  ? 'bg-black/10 text-white border border-white/30'
-                  : 'bg-slate-600/40 text-slate-300 hover:bg-black/10 hover:text-white'
+                  ? 'bg-black/30 text-white'
+                  : 'bg-black/10 text-white hover:bg-black/30'
               }`}
             >
               All
@@ -81,8 +81,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
                 variant="ghost"
                 className={`px-4 py-2 rounded-xl transition-all duration-200 ${
                   selectedProvince === province
-                    ? 'bg-black/10 text-white border border-white/30'
-                    : 'bg-slate-600/40 text-slate-300 hover:bg-black/10 hover:text-white'
+                    ? 'bg-black/30 text-white'
+                    : 'bg-black/10 text-white hover:bg-black/30'
                 }`}
               >
                 {province}
