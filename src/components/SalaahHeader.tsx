@@ -71,16 +71,6 @@ export const SalaahHeader = ({
           backgroundImage={backgroundImage} 
           imageOpacity={imageOpacity} 
         />
-        
-        {/* Masjid Times Button */}
-        <div className="mt-8 text-center">
-          <Button 
-            onClick={() => navigate('/welcome')}
-            className="bg-orange-700 hover:bg-orange-800 text-white font-bold px-8 py-4 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
-          >
-            CLICK FOR MASJID TIMES
-          </Button>
-        </div>
       </div>
     </header>
   );

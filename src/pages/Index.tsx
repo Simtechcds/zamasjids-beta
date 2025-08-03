@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SalaahHeader } from '@/components/SalaahHeader';
 import { LocationButtons } from '@/components/LocationButtons';
 import { UnifiedControlPanel } from '@/components/UnifiedControlPanel';
@@ -8,6 +9,7 @@ import { usePrayerTimes } from '@/hooks/usePrayerTimes';
 import { BackgroundManager } from '@/components/BackgroundManager';
 
 const Index = () => {
+  const navigate = useNavigate();
   const { prayerTimes, isLoading } = usePrayerTimes();
   const [currentLocation, setCurrentLocation] = useState('lusaka');
   const [showUnifiedPanel, setShowUnifiedPanel] = useState(false);
@@ -135,6 +137,18 @@ const Index = () => {
           onTabChange={setActiveTab}
         />
       )}
+      
+      {/* Footer with CLICK FOR MASJID TIMES Button */}
+      <footer className="bg-gradient-to-r from-slate-900 to-slate-800 border-t border-amber-400/30 py-4 mt-8">
+        <div className="container mx-auto px-4 text-center">
+          <button 
+            onClick={() => navigate('/welcome')}
+            className="bg-orange-700 hover:bg-orange-800 text-white font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg"
+          >
+            CLICK FOR MASJID TIMES
+          </button>
+        </div>
+      </footer>
     </div>
   );
 };
