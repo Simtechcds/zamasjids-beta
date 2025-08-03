@@ -29,7 +29,7 @@ export const SearchBar = ({
 
   return (
     <div className={`w-full max-w-4xl mx-auto ${className}`}>
-      <div className="bg-white/5 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl">
+      <div className="bg-black/20 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl">
         <div className="relative flex items-center">
           <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
           <Input
