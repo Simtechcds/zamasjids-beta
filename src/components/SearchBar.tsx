@@ -37,7 +37,7 @@ export const SearchBar = ({
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder={placeholder}
-            className="pl-12 pr-12 py-4 bg-transparent border-none text-white placeholder:text-slate-400 focus:outline-none focus:ring-0 text-base"
+            className="pl-12 pr-12 py-4 bg-transparent border-none text-gray-300 placeholder:text-gray-400 focus:outline-none focus:ring-0 text-base"
           />
           {query && (
             <Button
