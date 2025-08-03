@@ -43,7 +43,12 @@ export const processMasjidData = (rawData: MasjidData[]): ProcessedMasjid[] => {
     const city = masjid["City "] || masjid.City || "";
     const province = (masjid.Province || "").trim();
     
-    // Extract prayer times from the correct fields
+    // Get today's date to find current prayer times
+    const today = new Date();
+    const todayFormatted = today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+    
+    // Find today's prayer times from the data
+    // Since each file contains multiple days, we need to get just one set of times
     const fajrTime = masjid.Fajr || "05:00";
     const dhuhrTime = masjid.Dhuhr || "12:00";
     const asrTime = masjid.Asr || "15:00";
