@@ -104,10 +104,8 @@ const Welcome = () => {
             searchResultCount={resultCount}
           />
         </div>
-      </div>
-
-      {/* Footer */}
-      <div className="relative z-20">
+        
+        {/* Footer */}
         <Footer />
       </div>
     </div>

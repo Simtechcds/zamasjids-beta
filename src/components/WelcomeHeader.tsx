@@ -19,32 +19,32 @@ export const WelcomeHeader = () => {
         onClick={() => setIsExpanded(!isExpanded)}
         className="group mb-4 transition-all duration-300 hover:scale-105"
       >
-        <h1 className="text-4xl md:text-6xl font-bold mb-2 text-slate-800 group-hover:text-amber-600 transition-colors duration-300">
+        <h1 className="text-4xl md:text-6xl font-bold mb-2 text-white drop-shadow-2xl group-hover:text-amber-300 transition-colors duration-300">
           Welcome to Zambia Salaah Times
         </h1>
         <div className="flex items-center justify-center">
           {isExpanded ? (
-            <ChevronUp className="w-6 h-6 text-slate-600" />
+            <ChevronUp className="w-6 h-6 text-white" />
           ) : (
-            <ChevronDown className="w-6 h-6 text-slate-600" />
+            <ChevronDown className="w-6 h-6 text-white" />
           )}
         </div>
       </button>
       
       <div className="mb-4">
-        <p className="text-xl md:text-2xl text-slate-600 font-medium">
+        <p className="text-xl md:text-2xl text-white font-medium drop-shadow-lg">
           Discover and bookmark your preferred masjids
         </p>
       </div>
       
       {isExpanded && (
         <div className="animate-fade-in">
-          <p className="text-lg text-slate-500 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-lg text-white max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
             Your trusted source for daily, accurate Salaah times across Zambia's regions and masjids. 
             Instantly access prayer times, filter by specific prayers, and save your favorite masjids — 
             all through a clean, responsive interface built for every device.
           </p>
-          <p className="text-lg text-slate-500 font-semibold mt-4">
+          <p className="text-lg text-amber-300 font-semibold mt-4 drop-shadow-lg">
             Stay connected. Stay on time.
           </p>
         </div>
