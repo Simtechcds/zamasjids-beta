@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { WelcomeHeader } from '@/components/WelcomeHeader';
 import { MasjidSection } from '@/components/MasjidSection';
+import { MasjidContent } from '@/components/MasjidContent';
 import { Footer } from '@/components/Footer';
 import { BackgroundImageDisplay } from '@/components/BackgroundImageDisplay';
 import { BackgroundManager } from '@/components/BackgroundManager';
@@ -45,7 +46,7 @@ const Welcome = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-950 text-white relative">
       {/* Navigation Button */}
       <div className="fixed top-6 left-6 z-50">
         <Button
@@ -58,59 +59,57 @@ const Welcome = () => {
         </Button>
       </div>
 
-      {/* Welcome Section with Background Image */}
-      <section 
-        className="relative min-h-screen bg-white transition-all duration-500"
-        onDoubleClick={handleDoubleClick}
-      >
-        <BackgroundImageDisplay
-          backgroundImage={backgroundManager.getCurrentBackgroundImage()}
-          imageOpacity={backgroundManager.imageOpacity}
-          onDragOver={handleDragOver}
-          onDrop={backgroundManager.handleDrop}
-        />
+      {/* Single Background Image for Entire Page */}
+      <BackgroundImageDisplay
+        backgroundImage={backgroundManager.getCurrentBackgroundImage()}
+        imageOpacity={backgroundManager.imageOpacity}
+        onDragOver={handleDragOver}
+        onDrop={backgroundManager.handleDrop}
+      />
 
-        <div className="container mx-auto px-4 py-16 relative z-20">
-          <WelcomeHeader />
-          
-          {/* Search Bar */}
-          <div className="mb-8">
-            <SearchBar onSearch={handleSearch} />
-          </div>
-          
-          {/* Tabs Section */}
-          <div className="mb-8">
-            <MasjidTabs 
-              activeTab={activeTab} 
-              onTabChange={setActiveTab}
-            />
-          </div>
+      {/* All Content with Same Background */}
+      <div className="container mx-auto px-4 py-16 relative z-20">
+        <WelcomeHeader />
+        
+        {/* Search Bar */}
+        <div className="mb-8">
+          <SearchBar onSearch={handleSearch} />
         </div>
-      </section>
-
-      {/* Masjid Content */}
-      <div data-masjid-section>
-        <MasjidSection 
-          backgroundImages={backgroundImages} 
-          setBackgroundImages={setBackgroundImages}
-          masjids={filteredMasjids}
-          allMasjids={masjids}
-          isLoading={isLoading}
-          error={error}
-          toggleFavorite={toggleFavorite as any}
-          isOffline={isOffline}
-          isSearching={isSearching}
-          searchResultCount={resultCount}
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          onTimeBlockClick={(prayer, time) => {
-            console.log('Time block selected:', prayer, time);
-          }}
-        />
+        
+        {/* Tabs Section */}
+        <div className="mb-8">
+          <MasjidTabs 
+            activeTab={activeTab} 
+            onTabChange={setActiveTab}
+          />
+        </div>
+        
+        {/* Tab Content */}
+        <div className="mt-8">
+          <MasjidContent
+            activeTab={activeTab}
+            isLoading={isLoading}
+            error={error}
+            masjids={filteredMasjids}
+            allMasjids={masjids}
+            selectedPrayer={null}
+            selectedTime={null}
+            onFilterChange={() => {}}
+            onClearFilter={() => {}}
+            onToggleFavorite={toggleFavorite as any}
+            onSwitchToMasjids={() => setActiveTab('MASJIDS')}
+            onTimeBlockSelect={() => {}}
+            isOffline={isOffline}
+            isSearching={isSearching}
+            searchResultCount={resultCount}
+          />
+        </div>
       </div>
 
-      {/* Footer - moved from Index.tsx */}
-      <Footer />
+      {/* Footer */}
+      <div className="relative z-20">
+        <Footer />
+      </div>
     </div>
   );
 };
