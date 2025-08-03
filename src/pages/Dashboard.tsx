@@ -92,10 +92,11 @@ const Dashboard = () => {
           </div>
           
           <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-2 text-white">
-              🕌 ZAMASJIDS Dashboard
+            <h1 className="text-4xl md:text-6xl font-bold mb-2 text-white font-poppins">
+              <Clock className="inline-block w-12 h-12 mr-4" />
+              ZAMASJIDS Dashboard
             </h1>
-            <p className="text-xl text-amber-400 mb-4">
+            <p className="text-xl text-amber-400 mb-4 font-poppins">
               Beta Version - Salaah Time Data Insights
             </p>
           </div>
@@ -106,18 +107,24 @@ const Dashboard = () => {
               <div>
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Calendar className="w-5 h-5 text-amber-400" />
-                  <span className="text-amber-400 font-medium">Today's Date</span>
+                  <span className="text-amber-400 font-medium font-poppins">Today's Date</span>
                 </div>
-                <p className="text-white text-lg">{currentTime.toLocaleDateString()}</p>
-                <p className="text-amber-300 text-sm">{islamicDate}</p>
+                <p className="text-white text-lg font-poppins">
+                  {currentTime.toLocaleDateString('en-GB', { 
+                    day: '2-digit', 
+                    month: 'short', 
+                    year: '2-digit' 
+                  })}
+                </p>
+                <p className="text-amber-300 text-sm font-poppins">{islamicDate}</p>
               </div>
               
               <div>
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Clock className="w-5 h-5 text-amber-400" />
-                  <span className="text-amber-400 font-medium">Current Time</span>
+                  <span className="text-amber-400 font-medium font-poppins">Current Time</span>
                 </div>
-                <p className="text-white text-2xl font-mono">
+                <p className="text-white text-2xl font-poppins font-semibold">
                   {currentTime.toLocaleTimeString()}
                 </p>
               </div>
@@ -125,10 +132,19 @@ const Dashboard = () => {
               <div>
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <TrendingUp className="w-5 h-5 text-amber-400" />
-                  <span className="text-amber-400 font-medium">Last Updated</span>
+                  <span className="text-amber-400 font-medium font-poppins">Last Updated</span>
                 </div>
-                <p className="text-white text-lg">Today</p>
-                <p className="text-amber-300 text-sm">{currentTime.toLocaleString()}</p>
+                <p className="text-white text-lg font-poppins">Today</p>
+                <p className="text-amber-300 text-sm font-poppins">
+                  {currentTime.toLocaleDateString('en-GB', { 
+                    day: '2-digit', 
+                    month: 'short', 
+                    year: '2-digit' 
+                  })}, {currentTime.toLocaleTimeString('en-GB', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  })}
+                </p>
               </div>
             </div>
           </div>

@@ -39,7 +39,7 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
 
   return (
     <div className="w-full max-w-4xl mx-auto mb-6">
-      <div className="bg-slate-700/90 backdrop-blur-md border border-white rounded-2xl p-4 shadow-xl">
+      <div className="bg-slate-800/90 backdrop-blur-md border border-white rounded-2xl p-4 shadow-xl">
         {/* Regions Toggle Header */}
         <Button
           onClick={() => setIsRegionsOpen(!isRegionsOpen)}
