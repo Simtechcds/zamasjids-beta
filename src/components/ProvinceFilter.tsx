@@ -44,12 +44,12 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
         <Button
           onClick={() => setIsRegionsOpen(!isRegionsOpen)}
           variant="ghost"
-          className="w-full flex items-center justify-between text-white hover:bg-white/20 hover:text-slate-800 rounded-xl p-3 mb-3"
+          className="w-full flex items-center justify-between text-white hover:bg-gray-200 hover:text-black rounded-xl p-3 mb-3 group"
         >
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4" />
             <span className="font-medium">Regions</span>
-            <Badge variant="secondary" className="bg-slate-600/50 text-slate-200 text-xs">
+            <Badge variant="secondary" className="bg-slate-600/50 text-slate-200 text-xs group-hover:bg-gray-200 group-hover:text-black transition-colors duration-200">
               {selectedProvince ? `${provinceStats[selectedProvince]} in ${selectedProvince}` : `${masjids.length} total`}
             </Badge>
           </div>
@@ -64,8 +64,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
               variant="ghost"
               className={`px-4 py-2 rounded-xl transition-all duration-200 ${
                 selectedProvince === null
-                  ? 'bg-slate-600/80 text-white border border-white/30'
-                  : 'bg-slate-600/40 text-slate-300 hover:bg-slate-600/60 hover:text-white'
+                  ? 'bg-gray-200 text-black border border-gray-300'
+                  : 'bg-slate-600/40 text-slate-300 hover:bg-gray-200 hover:text-black'
               }`}
             >
               All
@@ -81,8 +81,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
                 variant="ghost"
                 className={`px-4 py-2 rounded-xl transition-all duration-200 ${
                   selectedProvince === province
-                    ? 'bg-slate-600/80 text-white border border-white/30'
-                    : 'bg-slate-600/40 text-slate-300 hover:bg-slate-600/60 hover:text-white'
+                    ? 'bg-gray-200 text-black border border-gray-300'
+                    : 'bg-slate-600/40 text-slate-300 hover:bg-gray-200 hover:text-black'
                 }`}
               >
                 {province}
