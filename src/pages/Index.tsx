@@ -140,13 +140,16 @@ const Index = () => {
       
       {/* Footer with CLICK FOR MASJID TIMES Button */}
       <footer className="bg-gradient-to-r from-slate-900 to-slate-800 border-t border-amber-400/30 py-4 mt-8">
-        <div className="container mx-auto px-4 text-center">
+        <div className="container mx-auto px-4 text-center space-y-3">
           <button 
             onClick={() => navigate('/welcome')}
             className="bg-orange-700 hover:bg-orange-800 text-white font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg"
           >
             CLICK FOR MASJID TIMES
           </button>
+          <p className="text-slate-300 text-sm">
+            © 2025 • <span className="text-amber-400 font-medium">www.zamasjdis.com</span> • All Rights Reserved
+          </p>
         </div>
       </footer>
     </div>
