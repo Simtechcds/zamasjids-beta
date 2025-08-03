@@ -101,7 +101,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
               {masjid.isLiveJumuah && (
                 <Badge 
                   variant="outline" 
-                  className="text-xs border-2 bg-green-100 text-green-900 border-green-200 font-semibold"
+                  className="text-xs border-2 bg-green-700 text-white border-green-600 font-semibold"
                 >
                   LIVE
                 </Badge>
@@ -156,7 +156,7 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
           onClick={() => openDirections(masjid.mapsUrl, masjid.name, masjid.area, masjid.city, masjid.province)}
           variant="outline"
           size="sm"
-          className="w-full bg-white/10 border-white/20 text-slate-700 hover:bg-white/20 hover:text-slate-800 transition-all duration-200"
+          className="w-full bg-black/20 border-white/20 text-white hover:bg-black/30 hover:text-white transition-all duration-200"
         >
           <Navigation className="w-4 h-4 mr-2" />
           Get Directions

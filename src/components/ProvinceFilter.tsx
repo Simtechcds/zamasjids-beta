@@ -48,7 +48,7 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
         >
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4" />
-            <span className="font-medium">Regions</span>
+            <span className="font-medium">Provinces</span>
             <Badge variant="secondary" className="bg-slate-600/50 text-slate-200 text-xs group-hover:bg-gray-200 group-hover:text-black transition-colors duration-200">
               {selectedProvince ? `${provinceStats[selectedProvince]} in ${selectedProvince}` : `${masjids.length} total`}
             </Badge>
@@ -64,8 +64,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
               variant="ghost"
               className={`px-4 py-2 rounded-xl transition-all duration-200 ${
                 selectedProvince === null
-                  ? 'bg-gray-200 text-black border border-gray-300'
-                  : 'bg-slate-600/40 text-slate-300 hover:bg-gray-200 hover:text-black'
+                  ? 'bg-black/10 text-white border border-white/30'
+                  : 'bg-slate-600/40 text-slate-300 hover:bg-black/10 hover:text-white'
               }`}
             >
               All
@@ -81,8 +81,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
                 variant="ghost"
                 className={`px-4 py-2 rounded-xl transition-all duration-200 ${
                   selectedProvince === province
-                    ? 'bg-gray-200 text-black border border-gray-300'
-                    : 'bg-slate-600/40 text-slate-300 hover:bg-gray-200 hover:text-black'
+                    ? 'bg-black/10 text-white border border-white/30'
+                    : 'bg-slate-600/40 text-slate-300 hover:bg-black/10 hover:text-white'
                 }`}
               >
                 {province}
