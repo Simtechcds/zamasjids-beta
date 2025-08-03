@@ -81,7 +81,9 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-start gap-2 flex-1">
-          <MapPin className="w-4 h-4 text-slate-600 mt-1 flex-shrink-0" />
+          <div className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 ${
+            masjid.isLiveJumuah ? 'bg-green-500' : 'bg-gray-600'
+          }`} />
           <div className="min-w-0 flex-1">
             <h3 className="text-lg font-bold text-slate-800 leading-tight mb-1">
               {masjid.name}
@@ -98,14 +100,6 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
               >
                 {masjid.province} Province
               </Badge>
-              {masjid.isLiveJumuah && (
-                <Badge 
-                  variant="outline" 
-                  className="text-xs border-2 bg-green-700 text-white border-green-600 font-semibold"
-                >
-                  LIVE
-                </Badge>
-              )}
             </div>
           </div>
         </div>
