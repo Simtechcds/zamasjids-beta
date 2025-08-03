@@ -24,6 +24,9 @@ interface MasjidSectionProps {
   isOffline?: boolean;
   isSearching?: boolean;
   searchResultCount?: number;
+  // Tab management from parent
+  activeTab?: string;
+  onTabChange?: (tab: string) => void;
 }
 
 export const MasjidSection = ({ 
@@ -37,7 +40,9 @@ export const MasjidSection = ({
   toggleFavorite: externalToggleFavorite,
   isOffline: externalIsOffline,
   isSearching: externalIsSearching,
-  searchResultCount: externalSearchResultCount
+  searchResultCount: externalSearchResultCount,
+  activeTab: externalActiveTab,
+  onTabChange: externalOnTabChange
 }: MasjidSectionProps) => {
   // Use external data if provided, otherwise fetch internally
   const { masjids: internalMasjids, isLoading: internalIsLoading, error: internalError, toggleFavorite: internalToggleFavorite, isOffline: internalIsOffline } = useMasjidData();
@@ -52,7 +57,10 @@ export const MasjidSection = ({
   const isSearching = externalIsSearching !== undefined ? externalIsSearching : internalIsSearching;
   const resultCount = externalSearchResultCount !== undefined ? externalSearchResultCount : internalResultCount;
   
-  const [activeTab, setActiveTab] = useState('MASJIDS');
+  const [internalActiveTab, setInternalActiveTab] = useState('MASJIDS');
+  const activeTab = externalActiveTab || internalActiveTab;
+  const setActiveTab = externalOnTabChange || setInternalActiveTab;
+  
   const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [showImagePanel, setShowImagePanel] = useState(false);

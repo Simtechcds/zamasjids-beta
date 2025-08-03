@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { BackgroundImageDisplay } from '@/components/BackgroundImageDisplay';
 import { BackgroundManager } from '@/components/BackgroundManager';
 import { SearchBar } from '@/components/SearchBar';
+import { MasjidTabs } from '@/components/MasjidTabs';
 import { useMasjidData } from '@/hooks/useMasjidData';
 import { useSearch } from '@/hooks/useSearch';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,8 @@ const Welcome = () => {
     backgroundImages,
     setBackgroundImages
   });
+  
+  const [activeTab, setActiveTab] = useState('MASJIDS');
 
   const handleDoubleClick = () => {
     // Handle double click if needed
@@ -74,10 +77,18 @@ const Welcome = () => {
           <div className="mb-8">
             <SearchBar onSearch={handleSearch} />
           </div>
+          
+          {/* Tabs Section */}
+          <div className="mb-8">
+            <MasjidTabs 
+              activeTab={activeTab} 
+              onTabChange={setActiveTab}
+            />
+          </div>
         </div>
       </section>
 
-      {/* Masjid Section with search results */}
+      {/* Masjid Content */}
       <div data-masjid-section>
         <MasjidSection 
           backgroundImages={backgroundImages} 
@@ -90,6 +101,8 @@ const Welcome = () => {
           isOffline={isOffline}
           isSearching={isSearching}
           searchResultCount={resultCount}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
           onTimeBlockClick={(prayer, time) => {
             console.log('Time block selected:', prayer, time);
           }}
