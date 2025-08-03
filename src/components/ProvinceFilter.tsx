@@ -1,7 +1,8 @@
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Masjid } from '@/hooks/useMasjidData';
-import { Filter } from 'lucide-react';
+import { Filter, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 
 interface ProvinceFilterProps {
   masjids: Masjid[];
@@ -10,6 +11,8 @@ interface ProvinceFilterProps {
 }
 
 export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: ProvinceFilterProps) => {
+  const [isRegionsOpen, setIsRegionsOpen] = useState(false);
+  
   // Get unique provinces and their counts
   const provinceStats = masjids.reduce((acc, masjid) => {
     const province = masjid.province.trim();
@@ -36,54 +39,63 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
 
   return (
     <div className="w-full max-w-4xl mx-auto mb-6">
-      <div className="flex items-center gap-4">
-        {/* Filters Button */}
+      <div className="bg-slate-700/90 backdrop-blur-md border border-white rounded-2xl p-4 shadow-xl">
+        {/* Regions Toggle Header */}
         <Button
-          variant="outline"
-          className="bg-slate-700/80 border-slate-600/50 text-slate-300 hover:bg-slate-600/80 hover:text-white px-6 py-3 rounded-2xl font-medium"
+          onClick={() => setIsRegionsOpen(!isRegionsOpen)}
+          variant="ghost"
+          className="w-full flex items-center justify-between text-white hover:bg-slate-600/50 rounded-xl p-3 mb-3"
         >
-          <Filter className="w-4 h-4 mr-2" />
-          Filters
+          <div className="flex items-center gap-2">
+            <Filter className="w-4 h-4" />
+            <span className="font-medium">Regions</span>
+            <Badge variant="secondary" className="bg-slate-600/50 text-slate-200 text-xs">
+              {selectedProvince ? `${provinceStats[selectedProvince]} in ${selectedProvince}` : `${masjids.length} total`}
+            </Badge>
+          </div>
+          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isRegionsOpen ? 'rotate-180' : ''}`} />
         </Button>
         
-        {/* Province Filter Pills */}
-        <div className="flex flex-wrap gap-2 flex-1">
-          <Button
-            onClick={() => onProvinceSelect(null)}
-            variant="ghost"
-            className={`px-4 py-2 rounded-2xl transition-all duration-200 ${
-              selectedProvince === null
-                ? 'bg-slate-600/80 text-white border border-slate-500/50'
-                : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700/60'
-            }`}
-          >
-            All
-            <Badge variant="secondary" className="ml-2 bg-slate-600/50 text-slate-200 text-xs">
-              {masjids.length}
-            </Badge>
-          </Button>
-
-          {provinces.map((province) => (
+        {/* Province Filter Pills - Collapsible */}
+        {isRegionsOpen && (
+          <div className="flex flex-wrap gap-2">
             <Button
-              key={province}
-              onClick={() => onProvinceSelect(province)}
+              onClick={() => onProvinceSelect(null)}
               variant="ghost"
-              className={`px-4 py-2 rounded-2xl transition-all duration-200 ${
-                selectedProvince === province
-                  ? 'bg-slate-600/80 text-white border border-slate-500/50'
-                  : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700/60'
+              className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+                selectedProvince === null
+                  ? 'bg-slate-600/80 text-white border border-white/30'
+                  : 'bg-slate-600/40 text-slate-300 hover:bg-slate-600/60'
               }`}
             >
-              {province}
-              <Badge 
-                variant="secondary" 
-                className="ml-2 bg-slate-600/50 text-slate-200 text-xs"
-              >
-                {provinceStats[province]}
+              All
+              <Badge variant="secondary" className="ml-2 bg-slate-500/50 text-slate-200 text-xs">
+                {masjids.length}
               </Badge>
             </Button>
-          ))}
-        </div>
+
+            {provinces.map((province) => (
+              <Button
+                key={province}
+                onClick={() => onProvinceSelect(province)}
+                variant="ghost"
+                className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+                  selectedProvince === province
+                    ? 'bg-slate-600/80 text-white border border-white/30'
+                    : 'bg-slate-600/40 text-slate-300 hover:bg-slate-600/60'
+                }`}
+              >
+                {province}
+                <Badge 
+                  variant="secondary" 
+                  className="ml-2 bg-slate-500/50 text-slate-200 text-xs"
+                >
+                  {provinceStats[province]}
+                </Badge>
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -94,7 +94,13 @@ export const MasjidContent = ({
 
   function renderTabContent() {
     const filteredMasjids = selectedPrayer && selectedTime 
-      ? masjids.filter(masjid => masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes] === selectedTime)
+      ? masjids.filter(masjid => {
+          // Same filtering logic as in FilterTab for consistency
+          const prayerTime = selectedPrayer === 'jumuah' 
+            ? masjid.jumuahTime 
+            : masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes];
+          return prayerTime === selectedTime;
+        })
       : masjids;
 
     const favoriteMasjids = masjids.filter(masjid => masjid.isFavorite);
