@@ -45,6 +45,10 @@ const Welcome = () => {
   });
   
   const [activeTab, setActiveTab] = useState('MASJIDS');
+  
+  // Filter state for prayer times
+  const [selectedPrayer, setSelectedPrayer] = useState<string | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   const handleDoubleClick = () => {
     // Handle double click if needed
@@ -52,6 +56,25 @@ const Welcome = () => {
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
+  };
+
+  // Filter handlers
+  const handleFilterChange = (prayer: string, time: string) => {
+    console.log(`🔄 Filter changed: ${prayer} at ${time}`);
+    setSelectedPrayer(prayer);
+    setSelectedTime(time);
+  };
+
+  const handleClearFilter = () => {
+    console.log('🔄 Clearing filters');
+    setSelectedPrayer(null);
+    setSelectedTime(null);
+  };
+
+  const handleTimeBlockSelect = (prayer: string, time: string) => {
+    console.log(`⏰ Time block selected: ${prayer} at ${time}`);
+    setActiveTab('FILTER'); // Switch to filter tab when time is selected
+    handleFilterChange(prayer, time);
   };
 
   return (
@@ -108,13 +131,13 @@ const Welcome = () => {
             error={error}
             masjids={filteredMasjids}
             allMasjids={masjids}
-            selectedPrayer={null}
-            selectedTime={null}
-            onFilterChange={() => {}}
-            onClearFilter={() => {}}
+            selectedPrayer={selectedPrayer}
+            selectedTime={selectedTime}
+            onFilterChange={handleFilterChange}
+            onClearFilter={handleClearFilter}
             onToggleFavorite={toggleFavorite as any}
             onSwitchToMasjids={() => setActiveTab('MASJIDS')}
-            onTimeBlockSelect={() => {}}
+            onTimeBlockSelect={handleTimeBlockSelect}
             isOffline={isOffline}
             isSearching={isSearching}
             isFiltering={isFiltering}
