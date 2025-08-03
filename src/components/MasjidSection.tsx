@@ -1,7 +1,6 @@
 
 import { useState, useRef } from 'react';
 import { SearchBar } from './SearchBar';
-import { MasjidTabs } from './MasjidTabs';
 import { MasjidContent } from './MasjidContent';
 import { ImagePanel } from './ImagePanel';
 import { BackgroundImageDisplay } from './BackgroundImageDisplay';
@@ -123,15 +122,7 @@ export const MasjidSection = ({
 
       <div className="container mx-auto px-4 py-16 relative z-20">
         
-        <div className="mt-12" ref={tabsRef}>
-          <MasjidTabs 
-            activeTab={activeTab} 
-            onTabChange={(tab) => {
-              setActiveTab(tab);
-              setIsSlideDown(false);
-            }}
-          />
-          
+        <div className="mt-12" ref={tabsRef}>          
           <div className={`mt-8 transition-all duration-500 ${isSlideDown ? 'transform translate-y-4' : ''}`}>
             <MasjidContent
               activeTab={activeTab}
