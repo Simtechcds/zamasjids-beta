@@ -39,14 +39,17 @@ export const FilterTab = ({
         
         const matches = prayerTime === selectedTime;
         
-        // Debug logging for troubleshooting
-        if (selectedPrayer === 'jumuah' && (masjid.name.includes("DA'WAH") || masjid.jumuahTime)) {
-          console.log(`🔍 JUMUAH FILTER: ${masjid.name}`);
+        // Enhanced debug logging
+        console.log(`🔍 FILTER DEBUG: ${masjid.name}`);
+        console.log(`   selectedPrayer: "${selectedPrayer}"`);
+        console.log(`   selectedTime: "${selectedTime}"`);
+        console.log(`   prayerTime: "${prayerTime}"`);
+        console.log(`   matches: ${matches}`);
+        if (selectedPrayer === 'jumuah') {
           console.log(`   jumuahTime: "${masjid.jumuahTime}"`);
-          console.log(`   selectedTime: "${selectedTime}"`);
           console.log(`   hasJumuah: ${masjid.hasJumuah}`);
-          console.log(`   matches: ${matches}`);
         }
+        console.log(`   ---`);
         
         return matches;
       })
