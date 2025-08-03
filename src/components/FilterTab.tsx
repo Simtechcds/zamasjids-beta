@@ -32,25 +32,17 @@ export const FilterTab = ({
   // Filter masjids based on selected prayer and time
   const filteredMasjids = selectedPrayer && selectedTime
     ? masjids.filter(masjid => {
-        // Unified logic for all prayers - same pattern for consistency
-        const prayerTime = selectedPrayer === 'jumuah' 
-          ? masjid.jumuahTime 
-          : masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes];
-        
-        const matches = prayerTime === selectedTime;
-        
-        // Enhanced debug logging
-        console.log(`🔍 FILTER DEBUG: ${masjid.name}`);
-        console.log(`   selectedPrayer: "${selectedPrayer}"`);
-        console.log(`   selectedTime: "${selectedTime}"`);
-        console.log(`   prayerTime: "${prayerTime}"`);
-        console.log(`   matches: ${matches}`);
+        // For Jumuah filtering, check both time and hasJumuah flag
         if (selectedPrayer === 'jumuah') {
-          console.log(`   jumuahTime: "${masjid.jumuahTime}"`);
-          console.log(`   hasJumuah: ${masjid.hasJumuah}`);
+          const matches = masjid.hasJumuah && masjid.jumuahTime === selectedTime;
+          console.log(`🔍 JUMUAH FILTER: ${masjid.name} - hasJumuah: ${masjid.hasJumuah}, jumuahTime: "${masjid.jumuahTime}", selectedTime: "${selectedTime}", matches: ${matches}`);
+          return matches;
         }
-        console.log(`   ---`);
         
+        // For regular prayers
+        const prayerTime = masjid.prayerTimes[selectedPrayer as keyof typeof masjid.prayerTimes];
+        const matches = prayerTime === selectedTime;
+        console.log(`🔍 PRAYER FILTER: ${masjid.name} - ${selectedPrayer}: "${prayerTime}", selectedTime: "${selectedTime}", matches: ${matches}`);
         return matches;
       })
     : masjids;

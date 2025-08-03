@@ -16,6 +16,8 @@ const mergeMasjidData = (apiData: MasjidData[], fallbackData: MasjidData[]): Mas
     if (fallbackName && !apiNames.has(fallbackName)) {
       console.log(`📝 Adding fallback-only masjid: ${fallbackMasjid["Masjid Name"]}`);
       merged.push(fallbackMasjid);
+    } else if (fallbackName && apiNames.has(fallbackName)) {
+      console.log(`⚠️ Skipping duplicate masjid: ${fallbackMasjid["Masjid Name"]}`);
     }
   });
   
