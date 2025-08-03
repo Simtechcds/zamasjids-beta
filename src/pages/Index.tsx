@@ -112,16 +112,6 @@ const Index = () => {
         visibleRegions={visibleRegions}
       />
 
-      {/* CLICK FOR MASJID TIMES Button */}
-      <div className="text-center mb-6">
-        <button 
-          onClick={() => window.location.href = '/welcome'}
-          className="bg-orange-700 hover:bg-orange-800 text-white font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg"
-        >
-          CLICK FOR MASJID TIMES
-        </button>
-      </div>
-
       <ProTip />
       <AddMasjidTrigger />
 
