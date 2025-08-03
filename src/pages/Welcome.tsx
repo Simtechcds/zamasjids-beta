@@ -46,7 +46,7 @@ const Welcome = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white relative">
+    <div className="min-h-screen bg-slate-950 text-white relative flex flex-col">
       {/* Navigation Button */}
       <div className="fixed top-6 left-6 z-50">
         <Button
@@ -68,7 +68,7 @@ const Welcome = () => {
       />
 
       {/* All Content with Same Background */}
-      <div className="container mx-auto px-4 py-16 relative z-20">
+      <div className="flex-1 container mx-auto px-4 py-16 relative z-20">
         <WelcomeHeader />
         
         {/* Search Bar */}
@@ -104,10 +104,10 @@ const Welcome = () => {
             searchResultCount={resultCount}
           />
         </div>
-        
-        {/* Footer */}
-        <Footer />
       </div>
+        
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
