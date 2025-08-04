@@ -20,7 +20,7 @@ export const Footer = () => {
           BETA VERSION
         </Badge>
         <p className="text-slate-300 text-sm">
-          © 2025 • <span className="text-amber-400 font-medium">www.zamasjdis.com</span> • All Rights Reserved
+          © 2025 • <span className="text-amber-400 font-medium">www.zamasjids.com</span> • All Rights Reserved
         </p>
       </div>
     </footer>
