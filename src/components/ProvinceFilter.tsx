@@ -44,12 +44,12 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
         <Button
           onClick={() => setIsRegionsOpen(!isRegionsOpen)}
           variant="ghost"
-          className="w-full flex items-center justify-between text-white hover:bg-gray-200 hover:text-black rounded-xl p-3 mb-3 group"
+          className="w-full flex items-center justify-between text-white hover:bg-white/10 rounded-xl p-3 mb-3 group transition-all duration-300 hover:shadow-lg"
         >
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4" />
             <span className="font-medium">Provinces</span>
-            <Badge variant="secondary" className="bg-slate-600/50 text-slate-200 text-xs group-hover:bg-gray-200 group-hover:text-black transition-colors duration-200">
+            <Badge variant="secondary" className="bg-white/10 text-white text-xs border border-white/20 transition-all duration-300 group-hover:bg-white/15 group-hover:border-white/30">
               {selectedProvince ? `${provinceStats[selectedProvince]} in ${selectedProvince}` : `${masjids.length} total`}
             </Badge>
           </div>
@@ -58,18 +58,25 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
         
         {/* Province Filter Pills - Collapsible */}
         {isRegionsOpen && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             <Button
               onClick={() => onProvinceSelect(null)}
               variant="ghost"
-              className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+              className={`group relative px-4 py-2.5 rounded-xl transition-all duration-300 border ${
                 selectedProvince === null
-                  ? 'bg-black/30 text-white'
-                  : 'bg-black/10 text-white hover:bg-black/30'
+                  ? 'bg-white/15 text-white border-white/30 shadow-lg shadow-white/10'
+                  : 'bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 hover:shadow-md hover:shadow-white/5'
               }`}
             >
-              All
-              <Badge variant="secondary" className="ml-2 bg-slate-500/50 text-slate-200 text-xs">
+              <span className="font-medium">All</span>
+              <Badge 
+                variant="secondary" 
+                className={`ml-2 text-xs border transition-all duration-300 ${
+                  selectedProvince === null
+                    ? 'bg-white/20 text-white border-white/30'
+                    : 'bg-white/10 text-white/70 border-white/20 group-hover:bg-white/15 group-hover:text-white group-hover:border-white/30'
+                }`}
+              >
                 {masjids.length}
               </Badge>
             </Button>
@@ -79,16 +86,20 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
                 key={province}
                 onClick={() => onProvinceSelect(province)}
                 variant="ghost"
-                className={`px-4 py-2 rounded-xl transition-all duration-200 ${
+                className={`group relative px-4 py-2.5 rounded-xl transition-all duration-300 border ${
                   selectedProvince === province
-                    ? 'bg-black/30 text-white'
-                    : 'bg-black/10 text-white hover:bg-black/30'
+                    ? 'bg-white/15 text-white border-white/30 shadow-lg shadow-white/10'
+                    : 'bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 hover:shadow-md hover:shadow-white/5'
                 }`}
               >
-                {province}
+                <span className="font-medium">{province}</span>
                 <Badge 
                   variant="secondary" 
-                  className="ml-2 bg-slate-500/50 text-slate-200 text-xs"
+                  className={`ml-2 text-xs border transition-all duration-300 ${
+                    selectedProvince === province
+                      ? 'bg-white/20 text-white border-white/30'
+                      : 'bg-white/10 text-white/70 border-white/20 group-hover:bg-white/15 group-hover:text-white group-hover:border-white/30'
+                  }`}
                 >
                   {provinceStats[province]}
                 </Badge>
