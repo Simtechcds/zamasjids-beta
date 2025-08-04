@@ -30,17 +30,19 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Province": "Lusaka"
     },
     {
-      "Masjid Name": "MASJID-E-DA'WAH",
-      "Date": "01 Aug",
-      "Fajr": "05:50",
-      "Dhuhr": "13:10",
-      "Asr": "16:55",
-      "Esha": "19:35",
-      "Area / Region": "Makeni Islamic",
-      "Name": "MASJID-E-DA'WAH",
-      "Area": "Makeni Islamic",
+      "Masjid Name": "MASJID AWWAL",
+      "Date": "05 Jan",
+      "Fajr": "05:35",
+      "Dhuhr": "13:05",
+      "Asr": "16:35",
+      "Esha": "19:30",
+      "Jumuah": "13:10",
+      "Area / Region": "Chilenje",
+      "Name": "MASJID AWWAL",
+      "Area": "Chilenje",
       "City ": "Lusaka",
-      "Province": "Lusaka"
+      "Province": "Lusaka",
+      "Maps URL": "https://maps.app.goo.gl/EhWBgjNMMG18GzeD6"
     },
     {
       "Masjid Name": "MASJID-E-BILAL",
