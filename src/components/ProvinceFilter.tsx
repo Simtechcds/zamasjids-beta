@@ -65,18 +65,18 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
               className={`group relative px-4 py-2.5 rounded-xl transition-all duration-300 border ${
                 selectedProvince === null
                   ? 'bg-white/15 text-white border-white/30 shadow-lg shadow-white/10'
-                  : 'bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 hover:shadow-md hover:shadow-white/5'
+                  : 'bg-white/5 text-white/80 border-white/10 hover:bg-white/20 hover:text-white hover:border-white/30 hover:shadow-md hover:shadow-white/5'
               }`}
             >
               <span className="font-medium">All</span>
-              <Badge 
-                variant="secondary" 
-                className={`ml-2 text-xs border transition-all duration-300 ${
-                  selectedProvince === null
-                    ? 'bg-white/20 text-white border-white/30'
-                    : 'bg-white/10 text-white/70 border-white/20 group-hover:bg-white/15 group-hover:text-white group-hover:border-white/30'
-                }`}
-              >
+                <Badge 
+                  variant="secondary" 
+                  className={`ml-2 text-xs border transition-all duration-300 ${
+                    selectedProvince === null
+                      ? 'bg-white/20 text-black border-white/30'
+                      : 'bg-white/10 text-black border-white/20 group-hover:bg-white/20 group-hover:text-black group-hover:border-white/30'
+                  }`}
+                >
                 {masjids.length}
               </Badge>
             </Button>
@@ -89,7 +89,7 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
                 className={`group relative px-4 py-2.5 rounded-xl transition-all duration-300 border ${
                   selectedProvince === province
                     ? 'bg-white/15 text-white border-white/30 shadow-lg shadow-white/10'
-                    : 'bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 hover:shadow-md hover:shadow-white/5'
+                    : 'bg-white/5 text-white/80 border-white/10 hover:bg-white/20 hover:text-white hover:border-white/30 hover:shadow-md hover:shadow-white/5'
                 }`}
               >
                 <span className="font-medium">{province}</span>
@@ -97,8 +97,8 @@ export const ProvinceFilter = ({ masjids, selectedProvince, onProvinceSelect }: 
                   variant="secondary" 
                   className={`ml-2 text-xs border transition-all duration-300 ${
                     selectedProvince === province
-                      ? 'bg-white/20 text-white border-white/30'
-                      : 'bg-white/10 text-white/70 border-white/20 group-hover:bg-white/15 group-hover:text-white group-hover:border-white/30'
+                      ? 'bg-white/20 text-black border-white/30'
+                      : 'bg-white/10 text-black border-white/20 group-hover:bg-white/20 group-hover:text-black group-hover:border-white/30'
                   }`}
                 >
                   {provinceStats[province]}

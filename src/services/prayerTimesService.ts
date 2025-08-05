@@ -409,40 +409,16 @@ const shouldUpdateData = (): boolean => {
 
 export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
   try {
-    console.log('🔄 Fetching LIVE prayer times from API...');
-    
-    // Try to fetch live data from API
-    try {
-      const response = await fetch(API_URL);
-      if (response.ok) {
-        const apiData = await response.json();
-        console.log('✅ Live API data received:', apiData);
-        
-        if (Array.isArray(apiData) && apiData.length > 0) {
-          const processedApiData = processApiData(apiData);
-          
-          // Cache the live data
-          localStorage.setItem(CACHE_KEY, JSON.stringify(processedApiData));
-          localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
-          
-          console.log('✅ Live prayer times data updated and cached');
-          return processedApiData;
-        }
-      }
-    } catch (apiError) {
-      console.warn('⚠️ API fetch failed, using static data:', apiError);
+    // First check session cache for instant loading during navigation
+    const sessionCached = getCachedPrayerTimes();
+    if (sessionCached) {
+      console.log('🚀 Using cached prayer times for instant loading');
+      // Still fetch fresh data in background but return cached immediately
+      setTimeout(() => fetchFreshData(), 100);
+      return sessionCached;
     }
     
-    // Fallback to static data
-    console.log('📊 Using static prayer times data');
-    const processedData = processCorrectData();
-    
-    // Cache the static data
-    localStorage.setItem(CACHE_KEY, JSON.stringify(processedData));
-    localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
-    
-    console.log('✅ Static prayer times data updated and cached');
-    return processedData;
+    return await fetchFreshData();
     
   } catch (error) {
     console.error('💥 Error in fetchPrayerTimes:', error);
@@ -458,6 +434,45 @@ export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
     console.log('🔄 Using final fallback data');
     return fallbackData as ProcessedPrayerData;
   }
+};
+
+const fetchFreshData = async (): Promise<ProcessedPrayerData> => {
+  console.log('🔄 Fetching LIVE prayer times from API...');
+  
+  // Try to fetch live data from API
+  try {
+    const response = await fetch(API_URL);
+    if (response.ok) {
+      const apiData = await response.json();
+      console.log('✅ Live API data received:', apiData);
+      
+      if (Array.isArray(apiData) && apiData.length > 0) {
+        const processedApiData = processApiData(apiData);
+        
+        // Cache the live data
+        localStorage.setItem(CACHE_KEY, JSON.stringify(processedApiData));
+        localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
+        setSessionCachedPrayerTimes(processedApiData);
+        
+        console.log('✅ Live prayer times data updated and cached');
+        return processedApiData;
+      }
+    }
+  } catch (apiError) {
+    console.warn('⚠️ API fetch failed, using static data:', apiError);
+  }
+  
+  // Fallback to static data
+  console.log('📊 Using static prayer times data');
+  const processedData = processCorrectData();
+  
+  // Cache the static data
+  localStorage.setItem(CACHE_KEY, JSON.stringify(processedData));
+  localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
+  setSessionCachedPrayerTimes(processedData);
+  
+  console.log('✅ Static prayer times data updated and cached');
+  return processedData;
 };
 
 export const getCachedPrayerTimes = (): ProcessedPrayerData | null => {

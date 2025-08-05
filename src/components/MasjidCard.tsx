@@ -83,8 +83,10 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
         <div className="flex items-start gap-2 flex-1">
           <div className="relative group">
             <div 
-              className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 shadow-lg ${
-                masjid.isLiveJumuah ? 'bg-green-500 ring-2 ring-green-400/50' : 'bg-gray-500 ring-2 ring-gray-400/50'
+              className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 shadow-lg border-2 ${
+                masjid.isLiveJumuah 
+                  ? 'bg-green-500 border-green-300 ring-2 ring-green-400/50 shadow-green-400/30' 
+                  : 'bg-gray-500 border-gray-300 ring-2 ring-gray-400/50 shadow-gray-400/30'
               }`}
             />
             <div className="absolute left-4 top-0 invisible group-hover:visible bg-black/90 text-white text-xs px-2 py-1 rounded-md whitespace-nowrap z-50 border border-white/20 shadow-xl">
