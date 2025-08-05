@@ -89,7 +89,7 @@ export const PreferredTab = ({ masjids, onToggleFavorite, onSwitchToMasjids }: P
                 onClick={handleClearAllFavorites}
                 variant="outline"
                 size="sm"
-                className="text-white hover:text-red-300 hover:border-red-300 border-white/20"
+                className="bg-red-500/10 text-red-100 hover:bg-red-500/20 hover:text-white border-red-500/30 hover:border-red-400/50 transition-all duration-300"
               >
                 <Trash2 className="w-4 h-4 mr-2" />
                 Clear All

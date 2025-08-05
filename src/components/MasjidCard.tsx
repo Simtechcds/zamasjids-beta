@@ -81,18 +81,26 @@ export const MasjidCard = ({ masjid, onToggleFavorite, selectedPrayer, selectedT
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-start gap-2 flex-1">
-          <div 
-            className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 ${
-              masjid.isLiveJumuah ? 'bg-green-500' : 'bg-gray-600'
-            }`}
-            title={masjid.isLiveJumuah ? 'LIVE' : 'STATIC'}
-          />
+          <div className="relative group">
+            <div 
+              className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 shadow-lg ${
+                masjid.isLiveJumuah ? 'bg-green-500 ring-2 ring-green-400/50' : 'bg-gray-500 ring-2 ring-gray-400/50'
+              }`}
+            />
+            <div className="absolute left-4 top-0 invisible group-hover:visible bg-black/90 text-white text-xs px-2 py-1 rounded-md whitespace-nowrap z-50 border border-white/20 shadow-xl">
+              <div className="flex items-center gap-1">
+                <div className={`w-2 h-2 rounded-full ${masjid.isLiveJumuah ? 'bg-green-500' : 'bg-gray-500'}`} />
+                <span className="font-medium">{masjid.isLiveJumuah ? 'LIVE DATA' : 'STATIC DATA'}</span>
+              </div>
+              <div className="absolute left-2 top-1/2 -translate-y-1/2 -translate-x-full w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-4 border-r-black/90" />
+            </div>
+          </div>
           <div className="min-w-0 flex-1">
-            <h3 className="text-lg font-bold text-slate-800 leading-tight mb-1">
-              {masjid.name}
-            </h3>
-            <div className="inline-block bg-white/10 backdrop-blur-md border border-white/20 rounded-lg px-3 py-1 mb-3">
-              <p className="text-sm text-slate-700 leading-tight font-medium">
+            <div className="bg-gradient-to-r from-black/40 to-black/20 backdrop-blur-sm border border-white/30 rounded-lg px-3 py-2 mb-2 shadow-lg">
+              <h3 className="text-lg font-bold text-white leading-tight mb-1 drop-shadow-md">
+                {masjid.name}
+              </h3>
+              <p className="text-sm text-white/90 leading-tight font-medium drop-shadow-sm">
                 {masjid.area && `${masjid.area}, `}{masjid.city}
               </p>
             </div>

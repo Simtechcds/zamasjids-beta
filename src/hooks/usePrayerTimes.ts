@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { fetchPrayerTimes, getCachedPrayerTimes } from '@/services/prayerTimesService';
+import { fetchPrayerTimes, getCachedPrayerTimes, setSessionCachedPrayerTimes } from '@/services/prayerTimesService';
 import { salaahData as fallbackData } from '@/data/salaahData';
 
 interface PrayerTimesData {
@@ -34,6 +34,10 @@ export const usePrayerTimes = () => {
         const freshData = await fetchPrayerTimes();
         setPrayerTimes(freshData);
         setLastUpdated(new Date());
+        
+        // Cache for session-based navigation
+        setSessionCachedPrayerTimes(freshData);
+        
         console.log('Prayer times initialized successfully');
       } catch (error) {
         console.error('Failed to initialize prayer times:', error);

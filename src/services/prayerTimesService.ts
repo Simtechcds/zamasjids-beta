@@ -461,6 +461,35 @@ export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
 };
 
 export const getCachedPrayerTimes = (): ProcessedPrayerData | null => {
+  // First try session cache for instant navigation
+  const sessionCached = sessionStorage.getItem('prayer_times_session');
+  if (sessionCached) {
+    try {
+      const sessionData = JSON.parse(sessionCached);
+      const sessionTimestamp = sessionStorage.getItem('prayer_times_session_timestamp');
+      if (sessionTimestamp) {
+        const cacheAge = Date.now() - parseInt(sessionTimestamp);
+        if (cacheAge < 30 * 60 * 1000) { // 30 minutes
+          console.log('🚀 Using session cached prayer times for instant loading');
+          return sessionData;
+        }
+      }
+    } catch (error) {
+      console.error('Error reading session cached prayer times:', error);
+    }
+  }
+  
+  // Fallback to localStorage cache
   const cachedData = localStorage.getItem(CACHE_KEY);
   return cachedData ? JSON.parse(cachedData) : null;
+};
+
+export const setSessionCachedPrayerTimes = (data: ProcessedPrayerData): void => {
+  try {
+    sessionStorage.setItem('prayer_times_session', JSON.stringify(data));
+    sessionStorage.setItem('prayer_times_session_timestamp', Date.now().toString());
+    console.log('🚀 Prayer times cached for instant navigation');
+  } catch (error) {
+    console.error('Error session caching prayer times:', error);
+  }
 };

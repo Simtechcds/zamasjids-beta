@@ -48,5 +48,58 @@ export const clearCache = (): void => {
   }
 };
 
-// Force clear cache on load to get fresh data
-clearCache();
+// Smart cache management - only clear if data is stale or on explicit request
+// Don't force clear on every load to enable session-based caching
+export const shouldClearCache = (): boolean => {
+  const timestamp = localStorage.getItem(CACHE_TIMESTAMP_KEY);
+  if (!timestamp) return false;
+  
+  const cacheAge = Date.now() - parseInt(timestamp);
+  return cacheAge > CACHE_DURATION;
+};
+
+// Session storage for navigation caching
+const SESSION_CACHE_KEY = 'masjid_session_cache';
+const SESSION_TIMESTAMP_KEY = 'masjid_session_timestamp';
+
+export const getSessionCachedData = (): MasjidData[] | null => {
+  try {
+    const cachedData = sessionStorage.getItem(SESSION_CACHE_KEY);
+    const timestamp = sessionStorage.getItem(SESSION_TIMESTAMP_KEY);
+    
+    if (!cachedData || !timestamp) {
+      return null;
+    }
+    
+    // Session cache expires after 30 minutes or browser close
+    const cacheAge = Date.now() - parseInt(timestamp);
+    if (cacheAge > 30 * 60 * 1000) {
+      clearSessionCache();
+      return null;
+    }
+    
+    return JSON.parse(cachedData);
+  } catch (error) {
+    console.error('Error reading session cached data:', error);
+    return null;
+  }
+};
+
+export const setSessionCachedData = (data: MasjidData[]): void => {
+  try {
+    sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(data));
+    sessionStorage.setItem(SESSION_TIMESTAMP_KEY, Date.now().toString());
+    console.log(`🚀 Session cached ${data.length} masjids for instant navigation`);
+  } catch (error) {
+    console.error('Error session caching data:', error);
+  }
+};
+
+export const clearSessionCache = (): void => {
+  try {
+    sessionStorage.removeItem(SESSION_CACHE_KEY);
+    sessionStorage.removeItem(SESSION_TIMESTAMP_KEY);
+  } catch (error) {
+    console.error('Error clearing session cache:', error);
+  }
+};
