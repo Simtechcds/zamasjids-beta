@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { fetchMasjidData, processMasjidData } from '@/services/masjidDataService';
 import { getFavorites, saveFavorites, addToFavorites, removeFromFavorites } from '@/utils/favoritesStorage';
+import { getDailyCachedData } from '@/utils/cacheUtils';
 
 export interface Masjid {
   id: number;
@@ -35,6 +36,21 @@ export const useMasjidData = () => {
         setIsLoading(true);
         setError(null);
         console.log('🚀 Starting masjid data load...');
+        
+        // Try to get cached data first for instant loading
+        const cachedData = getDailyCachedData();
+        if (cachedData && cachedData.length > 0) {
+          console.log('⚡ Loading from daily cache for instant display');
+          const processedData = processMasjidData(cachedData);
+          const savedFavoriteIds = getFavorites();
+          const dataWithFavorites = processedData.map(masjid => ({
+            ...masjid,
+            isFavorite: savedFavoriteIds.includes(masjid.id)
+          }));
+          setMasjids(dataWithFavorites);
+          setIsLoading(false);
+          return;
+        }
         
         const rawData = await fetchMasjidData();
         console.log('📊 Raw masjid data received:', rawData.length, 'entries');

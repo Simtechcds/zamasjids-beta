@@ -3,6 +3,7 @@ import type { MasjidData } from '@/types/masjidTypes';
 import { fetchAllMasjidData } from '@/utils/dataFetcher';
 import { getFallbackMasjidData } from '@/utils/fallbackData';
 import { processMasjidData } from '@/utils/dataProcessor';
+import { getDailyCachedData, setDailyCachedData, shouldLoadToday } from '@/utils/cacheUtils';
 
 const mergeMasjidData = (apiData: MasjidData[], fallbackData: MasjidData[]): MasjidData[] => {
   console.log(`🔄 Merging ${apiData.length} API masjids with ${fallbackData.length} fallback masjids...`);
@@ -25,8 +26,17 @@ const mergeMasjidData = (apiData: MasjidData[], fallbackData: MasjidData[]): Mas
   return merged;
 };
 
-export const fetchMasjidData = async (): Promise<MasjidData[]> => {
+export const fetchMasjidData = async (forceRefresh = false): Promise<MasjidData[]> => {
   console.log('🚀 Fetching masjid data...');
+  
+  // Check daily cache first unless forced refresh
+  if (!forceRefresh) {
+    const cachedData = getDailyCachedData();
+    if (cachedData && cachedData.length > 0) {
+      console.log(`⚡ Using daily cached data: ${cachedData.length} masjids`);
+      return cachedData;
+    }
+  }
   
   try {
     const apiData = await fetchAllMasjidData();
@@ -35,12 +45,39 @@ export const fetchMasjidData = async (): Promise<MasjidData[]> => {
     // Always merge API data with fallback data to ensure complete coverage
     const mergedData = mergeMasjidData(apiData, fallbackData);
     
+    // Cache the merged data for daily use
+    setDailyCachedData(mergedData);
+    
     console.log(`✅ Successfully loaded ${mergedData.length} masjids (API + fallback)`);
     return mergedData;
   } catch (error) {
     console.error('❌ Error fetching masjid data:', error);
+    
+    // Try to return expired cache as fallback
+    const expiredCache = getDailyCachedData();
+    if (expiredCache && expiredCache.length > 0) {
+      console.log('🔄 Using expired cache as fallback');
+      return expiredCache;
+    }
+    
     console.log('🔄 Using fallback data only');
     return getFallbackMasjidData();
+  }
+};
+
+// Background preloader function
+export const preloadMasjidData = async (): Promise<void> => {
+  if (!shouldLoadToday()) {
+    console.log('📅 Data already loaded today - skipping preload');
+    return;
+  }
+  
+  console.log('🔄 Background preloading masjid data...');
+  try {
+    await fetchMasjidData(true); // Force refresh for preload
+    console.log('✅ Background preload completed');
+  } catch (error) {
+    console.error('❌ Background preload failed:', error);
   }
 };
 

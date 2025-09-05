@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SalaahHeader } from '@/components/SalaahHeader';
 import { LocationButtons } from '@/components/LocationButtons';
@@ -7,6 +7,7 @@ import { ProTip } from '@/components/ProTip';
 import { AddMasjidTrigger } from '@/components/AddMasjidTrigger';
 import { usePrayerTimes } from '@/hooks/usePrayerTimes';
 import { BackgroundManager } from '@/components/BackgroundManager';
+import { preloadMasjidData } from '@/services/masjidDataService';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -75,6 +76,19 @@ const Index = () => {
       setVisibleRegions(prev => [...prev, region]);
     }
   };
+
+  // Background preload masjid data on first load of the day
+  useEffect(() => {
+    const initializeApp = async () => {
+      try {
+        await preloadMasjidData();
+      } catch (error) {
+        console.error('Failed to preload masjid data:', error);
+      }
+    };
+
+    initializeApp();
+  }, []);
 
   if (isLoading) {
     return (
