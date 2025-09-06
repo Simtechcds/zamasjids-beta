@@ -36,7 +36,7 @@ export const getFallbackMasjidData = (): MasjidData[] => {
       "Dhuhr": "13:05",
       "Asr": "16:35",
       "Esha": "19:30",
-      "Jumuah": "13:10",
+      "Jumuah": "13:00",
       "Area / Region": "Chilenje",
       "Name": "MASJID AWWAL",
       "Area": "Chilenje",

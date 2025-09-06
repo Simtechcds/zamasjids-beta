@@ -43,10 +43,18 @@ export const clearCache = (): void => {
   try {
     localStorage.removeItem(CACHE_KEY);
     localStorage.removeItem(CACHE_TIMESTAMP_KEY);
+    localStorage.removeItem(DAILY_LOAD_KEY);
     console.log('🧹 Masjid cache cleared - forcing fresh data load');
   } catch (error) {
     console.error('Error clearing cache:', error);
   }
+};
+
+// Force clear cache to refresh with updated data
+export const forceRefreshCache = (): void => {
+  clearCache();
+  clearSessionCache();
+  console.log('🔄 Forced cache refresh - new data will be loaded');
 };
 
 // Smart cache management - only clear if data is stale or on explicit request
