@@ -27,7 +27,7 @@ const mergeMasjidData = (apiData: MasjidData[], fallbackData: MasjidData[]): Mas
 };
 
 export const fetchMasjidData = async (forceRefresh = false): Promise<MasjidData[]> => {
-  console.log('🚀 Fetching fresh masjid data (cache bypassed)...');
+  console.log('🚀 Fetching fresh masjid data...');
   
   try {
     const apiData = await fetchAllMasjidData();
@@ -36,16 +36,29 @@ export const fetchMasjidData = async (forceRefresh = false): Promise<MasjidData[
     // Always merge API data with fallback data to ensure complete coverage
     const mergedData = mergeMasjidData(apiData, fallbackData);
     
-    console.log(`✅ Successfully loaded ${mergedData.length} masjids (fresh from API + fallback)`);
+    // Cache successful API data with today's date
+    setDailyCachedData(mergedData);
+    
+    console.log(`✅ Successfully loaded ${mergedData.length} masjids (fresh from API + fallback) and cached`);
     return mergedData;
   } catch (error) {
     console.error('❌ Error fetching masjid data:', error);
     
-    // Try to return expired cache as fallback
-    const expiredCache = getDailyCachedData();
-    if (expiredCache && expiredCache.length > 0) {
-      console.log('🔄 Using expired cache as fallback');
-      return expiredCache;
+    // Try to use same-day cache as fallback
+    const cachedData = getDailyCachedData();
+    if (cachedData && cachedData.length > 0) {
+      const cacheDate = localStorage.getItem('daily_load_date');
+      if (cacheDate) {
+        const today = new Date().toDateString();
+        const cachedDate = new Date(cacheDate).toDateString();
+        
+        if (today === cachedDate) {
+          console.log('✅ Using same-day cached data as fallback');
+          return cachedData;
+        } else {
+          console.log('⚠️ Cached data is from different day, ignoring');
+        }
+      }
     }
     
     console.log('🔄 Using fallback data only');

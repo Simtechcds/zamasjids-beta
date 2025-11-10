@@ -408,12 +408,28 @@ const shouldUpdateData = (): boolean => {
 };
 
 export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
-  console.log('🚀 Fetching fresh prayer times (cache bypassed)...');
+  console.log('🚀 Fetching fresh prayer times...');
   
   try {
     return await fetchFreshData();
   } catch (error) {
     console.error('💥 Error in fetchPrayerTimes:', error);
+    
+    // Try to use same-day cached data as fallback
+    const cachedData = localStorage.getItem(CACHE_KEY);
+    const cacheDate = localStorage.getItem(LAST_UPDATE_KEY);
+    
+    if (cachedData && cacheDate) {
+      const today = new Date().toDateString();
+      const cachedDate = new Date(cacheDate).toDateString();
+      
+      if (today === cachedDate) {
+        console.log('✅ Using same-day cached data as fallback');
+        return JSON.parse(cachedData);
+      } else {
+        console.log('⚠️ Cached data is from different day, ignoring');
+      }
+    }
     
     // Final fallback to static data
     console.log('🔄 Using final fallback data');
@@ -434,20 +450,21 @@ const fetchFreshData = async (): Promise<ProcessedPrayerData> => {
       if (Array.isArray(apiData) && apiData.length > 0) {
         const processedApiData = processApiData(apiData);
         
-        console.log('✅ Live prayer times data loaded successfully');
+        // Cache successful API data with timestamp
+        localStorage.setItem(CACHE_KEY, JSON.stringify(processedApiData));
+        localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
+        
+        console.log('✅ Live prayer times data loaded and cached');
         return processedApiData;
       }
     }
   } catch (apiError) {
-    console.warn('⚠️ API fetch failed, using static data:', apiError);
+    console.warn('⚠️ API fetch failed:', apiError);
+    throw apiError; // Throw to trigger fallback in main function
   }
   
-  // Fallback to static data
-  console.log('📊 Using static prayer times data');
-  const processedData = processCorrectData();
-  
-  console.log('✅ Static prayer times data loaded');
-  return processedData;
+  // If API returned invalid data
+  throw new Error('Invalid API response');
 };
 
 export const getCachedPrayerTimes = (): ProcessedPrayerData | null => {
