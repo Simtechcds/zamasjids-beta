@@ -81,16 +81,12 @@ const Index = () => {
   useEffect(() => {
     const initializeApp = async () => {
       try {
-        // Force clear cache to ensure updated data is loaded
-        const { forceRefreshCache } = await import('@/utils/cacheUtils');
-        forceRefreshCache();
-        
         await preloadMasjidData();
       } catch (error) {
         console.error('Failed to preload masjid data:', error);
       }
     };
-
+    
     initializeApp();
   }, []);
 

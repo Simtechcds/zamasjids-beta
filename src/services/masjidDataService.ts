@@ -27,16 +27,7 @@ const mergeMasjidData = (apiData: MasjidData[], fallbackData: MasjidData[]): Mas
 };
 
 export const fetchMasjidData = async (forceRefresh = false): Promise<MasjidData[]> => {
-  console.log('🚀 Fetching masjid data...');
-  
-  // Check daily cache first unless forced refresh
-  if (!forceRefresh) {
-    const cachedData = getDailyCachedData();
-    if (cachedData && cachedData.length > 0) {
-      console.log(`⚡ Using daily cached data: ${cachedData.length} masjids`);
-      return cachedData;
-    }
-  }
+  console.log('🚀 Fetching fresh masjid data (cache bypassed)...');
   
   try {
     const apiData = await fetchAllMasjidData();
@@ -45,10 +36,7 @@ export const fetchMasjidData = async (forceRefresh = false): Promise<MasjidData[
     // Always merge API data with fallback data to ensure complete coverage
     const mergedData = mergeMasjidData(apiData, fallbackData);
     
-    // Cache the merged data for daily use
-    setDailyCachedData(mergedData);
-    
-    console.log(`✅ Successfully loaded ${mergedData.length} masjids (API + fallback)`);
+    console.log(`✅ Successfully loaded ${mergedData.length} masjids (fresh from API + fallback)`);
     return mergedData;
   } catch (error) {
     console.error('❌ Error fetching masjid data:', error);
