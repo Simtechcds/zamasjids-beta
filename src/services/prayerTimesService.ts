@@ -12,7 +12,7 @@ interface ApiPrayerData {
   "Asr (H)": string;
   Sunset: string;
   "Maghrib / Iftaar": string;
-  "Isha ": string; // Note: API returns "Isha " with trailing space
+  "Isha ": string;
 }
 
 interface ProcessedPrayerData {
@@ -202,12 +202,10 @@ const correctPrayerTimes: { [key: string]: ApiPrayerData } = {
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbzYGpEHwGihYDvPcMixwfYkAYekpzHW1mvLjqeHWybrpy1-TrqVOHtfgN5o7Gkqx_xvZg/exec';
 const CACHE_KEY = 'zambia_prayer_times';
-const LAST_UPDATE_KEY = 'prayer_times_last_update';
+const CACHE_DATE_KEY = 'prayer_times_cache_date';
 
-// Updated prayer names to include Zawal and Sunset in the sequence
 const prayerNames = ['Fajr', 'Sunrise', 'Zawal', 'Dhuhr', 'Asr (S)', 'Asr (H)', 'Sunset', 'Maghrib', 'Isha'];
 
-// Region name mapping from API to internal keys
 const regionMapping: { [key: string]: string } = {
   'Lusaka': 'lusaka',
   'Ndola': 'ndola',
@@ -236,8 +234,17 @@ const getCurrentDate = (): string => {
 };
 
 const getHijriDate = (): string => {
-  // Use the current Islamic date for Zambia
-  return "13 Muharram, 1446";
+  try {
+    const now = new Date();
+    const hijriFormatter = new Intl.DateTimeFormat('en-u-ca-islamic', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+    return hijriFormatter.format(now);
+  } catch {
+    return "Muharram, 1446";
+  }
 };
 
 const calculateCountdown = (timeString: string): string => {
@@ -264,7 +271,7 @@ const getUpcomingPrayer = (times: string[]): { name: string; time: string; count
   const currentTime = now.getHours() * 60 + now.getMinutes();
   
   for (let i = 0; i < times.length; i++) {
-    if (!times[i]) continue; // Skip if time is undefined
+    if (!times[i]) continue;
     const [hours, minutes] = times[i].split(':').map(Number);
     const prayerTime = hours * 60 + minutes;
     
@@ -277,7 +284,6 @@ const getUpcomingPrayer = (times: string[]): { name: string; time: string; count
     }
   }
   
-  // If no prayer is upcoming today, return tomorrow's Fajr
   return {
     name: prayerNames[0],
     time: times[0] || '00:00',
@@ -294,14 +300,8 @@ const processApiData = (apiData: ApiPrayerData[]): ProcessedPrayerData => {
   
   apiData.forEach((regionData) => {
     const regionKey = regionMapping[regionData.Region];
-    if (!regionKey) {
-      console.log('⚠️ Region not found in mapping:', regionData.Region);
-      return;
-    }
+    if (!regionKey) return;
     
-    console.log('✅ Processing live data for region:', regionData.Region);
-    
-    // Map the times correctly from API data including Zawal
     const times = [
       regionData.Fajr,
       regionData.Sunrise,
@@ -343,18 +343,10 @@ const processCorrectData = (): ProcessedPrayerData => {
   const currentDate = getCurrentDate();
   const hijriDate = getHijriDate();
   
-  console.log('Processing correct prayer times data');
-  
   Object.values(correctPrayerTimes).forEach((regionData) => {
     const regionKey = regionMapping[regionData.Region];
-    if (!regionKey) {
-      console.log('Region not found in mapping:', regionData.Region);
-      return;
-    }
+    if (!regionKey) return;
     
-    console.log('Processing region:', regionData.Region, 'Raw data:', regionData);
-    
-    // Map the times correctly from the correct data structure including Zawal and Sunset
     const times = [
       regionData.Fajr,
       regionData.Sunrise,
@@ -367,10 +359,8 @@ const processCorrectData = (): ProcessedPrayerData => {
       regionData["Isha "] || regionData["Isha"]
     ];
     
-    console.log('Processed times for', regionData.Region, ':', times);
-    
     const upcoming = getUpcomingPrayer(times);
-    const sehriTime = regionData["Suhoor Ends"]; // Use Suhoor Ends instead of Fajr
+    const sehriTime = regionData["Suhoor Ends"];
     const iftarTime = regionData["Maghrib / Iftaar"];
     
     processed[regionKey] = {
@@ -388,59 +378,54 @@ const processCorrectData = (): ProcessedPrayerData => {
         countdown: calculateCountdown(iftarTime)
       }
     };
-    
-    console.log('Final processed data for', regionData.Region, ':', processed[regionKey]);
   });
   
   return processed;
 };
 
-const shouldUpdateData = (): boolean => {
-  const lastUpdate = localStorage.getItem(LAST_UPDATE_KEY);
-  if (!lastUpdate) return true;
+// Check if cache is from today
+const isCacheFromToday = (): boolean => {
+  const cacheDate = localStorage.getItem(CACHE_DATE_KEY);
+  if (!cacheDate) return false;
   
-  const lastUpdateDate = new Date(lastUpdate);
-  const now = new Date();
-  const midnight = new Date();
-  midnight.setHours(0, 0, 0, 0);
-  
-  return lastUpdateDate < midnight && now >= midnight;
+  const today = new Date().toDateString();
+  return cacheDate === today;
 };
 
-export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
-  console.log('🚀 Fetching fresh prayer times...');
-  
-  try {
-    return await fetchFreshData();
-  } catch (error) {
-    console.error('💥 Error in fetchPrayerTimes:', error);
-    
-    // Try to use same-day cached data as fallback
-    const cachedData = localStorage.getItem(CACHE_KEY);
-    const cacheDate = localStorage.getItem(LAST_UPDATE_KEY);
-    
-    if (cachedData && cacheDate) {
-      const today = new Date().toDateString();
-      const cachedDate = new Date(cacheDate).toDateString();
-      
-      if (today === cachedDate) {
-        console.log('✅ Using same-day cached data as fallback');
-        return JSON.parse(cachedData);
-      } else {
-        console.log('⚠️ Cached data is from different day, ignoring');
-      }
-    }
-    
-    // Final fallback to static data
-    console.log('🔄 Using final fallback data');
-    return fallbackData as ProcessedPrayerData;
+// Get today's cached data (only if from same day)
+export const getTodayCachedData = (): ProcessedPrayerData | null => {
+  if (!isCacheFromToday()) {
+    console.log('📅 Cache is from different day - needs fresh data');
+    return null;
   }
+  
+  const cachedData = localStorage.getItem(CACHE_KEY);
+  if (cachedData) {
+    console.log('✅ Using today\'s cached data');
+    return JSON.parse(cachedData);
+  }
+  return null;
 };
 
-const fetchFreshData = async (): Promise<ProcessedPrayerData> => {
-  console.log('🔄 Fetching LIVE prayer times from API...');
+// Save data with today's date
+const saveTodayCache = (data: ProcessedPrayerData): void => {
+  const today = new Date().toDateString();
+  localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+  localStorage.setItem(CACHE_DATE_KEY, today);
+  console.log('💾 Cached prayer times for today:', today);
+};
+
+// Main fetch function - checks cache first, only fetches if new day
+export const fetchPrayerTimes = async (): Promise<ProcessedPrayerData> => {
+  // First check if we have today's data cached
+  const todayCache = getTodayCachedData();
+  if (todayCache) {
+    console.log('🚀 Using cached data from today - no API call needed');
+    return todayCache;
+  }
   
-  // Try to fetch live data from API
+  console.log('🔄 New day detected - fetching fresh prayer times...');
+  
   try {
     const response = await fetch(API_URL);
     if (response.ok) {
@@ -449,54 +434,59 @@ const fetchFreshData = async (): Promise<ProcessedPrayerData> => {
       
       if (Array.isArray(apiData) && apiData.length > 0) {
         const processedApiData = processApiData(apiData);
-        
-        // Cache successful API data with timestamp
-        localStorage.setItem(CACHE_KEY, JSON.stringify(processedApiData));
-        localStorage.setItem(LAST_UPDATE_KEY, new Date().toISOString());
-        
-        console.log('✅ Live prayer times data loaded and cached');
+        saveTodayCache(processedApiData);
+        console.log('✅ Fresh prayer times loaded and cached for today');
         return processedApiData;
       }
     }
-  } catch (apiError) {
-    console.warn('⚠️ API fetch failed:', apiError);
-    throw apiError; // Throw to trigger fallback in main function
+    throw new Error('Invalid API response');
+  } catch (error) {
+    console.error('❌ API fetch failed:', error);
+    
+    // Use static fallback data with current dates
+    console.log('🔄 Using static fallback data');
+    const fallbackProcessed = processCorrectData();
+    saveTodayCache(fallbackProcessed);
+    return fallbackProcessed;
+  }
+};
+
+// Generate fresh data with current dates (for initial display)
+export const generateFreshDisplayData = (): ProcessedPrayerData => {
+  // Check if we have today's cache
+  const todayCache = getTodayCachedData();
+  if (todayCache) {
+    // Update dates to current in cached data
+    const currentDate = getCurrentDate();
+    const hijriDate = getHijriDate();
+    const updated = { ...todayCache };
+    Object.keys(updated).forEach(key => {
+      updated[key] = {
+        ...updated[key],
+        date: currentDate,
+        hijri: hijriDate
+      };
+    });
+    return updated;
   }
   
-  // If API returned invalid data
-  throw new Error('Invalid API response');
+  // Generate fresh from static data with current dates
+  return processCorrectData();
+};
+
+// Calculate ms until midnight
+export const getMsUntilMidnight = (): number => {
+  const now = new Date();
+  const midnight = new Date();
+  midnight.setDate(midnight.getDate() + 1);
+  midnight.setHours(0, 0, 0, 0);
+  return midnight.getTime() - now.getTime();
 };
 
 export const getCachedPrayerTimes = (): ProcessedPrayerData | null => {
-  // First try session cache for instant navigation
-  const sessionCached = sessionStorage.getItem('prayer_times_session');
-  if (sessionCached) {
-    try {
-      const sessionData = JSON.parse(sessionCached);
-      const sessionTimestamp = sessionStorage.getItem('prayer_times_session_timestamp');
-      if (sessionTimestamp) {
-        const cacheAge = Date.now() - parseInt(sessionTimestamp);
-        if (cacheAge < 30 * 60 * 1000) { // 30 minutes
-          console.log('🚀 Using session cached prayer times for instant loading');
-          return sessionData;
-        }
-      }
-    } catch (error) {
-      console.error('Error reading session cached prayer times:', error);
-    }
-  }
-  
-  // Fallback to localStorage cache
-  const cachedData = localStorage.getItem(CACHE_KEY);
-  return cachedData ? JSON.parse(cachedData) : null;
+  return getTodayCachedData();
 };
 
 export const setSessionCachedPrayerTimes = (data: ProcessedPrayerData): void => {
-  try {
-    sessionStorage.setItem('prayer_times_session', JSON.stringify(data));
-    sessionStorage.setItem('prayer_times_session_timestamp', Date.now().toString());
-    console.log('🚀 Prayer times cached for instant navigation');
-  } catch (error) {
-    console.error('Error session caching prayer times:', error);
-  }
+  // No longer needed - using daily cache only
 };

@@ -1,7 +1,6 @@
 
-import { useState, useEffect } from 'react';
-import { fetchPrayerTimes, getCachedPrayerTimes, setSessionCachedPrayerTimes } from '@/services/prayerTimesService';
-import { salaahData as fallbackData } from '@/data/salaahData';
+import { useState, useEffect, useCallback } from 'react';
+import { fetchPrayerTimes, generateFreshDisplayData, getMsUntilMidnight } from '@/services/prayerTimesService';
 
 interface PrayerTimesData {
   [key: string]: {
@@ -16,37 +15,43 @@ interface PrayerTimesData {
 }
 
 export const usePrayerTimes = () => {
-  const [prayerTimes, setPrayerTimes] = useState<PrayerTimesData>(fallbackData);
-  const [isLoading, setIsLoading] = useState(true);
+  // Initialize with fresh current date data immediately
+  const [prayerTimes, setPrayerTimes] = useState<PrayerTimesData>(() => generateFreshDisplayData());
+  const [isLoading, setIsLoading] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
-  useEffect(() => {
-    const initializePrayerTimes = async () => {
-      // First, try to get cached data for immediate display
-      const cachedData = getCachedPrayerTimes();
-      if (cachedData) {
-        setPrayerTimes(cachedData);
-        setLastUpdated(new Date(localStorage.getItem('prayer_times_last_update') || ''));
-      }
+  const loadPrayerTimes = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const data = await fetchPrayerTimes();
+      setPrayerTimes(data);
+      setLastUpdated(new Date());
+      console.log('✅ Prayer times loaded successfully');
+    } catch (error) {
+      console.error('Failed to load prayer times:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
-      // Then fetch fresh data (will use cache if not time to update)
-      try {
-        const freshData = await fetchPrayerTimes();
-        setPrayerTimes(freshData);
-        setLastUpdated(new Date());
-        
-        // Cache for session-based navigation
-        setSessionCachedPrayerTimes(freshData);
-        
-        console.log('Prayer times initialized successfully');
-      } catch (error) {
-        console.error('Failed to initialize prayer times:', error);
-      } finally {
-        setIsLoading(false);
-      }
+  useEffect(() => {
+    // Load data on mount
+    loadPrayerTimes();
+
+    // Set up midnight refresh
+    const setupMidnightRefresh = () => {
+      const msUntilMidnight = getMsUntilMidnight();
+      console.log(`⏰ Scheduling midnight refresh in ${Math.round(msUntilMidnight / 1000 / 60)} minutes`);
+      
+      return setTimeout(() => {
+        console.log('🌅 Midnight reached - refreshing prayer times');
+        loadPrayerTimes();
+        // Schedule next midnight refresh
+        setupMidnightRefresh();
+      }, msUntilMidnight);
     };
 
-    initializePrayerTimes();
+    const midnightTimeout = setupMidnightRefresh();
 
     // Update countdowns every second
     const countdownInterval = setInterval(() => {
@@ -116,13 +121,16 @@ export const usePrayerTimes = () => {
       });
     }, 1000);
 
-    return () => clearInterval(countdownInterval);
-  }, []);
+    return () => {
+      clearInterval(countdownInterval);
+      clearTimeout(midnightTimeout);
+    };
+  }, [loadPrayerTimes]);
 
   return {
     prayerTimes,
     isLoading,
     lastUpdated,
-    refetch: fetchPrayerTimes
+    refetch: loadPrayerTimes
   };
 };
